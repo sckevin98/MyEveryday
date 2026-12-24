@@ -30,7 +30,14 @@ export interface CrosswordGame {
   /** Typed letters by cell index. */
   letters: Record<number, string>;
   isDone: boolean;
+  /** Answers of earlier puzzles, newest last; they are not asked again for a while. */
+  recent?: string[];
 }
+
+const REMEMBERED = 300;
+
+/** Short words make the crossings, long ones are the harder questions; a layout needs both. */
+const LONG = 8;
 
 /** Crosswords write Ä as AE and ß as SS. */
 export const toAnswer = (word: string) =>
@@ -118,15 +125,17 @@ function layOut(pool: Entry[], target: number, n: number): { spots: Spot[]; cros
   return { spots, crossings };
 }
 
-/** `avoid` holds answers of the last puzzle, so the next one feels new. */
-export function createCrossword(entries: Entry[], size: CrosswordSize, id: string, avoid = new Set<string>(), random = Math.random): CrosswordGame {
+export function createCrossword(entries: Entry[], size: CrosswordSize, id: string, last?: CrosswordGame | null, random = Math.random): CrosswordGame {
   const rule = CROSSWORD_SIZES.find((s) => s.id === size)!;
+  const recent = [...(last?.recent ?? []), ...(last?.words.map((w) => w.answer) ?? [])].slice(-REMEMBERED);
+  const avoid = new Set(recent);
   const usable = entries.filter((e) => e.answer.length <= rule.grid && !avoid.has(e.answer));
+  const short = usable.filter((e) => e.answer.length < LONG);
+  const long = usable.filter((e) => e.answer.length >= LONG);
   let best: ReturnType<typeof layOut> | undefined;
-  for (let attempt = 0; attempt < 12; attempt++) {
-    const pool = shuffle(usable, random).slice(0, rule.words * 4);
-    const start = pool.findIndex((e) => e.answer.length >= 6);
-    if (start > 0) [pool[0], pool[start]] = [pool[start], pool[0]];
+  for (let attempt = 0; attempt < 100 && (attempt < 12 || best!.spots.length < rule.words); attempt++) {
+    // Long words first: they fit nowhere once the grid is full.
+    const pool = [...shuffle(long, random).slice(0, Math.ceil(rule.words / 3)), ...shuffle(short, random).slice(0, rule.words * 6)];
     const next = layOut(pool, rule.words, rule.grid);
     if (!best || next.spots.length > best.spots.length || (next.spots.length === best.spots.length && next.crossings > best.crossings)) best = next;
   }
@@ -142,7 +151,7 @@ export function createCrossword(entries: Entry[], size: CrosswordSize, id: strin
   const words = spots
     .map((s) => ({ ...s.entry, isAcross: s.isAcross, cells: cellsOf(s), number: starts.indexOf(cellsOf(s)[0]) + 1 }))
     .sort((a, b) => Number(b.isAcross) - Number(a.isAcross) || a.number - b.number);
-  return { id, size, width, height, words, letters: {}, isDone: false };
+  return { id, size, width, height, words, letters: {}, isDone: false, recent };
 }
 
 /** Right letter of every used cell. */

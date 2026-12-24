@@ -63,7 +63,8 @@ Never add XP for eating less. `Scanner.tsx` is lazy-loaded (WebAssembly).
 Design: `docs/superpowers/specs/2026-12-24-games-design.md`. `src/features/games/` is the hub and holds
 what all games share: finished games, the saved running game (in `meta`), the daily XP limit. Each game
 has its own folder and loads on demand. Crossword clues live in `crossword/words.txt`
-(`Word;clue`, umlauts are converted); a test checks the format.
+(own, short words) and `crossword/kwdb.txt` (KWDB Open Dataset, CC BY-NC 4.0: keep the credit on the
+screen and the app non-commercial). Format `Word;clue`, checked by a test.
 
 ### Chess
 

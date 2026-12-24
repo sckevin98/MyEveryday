@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { createCrossword, CROSSWORD_SIZES, parseWords, setLetter, solutionOf, toAnswer } from './lib.ts';
 
-const entries = parseWords(readFileSync(new URL('./words.txt', import.meta.url), 'utf8'));
+const entries = ['./words.txt', './kwdb.txt'].flatMap((f) => parseWords(readFileSync(new URL(f, import.meta.url), 'utf8')));
 
 test('word list: unique, only A to Z, a clue that does not contain its answer', () => {
   expect(new Set(entries.map((e) => e.answer)).size).toBe(entries.length);
@@ -41,7 +41,7 @@ describe.each(CROSSWORD_SIZES)('$label', ({ id, words, grid }) => {
   });
 });
 
-test('is done only with every letter right, and avoids the last words', () => {
+test('is done only with every letter right, and avoids words of earlier puzzles', () => {
   const start = createCrossword(entries, 'small', 'x');
   let g = start;
   for (const [cell, letter] of solutionOf(start)) {
@@ -49,6 +49,8 @@ test('is done only with every letter right, and avoids the last words', () => {
     g = setLetter(g, cell, letter);
   }
   expect(g.isDone).toBe(true);
-  const used = new Set(start.words.map((w) => w.answer));
-  expect(createCrossword(entries, 'small', 'y', used).words.some((w) => used.has(w.answer))).toBe(false);
+  const second = createCrossword(entries, 'small', 'y', start);
+  const third = createCrossword(entries, 'small', 'z', second);
+  const answers = [start, second, third].flatMap((p) => p.words.map((w) => w.answer));
+  expect(new Set(answers).size).toBe(answers.length);
 });

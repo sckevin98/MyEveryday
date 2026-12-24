@@ -5,11 +5,13 @@ import { Card } from '@astryxdesign/core/Card';
 import { IconButton } from '@astryxdesign/core/IconButton';
 import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
 import { HStack, VStack } from '@astryxdesign/core/Stack';
+import { Link } from '@astryxdesign/core/Link';
 import { Text } from '@astryxdesign/core/Text';
 import { newId } from '../fitness/lib';
 import { GameHeader } from '../games/GameHeader';
 import { saveGame, saveSolvedGame, updateGame, useSavedGame, useSolvedGames } from '../games/store';
 import { createCrossword, CROSSWORD_KEY, CROSSWORD_SIZES, type CrosswordGame, type CrosswordSize, parseWords, type PlacedWord, setLetter, solutionOf, wordAt } from './lib';
+import databaseList from './kwdb.txt?raw';
 import wordList from './words.txt?raw';
 
 const KEYS = ['QWERTZUIOP', 'ASDFGHJKL', 'YXCVBNM'];
@@ -147,7 +149,7 @@ export default function CrosswordScreen() {
   const size = picked ?? game?.size ?? 'small';
   const start = () => {
     if (game && !game.isDone && Object.keys(game.letters).length && !confirm('Das angefangene Rätsel verwerfen?')) return;
-    void saveGame(CROSSWORD_KEY, createCrossword(parseWords(wordList), size, newId('k'), new Set(game?.words.map((w) => w.answer))));
+    void saveGame(CROSSWORD_KEY, createCrossword([...parseWords(wordList), ...parseWords(databaseList)], size, newId('k'), game));
   };
   return (
     <VStack gap={4}>
@@ -162,6 +164,10 @@ export default function CrosswordScreen() {
           <Button label="Starten" width="100%" variant={game && !game.isDone ? 'secondary' : 'primary'} onClick={start} />
         </VStack>
       </Card>
+      <Text type="supporting" size="xsm">
+        Lange Wörter: «5'000 verifizierte Lösungen», CC BY-NC 4.0, gekürzt und in Großbuchstaben. Quelle:{' '}
+        <Link href="https://www.kwdb.ch/opendata" type="supporting" size="xsm" hasUnderline isExternalLink>Kreuzworträtsel Datenbank (KWDB)</Link>
+      </Text>
     </VStack>
   );
 }
