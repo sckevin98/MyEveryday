@@ -2,6 +2,7 @@ import Dexie, { type EntityTable, type Table } from 'dexie';
 import type { Exercise, Plan, Workout } from './features/fitness/lib';
 import type { DateKey, Habit } from './features/habits/lib';
 import type { SolvedPuzzle } from './features/chess/lib';
+import type { SolvedGame } from './features/games/lib';
 import type { DiaryEntry, Food, Meal } from './features/nutrition/lib';
 import type { PlanEntry, Review } from './features/planner/lib';
 import type { WeightEntry } from './features/weight/lib';
@@ -34,6 +35,7 @@ export const db = new Dexie('myeveryday') as Dexie & {
   diary: EntityTable<DiaryEntry, 'id'>;
   weights: EntityTable<WeightEntry, 'date'>;
   solvedPuzzles: EntityTable<SolvedPuzzle, 'id'>;
+  solvedGames: EntityTable<SolvedGame, 'id'>;
 };
 
 db.version(1).stores({
@@ -70,9 +72,13 @@ db.version(7).stores({
   solvedPuzzles: 'id, date',
 });
 
+db.version(8).stores({
+  solvedGames: 'id, date',
+});
+
 export interface Backup {
   app: 'myeveryday';
-  version: 7;
+  version: 8;
   exportedAt: string;
   habits: Habit[];
   meta?: MetaRow[];
@@ -87,18 +93,19 @@ export interface Backup {
   diary?: DiaryEntry[];
   weights?: WeightEntry[];
   solvedPuzzles?: SolvedPuzzle[];
+  solvedGames?: SolvedGame[];
 }
 
 const ALL_TABLES = () => [
   db.habits, db.meta, db.bonusDone, db.exercises, db.plans, db.workouts, db.planEntries, db.reviews,
   db.foods, db.meals, db.diary, db.weights,
-  db.solvedPuzzles,
+  db.solvedPuzzles, db.solvedGames,
 ];
 
 export async function exportBackup(): Promise<Backup> {
   return {
     app: 'myeveryday',
-    version: 7,
+    version: 8,
     exportedAt: new Date().toISOString(),
     habits: await db.habits.toArray(),
     meta: await db.meta.toArray(),
@@ -113,6 +120,7 @@ export async function exportBackup(): Promise<Backup> {
     diary: await db.diary.toArray(),
     weights: await db.weights.toArray(),
     solvedPuzzles: await db.solvedPuzzles.toArray(),
+    solvedGames: await db.solvedGames.toArray(),
   };
 }
 
@@ -133,6 +141,7 @@ export async function restoreBackup(b: Omit<Backup, 'app' | 'version' | 'exporte
     if (b.diary) await db.diary.bulkPut(b.diary);
     if (b.weights) await db.weights.bulkPut(b.weights);
     if (b.solvedPuzzles) await db.solvedPuzzles.bulkPut(b.solvedPuzzles);
+    if (b.solvedGames) await db.solvedGames.bulkPut(b.solvedGames);
   });
 }
 

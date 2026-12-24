@@ -17,7 +17,8 @@ body {
 .app-frame {
   position: relative;
   height: 100%;
-  overflow: hidden;
+  /* Not hidden: that could still be scrolled by focus, shifting the whole app. */
+  overflow: clip;
   background: var(--color-background-body);
   color: var(--color-text-primary);
 }
@@ -681,7 +682,7 @@ body {
 }
 
 .scene {
-  overflow: hidden;
+  overflow: clip;
 }
 
 .scene-picture {
@@ -895,4 +896,191 @@ body {
   .area-tile {
     transition: none;
   }
+}
+
+/* Games */
+.sudoku-board {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  border: 2px solid var(--color-text-secondary);
+  border-radius: var(--radius-element);
+  overflow: hidden;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.sudoku-board button {
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0 solid var(--color-border-emphasized);
+  border-right-width: 1px;
+  border-bottom-width: 1px;
+  background: transparent;
+  color: var(--color-text-accent);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.sudoku-board button:nth-child(9n) {
+  border-right-width: 0;
+}
+
+.sudoku-board button:nth-child(n + 73) {
+  border-bottom-width: 0;
+}
+
+.sudoku-board button:nth-child(9n + 3),
+.sudoku-board button:nth-child(9n + 6) {
+  border-right: 2px solid var(--color-text-secondary);
+}
+
+.sudoku-board button:nth-child(n + 19):nth-child(-n + 27),
+.sudoku-board button:nth-child(n + 46):nth-child(-n + 54) {
+  border-bottom: 2px solid var(--color-text-secondary);
+}
+
+.sudoku-board .given {
+  color: var(--color-text-primary);
+  font-weight: 700;
+}
+
+.sudoku-board .peer {
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+}
+
+.crossword-board .word {
+  background: color-mix(in srgb, var(--color-accent) 30%, transparent);
+}
+
+.sudoku-board .same {
+  background: color-mix(in srgb, var(--color-accent) 32%, transparent);
+}
+
+.sudoku-board .selected,
+.crossword-board .selected {
+  background: color-mix(in srgb, var(--color-accent) 60%, transparent);
+}
+
+.sudoku-board .wrong,
+.crossword-board .wrong {
+  color: var(--color-text-error);
+}
+
+.sudoku-notes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  height: 100%;
+  padding: 1px;
+  color: var(--color-text-secondary);
+  font-size: 9px;
+  line-height: 1;
+  place-items: center;
+}
+
+.digit-pad {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: var(--spacing-1);
+}
+
+.game-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-element);
+  background: var(--color-neutral);
+  color: var(--color-text-primary);
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.game-key:active {
+  background: color-mix(in srgb, var(--color-accent) 40%, transparent);
+}
+
+.game-key:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.letter-pad {
+  display: grid;
+  gap: var(--spacing-1);
+}
+
+.letter-pad > div {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+}
+
+.letter-pad .game-key {
+  flex: 0 1 calc((100% - 27px) / 10);
+  font-size: 16px;
+}
+
+.letter-pad .wide {
+  flex-basis: calc((100% - 27px) / 10 * 2);
+}
+
+.game-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+}
+
+.crossword-board {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  margin: 0 auto;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.crossword-board button {
+  position: relative;
+  aspect-ratio: 1;
+  min-width: 0;
+  /* Moves the letter away from the number in the corner. */
+  padding: 4px 0 0 4px;
+  border: 1px solid var(--color-border-emphasized);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--color-text-primary) 14%, transparent);
+  color: var(--color-text-primary);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.crossword-number {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  color: var(--color-text-secondary);
+  font-size: 7px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.crossword-clue {
+  /* Room for two lines, so the keys below stay put when the clue changes. */
+  min-height: 56px;
+}
+
+.clue-row {
+  padding: var(--spacing-1) 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
 }

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
-import { chessDays, MATES, movesLeft, ofLevel, parsePuzzles, pickPuzzle } from './lib.ts';
+import { MATES, movesLeft, ofLevel, parsePuzzles, pickPuzzle } from './lib.ts';
 import { isRightMove, play, readPosition, targets } from './rules.ts';
 
 const load = (n: number) => parsePuzzles(readFileSync(new URL(`../../assets/chess/mate${n}.txt`, import.meta.url), 'utf8'), n);
@@ -45,9 +45,4 @@ test('another mate counts, another move does not', () => {
 
 test('targets marks promotions', () => {
   expect(targets('8/P6k/8/8/8/8/8/K7 w - - 0 1', 'a7').get('a8')).toBe(true);
-});
-
-test('chessDays counts per day', () => {
-  const s = { mateIn: 1, isClean: true };
-  expect(chessDays([{ ...s, id: 'a', date: '2026-12-24' }, { ...s, id: 'b', date: '2026-12-24' }])).toEqual([{ date: '2026-12-24', solved: 2 }]);
 });

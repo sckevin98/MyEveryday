@@ -17,7 +17,7 @@ export default defineConfig({
       manifest: {
         name: 'MyEveryday',
         short_name: 'MyEveryday',
-        description: 'Habits, Planer, Fitness, Kalorien und Schach an einem Ort. Funktioniert offline.',
+        description: 'Habits, Planer, Fitness, Kalorien und Spiele an einem Ort. Funktioniert offline.',
         lang: 'de',
         display: 'standalone',
         orientation: 'portrait',

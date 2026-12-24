@@ -34,9 +34,9 @@ describe('levels', () => {
 describe('computeProgress', () => {
   const base = { bonusDone: [], startDate: '2026-03-02', today: '2026-03-04' };
 
-  test('chess gives XP for the first five puzzles of a day', () => {
-    const p = computeProgress({ ...base, habits: [], chess: [{ date: '2026-03-02', solved: 2 }, { date: '2026-03-03', solved: 40 }, { date: '2026-03-01', solved: 9 }] });
-    expect(p.areas.mind.xp).toBe(6 + 15);
+  test('all games share one daily XP limit', () => {
+    const p = computeProgress({ ...base, habits: [], games: [{ date: '2026-03-02', quick: 2, long: 0 }, { date: '2026-03-03', quick: 40, long: 3 }, { date: '2026-03-01', quick: 9, long: 0 }, { date: '2026-03-04', quick: 1, long: 1 }] });
+    expect(p.areas.mind.xp).toBe(6 + 15 + 13);
   });
 
   test('done days give XP plus a growing streak bonus', () => {

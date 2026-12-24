@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../db';
-import { chessDays } from '../chess/lib';
 import { trainingDays } from '../fitness/lib';
 import { LINKED_HABIT_KEY } from '../fitness/store';
+import { gameDays } from '../games/lib';
 import { type DateKey, todayKey } from '../habits/lib';
 import { nutritionDays } from '../nutrition/lib';
 import { readGoals } from '../nutrition/store';
@@ -33,7 +33,7 @@ export function useProgress(): Progress | undefined {
       trainingHabitId: (await db.meta.get(LINKED_HABIT_KEY))?.value,
       planner: plannerDays(await db.planEntries.toArray(), await db.reviews.toArray()),
       nutrition: nutritionDays(await db.diary.toArray(), await readGoals()),
-      chess: chessDays(await db.solvedPuzzles.toArray()),
+      games: gameDays(await db.solvedPuzzles.toArray(), await db.solvedGames.toArray()),
       startDate: start.value,
       today: todayKey(),
     });

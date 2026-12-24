@@ -11,7 +11,8 @@ export function useFavorites(): Area[] | undefined {
   return useLiveQuery(async () => {
     const row = await db.meta.get(KEY);
     const paths = row ? (JSON.parse(row.value) as string[]) : DEFAULT;
-    return paths.flatMap((p) => AREAS.find((a) => a.path === p) ?? []);
+    // Chess was an area of its own before it moved into the games.
+    return paths.map((p) => (p === '/chess' ? '/games' : p)).flatMap((p) => AREAS.find((a) => a.path === p) ?? []);
   });
 }
 

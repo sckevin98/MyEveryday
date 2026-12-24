@@ -13,6 +13,7 @@ import { SettingsScreen } from './features/settings/SettingsScreen';
 import { StatusBar } from './features/game/StatusBar';
 import { StatusScreen } from './features/game/StatusScreen';
 import { AreasScreen } from './features/areas/AreasScreen';
+import { GamesScreen } from './features/games/GamesScreen';
 import { TodayScreen } from './features/today/TodayScreen';
 import { WeekScreen } from './features/week/WeekScreen';
 import { WeightScreen } from './features/weight/WeightScreen';
@@ -20,8 +21,10 @@ import { areaOf, sceneFor } from './shared/areas';
 import { Scene } from './shared/Scene';
 import { useFavorites } from './shared/favorites';
 
-// Brings its own rules engine, so it loads on demand.
+// Games bring rules, puzzles and word lists, so each loads on demand.
 const ChessScreen = lazy(() => import('./features/chess/ChessScreen'));
+const SudokuScreen = lazy(() => import('./features/sudoku/SudokuScreen'));
+const CrosswordScreen = lazy(() => import('./features/crossword/CrosswordScreen'));
 
 export default function App() {
   const { pathname } = useLocation();
@@ -48,7 +51,11 @@ export default function App() {
             <Route path="/today" element={<TodayScreen />} />
             <Route path="/areas" element={<AreasScreen />} />
             <Route path="/weight" element={<WeightScreen />} />
-            <Route path="/chess" element={<Suspense><ChessScreen /></Suspense>} />
+            <Route path="/games" element={<GamesScreen />} />
+            <Route path="/games/chess" element={<Suspense><ChessScreen /></Suspense>} />
+            <Route path="/games/sudoku" element={<Suspense><SudokuScreen /></Suspense>} />
+            <Route path="/games/crossword" element={<Suspense><CrosswordScreen /></Suspense>} />
+            <Route path="/chess" element={<Navigate to="/games/chess" replace />} />
             <Route path="/week" element={<WeekScreen />} />
             <Route path="/habits" element={<HabitsScreen />} />
             <Route path="/habits/:id" element={<HabitDetailScreen />} />

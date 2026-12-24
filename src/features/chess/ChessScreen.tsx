@@ -6,6 +6,7 @@ import { Heading } from '@astryxdesign/core/Heading';
 import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
 import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Text } from '@astryxdesign/core/Text';
+import { GameHeader } from '../games/GameHeader';
 import { todayKey } from '../habits/lib';
 import { Board } from './Board';
 import { type Level, LEVELS, MATES, movesLeft, ofLevel, pickPuzzle, type Puzzle } from './lib';
@@ -132,10 +133,7 @@ export default function ChessScreen() {
 
   return (
     <VStack gap={4}>
-      <HStack justify="between" align="center" gap={2}>
-        <Heading level={1}>Schach</Heading>
-        <Text type="supporting" size="sm">{today} heute · {solved.length} insgesamt</Text>
-      </HStack>
+      <GameHeader title="Schach" detail={`${today} heute · ${solved.length} insgesamt`} />
       {hasFailed && (
         <Card padding={3}>
           <HStack justify="between" align="center" gap={2}>

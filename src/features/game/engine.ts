@@ -37,8 +37,9 @@ export const XP = {
   tasksPerDayMax: 5,
   review: 10,
   puzzle: 3,
-  /** Puzzles beyond this give no XP that day; practising longer is still possible. */
-  puzzlesPerDayMax: 5,
+  longGame: 10,
+  /** All games share this per day; playing longer is fine, but never beats a training. */
+  gamesPerDayMax: 15,
   /** Food logged in at least two slots. How much was eaten is deliberately not scored. */
   foodLogged: 10,
   proteinGoal: 10,
@@ -135,12 +136,15 @@ export function rankFor(level: number) {
 }
 
 // ── progress computation ─────────────────────────────────────────────────────
-export type EventKind = 'habit' | 'missed' | 'perfect' | 'bonus' | 'training' | 'record' | 'task' | 'review' | 'food' | 'chess';
+export type EventKind = 'habit' | 'missed' | 'perfect' | 'bonus' | 'training' | 'record' | 'task' | 'review' | 'food' | 'game';
 
-/** From the chess module. */
-export interface ChessDay {
+/** From the games module. */
+export interface GameDay {
   date: DateKey;
-  solved: number;
+  /** Solved chess puzzles. */
+  quick: number;
+  /** Solved Sudokus and crosswords. */
+  long: number;
 }
 
 /** From the nutrition module. */
@@ -190,7 +194,7 @@ export interface ProgressInput {
   trainingHabitId?: string;
   planner?: PlannerDay[];
   nutrition?: NutritionDay[];
-  chess?: ChessDay[];
+  games?: GameDay[];
   /** First day that counts. Earlier history (e.g. imports) gives no XP and no penalties. */
   startDate: DateKey;
   today: DateKey;
@@ -214,14 +218,14 @@ export function areaOf(habit: Habit): AreaId {
   return CATEGORY_AREA[habit.category] ?? 'discipline';
 }
 
-export function computeProgress({ habits, bonusDone, training = [], trainingHabitId, planner = [], nutrition = [], chess = [], startDate, today }: ProgressInput): Progress {
+export function computeProgress({ habits, bonusDone, training = [], trainingHabitId, planner = [], nutrition = [], games = [], startDate, today }: ProgressInput): Progress {
   const xp: Record<AreaId, number> = { strength: 0, vitality: 0, mind: 0, discipline: 0 };
   const events: XpEvent[] = [];
   const questById = new Map(BONUS_QUESTS.map((q) => [q.id, q]));
   const bonusByDate = new Map<DateKey, string[]>();
   for (const b of bonusDone) bonusByDate.set(b.date, [...(bonusByDate.get(b.date) ?? []), b.questId]);
 
-  const chessByDate = new Map(chess.map((c) => [c.date, c.solved]));
+  const gamesByDate = new Map(games.map((g) => [g.date, g]));
   const nutritionByDate = new Map(nutrition.map((n) => [n.date, n]));
   const plannerByDate = new Map(planner.map((p) => [p.date, p]));
   const trainingByDate = new Map(training.map((t) => [t.date, t]));
@@ -268,9 +272,10 @@ export function computeProgress({ habits, bonusDone, training = [], trainingHabi
     }
     if (planned?.isReviewed) add({ date: key, area: 'discipline', xp: XP.review, kind: 'review', label: 'Rückblick' });
 
-    const puzzles = chessByDate.get(key);
-    if (puzzles) {
-      add({ date: key, area: 'mind', xp: XP.puzzle * Math.min(puzzles, XP.puzzlesPerDayMax), kind: 'chess', label: puzzles === 1 ? '1 Schachaufgabe gelöst' : `${puzzles} Schachaufgaben gelöst` });
+    const played = gamesByDate.get(key);
+    if (played) {
+      const xp = Math.min(XP.gamesPerDayMax, XP.puzzle * played.quick + XP.longGame * played.long);
+      add({ date: key, area: 'mind', xp, kind: 'game', label: `Spiele: ${played.quick + played.long} gelöst` });
     }
 
     const food = nutritionByDate.get(key);

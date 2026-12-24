@@ -1,5 +1,5 @@
 import {
-  CalendarDays, ChartNoAxesColumn, ChessKnight, Dumbbell, ListChecks, type LucideIcon, Scale, Trophy, Utensils,
+  CalendarDays, ChartNoAxesColumn, Dumbbell, Gamepad2, ListChecks, type LucideIcon, Scale, Trophy, Utensils,
 } from 'lucide-react';
 import fitness from '../assets/scenes/fitness.webp';
 import games from '../assets/scenes/games.webp';
@@ -26,7 +26,7 @@ export const AREAS: Area[] = [
   { path: '/weight', label: 'Gewicht', icon: Scale, group: 'Körper', scene: weight },
   { path: '/habits', label: 'Habits', icon: ListChecks, group: 'Alltag', scene: habits },
   { path: '/planner', label: 'Planer', icon: CalendarDays, group: 'Alltag', scene: planner },
-  { path: '/chess', label: 'Schach', icon: ChessKnight, group: 'Kopf', scene: games },
+  { path: '/games', label: 'Spiele', icon: Gamepad2, group: 'Kopf', scene: games },
   { path: '/week', label: 'Woche', icon: ChartNoAxesColumn, group: 'Rückblick', scene: week },
   { path: '/status', label: 'Status', icon: Trophy, group: 'Rückblick', scene: status },
 ];

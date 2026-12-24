@@ -58,7 +58,14 @@ nutrient values, they never reference a food. `off.ts` talks to Open Food Facts:
 product reads per minute, so search on submit only, and keep the source credit in the picker.
 Never add XP for eating less. `Scanner.tsx` is lazy-loaded (WebAssembly).
 
-## Chess
+## Games
+
+Design: `docs/superpowers/specs/2026-12-24-games-design.md`. `src/features/games/` is the hub and holds
+what all games share: finished games, the saved running game (in `meta`), the daily XP limit. Each game
+has its own folder and loads on demand. Crossword clues live in `crossword/words.txt`
+(`Word;clue`, umlauts are converted); a test checks the format.
+
+### Chess
 
 Design: `docs/superpowers/specs/2026-12-24-chess-design.md`. Mate puzzles are static files in
 `src/assets/chess/` (sorted by rating, the levels rely on it). `rules.ts` is the only user of

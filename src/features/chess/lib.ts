@@ -1,5 +1,4 @@
 // Pure puzzle helpers without the rules engine, so the app start does not load chess.js.
-import type { ChessDay } from '../game/engine.ts';
 import type { DateKey } from '../habits/lib.ts';
 
 export const MATES = [1, 2, 3, 4, 5];
@@ -56,9 +55,3 @@ export function pickPuzzle(puzzles: Puzzle[], solved: Set<string>, currentId?: s
 
 /** Own moves left until mate when `ply` moves of the puzzle are played. */
 export const movesLeft = (puzzle: Puzzle, ply: number) => Math.ceil((puzzle.moves.length - ply) / 2);
-
-export function chessDays(solved: SolvedPuzzle[]): ChessDay[] {
-  const count = new Map<DateKey, number>();
-  for (const s of solved) count.set(s.date, (count.get(s.date) ?? 0) + 1);
-  return [...count].map(([date, n]) => ({ date, solved: n }));
-}
