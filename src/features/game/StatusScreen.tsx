@@ -28,7 +28,7 @@ export function StatusScreen() {
 
       <Card padding={4}>
         <HStack gap={4} align="center">
-          <RankBadge rank={p.rank.rank} color={p.rank.color} size={72} />
+          <RankBadge rank={p.rank.rank} size={128} />
           <VStack gap={1} width="100%">
             <Text type="supporting" size="xsm">Rang {p.rank.rank}</Text>
             <Heading level={2}>Level {p.overall.level}</Heading>

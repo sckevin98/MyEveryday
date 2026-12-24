@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router';
-import { Check, ChevronLeft, Minus, Plus, X } from 'lucide-react';
+import { ChevronLeft, Minus, Plus, X } from 'lucide-react';
 import { Button } from '@astryxdesign/core/Button';
 import { Card } from '@astryxdesign/core/Card';
 import { Dialog, DialogHeader } from '@astryxdesign/core/Dialog';
@@ -9,6 +9,7 @@ import { IconButton } from '@astryxdesign/core/IconButton';
 import { NumberInput } from '@astryxdesign/core/NumberInput';
 import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Text } from '@astryxdesign/core/Text';
+import { DoneIcon } from '../../shared/DoneIcon';
 import { formatDecimal, selectAll } from '../../shared/numberField';
 import { useNow } from '../../shared/useNow';
 import { ExerciseIcon } from './ExerciseIcon';
@@ -110,7 +111,7 @@ function ExerciseCard({ id, entry, index, previous, restSeconds }: {
                 label={`Satz ${i + 1} ${s.done ? 'wieder öffnen' : 'erledigt'}`}
                 size="lg"
                 variant={s.done ? 'primary' : 'secondary'}
-                icon={<Check size={18} />}
+                icon={<DoneIcon isDone={s.done} size={18} />}
                 isDisabled={!s.done && s.reps < 1}
                 onClick={() => void toggleSet(id, index, i, restSeconds)}
               />

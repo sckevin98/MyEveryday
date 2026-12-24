@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Check, Flame, Plus } from 'lucide-react';
+import { Flame, Plus } from 'lucide-react';
 import { Button } from '@astryxdesign/core/Button';
 import { Card } from '@astryxdesign/core/Card';
 import { ClickableCard } from '@astryxdesign/core/ClickableCard';
@@ -11,6 +11,7 @@ import { ProgressBar } from '@astryxdesign/core/ProgressBar';
 import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
 import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Text } from '@astryxdesign/core/Text';
+import { DoneIcon } from '../../shared/DoneIcon';
 import { HabitEditor } from './HabitEditor';
 import { Heatmap } from './Heatmap';
 import { CATEGORY_LABELS } from './labels';
@@ -46,7 +47,7 @@ function HabitCard({ habit }: { habit: Habit }) {
           <IconButton
             label={done ? 'Erledigt, zurücksetzen' : 'Abhaken'}
             variant={done ? 'primary' : 'secondary'}
-            icon={done ? <Check size={16} /> : <Plus size={16} />}
+            icon={<DoneIcon isDone={done} open={Plus} size={16} />}
             onClick={(e) => {
               e.stopPropagation();
               void checkIn(habit.id);

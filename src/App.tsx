@@ -1,5 +1,5 @@
 import { type CSSProperties, lazy, Suspense } from 'react';
-import { Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router';
+import { Navigate, NavLink, Route, Routes, useLocation, useNavigate, useNavigationType } from 'react-router';
 import { LayoutGrid, Settings, Sun } from 'lucide-react';
 import { IconButton } from '@astryxdesign/core/IconButton';
 import { HabitsScreen } from './features/habits/HabitsScreen';
@@ -17,6 +17,7 @@ import { TodayScreen } from './features/today/TodayScreen';
 import { WeekScreen } from './features/week/WeekScreen';
 import { WeightScreen } from './features/weight/WeightScreen';
 import { areaOf, sceneFor } from './shared/areas';
+import { Scene } from './shared/Scene';
 import { useFavorites } from './shared/favorites';
 
 // Brings its own rules engine, so it loads on demand.
@@ -25,6 +26,8 @@ const ChessScreen = lazy(() => import('./features/chess/ChessScreen'));
 export default function App() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  // Only a tap inside the app fades the next screen in; opening the app or going back does not.
+  const isPush = useNavigationType() === 'PUSH';
   const favorites = useFavorites() ?? [];
   const area = areaOf(pathname);
   // An open area without its own tab belongs to "Alle".
@@ -33,12 +36,13 @@ export default function App() {
   return (
     <div className="app-frame" style={scene}>
       <div className="app">
+        <Scene />
         {/* Level and rank are global, so they sit above every module. */}
         <header className="app-header">
           <StatusBar />
           <IconButton label="Einstellungen" variant="ghost" icon={<Settings size={20} />} onClick={() => navigate('/settings')} />
         </header>
-        <main className="app-content">
+        <main key={pathname} className={`app-content${isPush ? ' page-enter' : ''}`}>
           <Routes>
             <Route path="/" element={<Navigate to="/today" replace />} />
             <Route path="/today" element={<TodayScreen />} />

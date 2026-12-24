@@ -27,6 +27,12 @@ export function Board({ fen, side, last, hint, isLocked, onMove }: Props) {
   const ranks = side === 'w' ? RANKS : [...RANKS].reverse();
   const files = side === 'w' ? FILES : [...FILES].reverse();
 
+  // Offset in squares from where the moved piece came, seen from this side of the board.
+  const slide = last ? ({
+    '--dx': files.indexOf(last[0]) - files.indexOf(last[2]),
+    '--dy': ranks.indexOf(Number(last[1])) - ranks.indexOf(Number(last[3])),
+  } as React.CSSProperties) : undefined;
+
   const tap = (square: Square) => {
     if (isLocked) return;
     if (from && goals?.has(square)) {
@@ -60,7 +66,15 @@ export function Board({ fen, side, last, hint, isLocked, onMove }: Props) {
             aria-label={`${square}${piece ? ` ${NAMES[piece.type]} ${piece.color === 'w' ? 'Weiß' : 'Schwarz'}` : ''}${goals?.has(square) ? ', möglicher Zug' : ''}`}
             onClick={() => tap(square)}
           >
-            {piece && <img src={pieceImage(piece.type, piece.color)} alt="" draggable={false} />}
+            {piece && (
+              <img
+                src={pieceImage(piece.type, piece.color)}
+                alt=""
+                draggable={false}
+                className={last?.slice(2, 4) === square ? 'moved' : undefined}
+                style={last?.slice(2, 4) === square ? slide : undefined}
+              />
+            )}
             {x === 0 && <span className="rank" aria-hidden>{rank}</span>}
             {y === 7 && <span className="file" aria-hidden>{file}</span>}
           </button>

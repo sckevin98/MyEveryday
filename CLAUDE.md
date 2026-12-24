@@ -23,6 +23,8 @@ calorie tracker. Astryx-specific agent rules live in `.claude/CLAUDE.md`.
 - `src/shared/theme.ts` extends the neutral Astryx theme with the logo palette; `src/shared/areas.ts`
   maps the first path segment to a background in `src/assets/scenes/` (WebP, about 880 px wide).
   Cards are translucent on purpose; anything sticky or stacked uses the opaque popover color.
+- Motion (end of `src/index.css`): the background drifts slowly, everything else only answers a tap.
+  Never animate because a screen opened; the user finds that annoying.
 - Data stays on the device. There is no backend; the JSON backup is the only copy elsewhere.
 
 ## Habits

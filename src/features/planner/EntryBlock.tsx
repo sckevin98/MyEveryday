@@ -1,7 +1,8 @@
 import { useNavigate } from 'react-router';
-import { Check, Dumbbell, Play, Star } from 'lucide-react';
+import { Dumbbell, Play, Star } from 'lucide-react';
 import { IconButton } from '@astryxdesign/core/IconButton';
 import { Text } from '@astryxdesign/core/Text';
+import { DoneIcon } from '../../shared/DoneIcon';
 import { startWorkout, usePlans } from '../fitness/store';
 import { todayKey } from '../habits/lib';
 import { type ResolvedEntry, toggleEntry } from './store';
@@ -32,7 +33,7 @@ function EntryAction({ entry }: { entry: ResolvedEntry }) {
       label={`${entry.title} ${entry.done ? 'wieder öffnen' : 'erledigt'}`}
       size="sm"
       variant={entry.done ? 'primary' : 'secondary'}
-      icon={<Check size={14} />}
+      icon={<DoneIcon isDone={entry.done} />}
       isDisabled={isTraining || entry.date > todayKey()}
       onClick={() => void toggleEntry(entry)}
     />

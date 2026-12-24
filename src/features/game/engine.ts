@@ -122,12 +122,12 @@ export const areaLevel = (xp: number) => levelFromXp(xp, 50, 25);
 export const overallLevel = (xp: number) => levelFromXp(xp, 100, 50);
 
 export const RANKS = [
-  { rank: 'S', minLevel: 45, color: '#eab308' },
-  { rank: 'A', minLevel: 30, color: '#f97316' },
-  { rank: 'B', minLevel: 20, color: '#a855f7' },
-  { rank: 'C', minLevel: 10, color: '#3b82f6' },
-  { rank: 'D', minLevel: 5, color: '#22c55e' },
-  { rank: 'E', minLevel: 1, color: '#94a3b8' },
+  { rank: 'S', minLevel: 45 },
+  { rank: 'A', minLevel: 30 },
+  { rank: 'B', minLevel: 20 },
+  { rank: 'C', minLevel: 10 },
+  { rank: 'D', minLevel: 5 },
+  { rank: 'E', minLevel: 1 },
 ] as const;
 
 export function rankFor(level: number) {

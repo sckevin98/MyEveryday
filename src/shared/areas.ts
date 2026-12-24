@@ -2,10 +2,13 @@ import {
   CalendarDays, ChartNoAxesColumn, ChessKnight, Dumbbell, ListChecks, type LucideIcon, Scale, Trophy, Utensils,
 } from 'lucide-react';
 import fitness from '../assets/scenes/fitness.webp';
+import games from '../assets/scenes/games.webp';
 import habits from '../assets/scenes/habits.webp';
 import nutrition from '../assets/scenes/nutrition.webp';
 import planner from '../assets/scenes/planner.webp';
 import status from '../assets/scenes/status.webp';
+import week from '../assets/scenes/week.webp';
+import weight from '../assets/scenes/weight.webp';
 
 export interface Area {
   path: string;
@@ -20,11 +23,11 @@ export interface Area {
 export const AREAS: Area[] = [
   { path: '/fitness', label: 'Fitness', icon: Dumbbell, group: 'Körper', scene: fitness },
   { path: '/nutrition', label: 'Kalorien', icon: Utensils, group: 'Körper', scene: nutrition },
-  { path: '/weight', label: 'Gewicht', icon: Scale, group: 'Körper', scene: fitness },
+  { path: '/weight', label: 'Gewicht', icon: Scale, group: 'Körper', scene: weight },
   { path: '/habits', label: 'Habits', icon: ListChecks, group: 'Alltag', scene: habits },
   { path: '/planner', label: 'Planer', icon: CalendarDays, group: 'Alltag', scene: planner },
-  { path: '/chess', label: 'Schach', icon: ChessKnight, group: 'Kopf', scene: habits },
-  { path: '/week', label: 'Woche', icon: ChartNoAxesColumn, group: 'Rückblick', scene: planner },
+  { path: '/chess', label: 'Schach', icon: ChessKnight, group: 'Kopf', scene: games },
+  { path: '/week', label: 'Woche', icon: ChartNoAxesColumn, group: 'Rückblick', scene: week },
   { path: '/status', label: 'Status', icon: Trophy, group: 'Rückblick', scene: status },
 ];
 

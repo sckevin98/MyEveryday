@@ -35,12 +35,16 @@ body {
   position: relative;
   /* The veil keeps text that sits directly on the scene readable. */
   --veil: light-dark(rgb(243 240 234 / 0.8), rgb(12 16 20 / 0.4));
-  background: linear-gradient(var(--veil), var(--veil)), var(--scene) center / cover;
   display: flex;
   flex-direction: column;
   height: 100%;
   max-width: 560px;
   margin: 0 auto;
+}
+
+/* Everything but the scene stacks above it. */
+.app > :not(.scene) {
+  position: relative;
 }
 
 .app-header {
@@ -186,16 +190,10 @@ body {
 }
 
 .rank-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   flex-shrink: 0;
-  border: 2px solid;
-  border-radius: var(--radius-element);
-  font-weight: 800;
-  background: var(--color-background-card);
+  /* The pictures leave room for wings and aura, so they may reach into the padding around them. */
+  margin: -8px -2px -8px -8px;
 }
-
 
 /* Fullscreen dialogs with a fixed action row: only the middle part scrolls. */
 .dialog-scroll {
@@ -473,7 +471,7 @@ body {
   border: 2px solid transparent;
   border-radius: var(--radius-container);
   background-size: cover;
-  background-position: center 75%;
+  background-position: center 95%;
   color: var(--color-on-dark);
   font-size: 16px;
   font-weight: 600;
@@ -671,4 +669,230 @@ body {
   width: 20%;
   border-radius: var(--radius-element);
   background: var(--square-light);
+}
+
+/* Motion. Two rules: the background moves so slowly that it never asks for attention, and
+   everything else only answers a tap. Nothing plays because a screen was opened. */
+.scene,
+.scene-picture,
+.scene-veil {
+  position: absolute;
+  inset: 0;
+}
+
+.scene {
+  overflow: hidden;
+}
+
+.scene-picture {
+  background: var(--scene) center / cover;
+  animation: scene-drift 50s ease-in-out infinite alternate;
+}
+
+.scene-veil {
+  /* Twice as strong at the top, where titles sit directly on lamps and lanterns. */
+  background: linear-gradient(var(--veil) 15%, transparent 35%), var(--veil);
+}
+
+.mote {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(rgb(255 214 140), rgb(255 190 100 / 0) 70%);
+  opacity: 0;
+  animation: mote-float 20s linear infinite;
+}
+
+.mote:nth-of-type(1) {
+  left: 36%;
+  top: 63%;
+  scale: 0.6;
+  animation-duration: 27s;
+  animation-delay: -12s;
+}
+
+.mote:nth-of-type(2) {
+  left: 67%;
+  top: 44%;
+  scale: 0.6;
+  animation-duration: 17s;
+  animation-delay: -0s;
+}
+
+.mote:nth-of-type(3) {
+  left: 57%;
+  top: 95%;
+  scale: 1;
+  animation-duration: 28s;
+  animation-delay: -24s;
+}
+
+.mote:nth-of-type(4) {
+  left: 13%;
+  top: 53%;
+  scale: 1;
+  animation-duration: 20s;
+  animation-delay: -24s;
+}
+
+.mote:nth-of-type(5) {
+  left: 28%;
+  top: 38%;
+  scale: 1;
+  animation-duration: 19s;
+  animation-delay: -0s;
+}
+
+.mote:nth-of-type(6) {
+  left: 88%;
+  top: 58%;
+  scale: 1;
+  animation-duration: 19s;
+  animation-delay: -5s;
+}
+
+.mote:nth-of-type(7) {
+  left: 45%;
+  top: 62%;
+  scale: 1;
+  animation-duration: 17s;
+  animation-delay: -27s;
+}
+
+.mote:nth-of-type(8) {
+  left: 83%;
+  top: 68%;
+  scale: 1.3;
+  animation-duration: 24s;
+  animation-delay: -7s;
+}
+
+.mote:nth-of-type(9) {
+  left: 28%;
+  top: 56%;
+  scale: 1.3;
+  animation-duration: 20s;
+  animation-delay: -2s;
+}
+
+.page-enter {
+  animation: page-enter var(--duration-fast-max) var(--ease-entrance);
+}
+
+.done-pop {
+  animation: done-pop var(--duration-medium) var(--ease-standard);
+}
+
+.xp-gain {
+  margin-left: auto;
+  padding-right: var(--spacing-2);
+  color: var(--color-accent);
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0;
+  animation: xp-gain 1.6s ease-out;
+}
+
+.bottom-nav svg {
+  transition: transform var(--duration-medium-min) var(--ease-standard);
+}
+
+.bottom-nav a.active svg {
+  transform: translateY(-1px) scale(1.12);
+}
+
+.area-tile {
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.area-tile:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.chess-board button:has(.moved) {
+  z-index: 1;
+}
+
+.chess-board .moved {
+  animation: piece-slide var(--duration-medium-min) var(--ease-move);
+}
+
+@keyframes scene-drift {
+  from {
+    transform: scale(1.03);
+  }
+  to {
+    transform: scale(1.1) translate(1.5%, -1.5%);
+  }
+}
+
+@keyframes mote-float {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.7;
+  }
+  60% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate(24px, -140px);
+    opacity: 0;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes done-pop {
+  0% {
+    transform: scale(0.4);
+  }
+  50% {
+    transform: scale(1.35);
+  }
+}
+
+@keyframes xp-gain {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  20%,
+  65% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes piece-slide {
+  from {
+    transform: translate(calc(var(--dx) * 100%), calc(var(--dy) * 100%));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-picture,
+  .mote,
+  .page-enter,
+  .done-pop,
+  .chess-board .moved {
+    animation: none;
+  }
+
+  .bottom-nav svg,
+  .area-tile {
+    transition: none;
+  }
 }

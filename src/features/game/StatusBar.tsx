@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { ClickableCard } from '@astryxdesign/core/ClickableCard';
 import { ProgressBar } from '@astryxdesign/core/ProgressBar';
@@ -8,16 +8,10 @@ import { useToast } from '@astryxdesign/core/Toast';
 import { AREAS, type Progress } from './engine';
 import { useProgress } from './store';
 
-export function RankBadge({ rank, color, size = 36 }: { rank: string; color: string; size?: number }) {
-  return (
-    <span
-      className="rank-badge"
-      style={{ width: size, height: size, fontSize: size * 0.5, borderColor: color, color }}
-      aria-label={`Rang ${rank}`}
-    >
-      {rank}
-    </span>
-  );
+const images = import.meta.glob<string>('../../assets/ranks/*.webp', { eager: true, query: '?url', import: 'default' });
+
+export function RankBadge({ rank, size }: { rank: string; size: number }) {
+  return <img className="rank-badge" src={images[`../../assets/ranks/${rank}.webp`]} width={size} height={size} alt={`Rang ${rank}`} />;
 }
 
 /** Toasts on level and rank changes, including drops caused by penalties. */
@@ -44,20 +38,32 @@ function useLevelToasts(p: Progress | undefined) {
   }, [p, toast]);
 }
 
+/** XP just earned, so every check-off anywhere gets a small answer in one place. */
+function useXpGain(total: number | undefined) {
+  const [state, setState] = useState<{ total?: number; gain: number; id: number }>({ gain: 0, id: 0 });
+  if (total !== undefined && total !== state.total) {
+    const gain = state.total === undefined ? 0 : total - state.total;
+    setState({ total, gain, id: state.id + 1 });
+  }
+  return state;
+}
+
 /** Compact level display shown above every screen; opens the status screen. */
 export function StatusBar() {
   const p = useProgress();
   const navigate = useNavigate();
   useLevelToasts(p);
+  const { gain, id } = useXpGain(p?.totalXp);
   if (!p) return null;
 
   return (
     <ClickableCard label="Status öffnen" onClick={() => navigate('/status')} padding={2}>
       <HStack gap={3} align="center">
-        <RankBadge rank={p.rank.rank} color={p.rank.color} />
+        <RankBadge rank={p.rank.rank} size={52} />
         <VStack gap={1} width="100%">
           <HStack justify="between">
             <Text weight="semibold" size="sm">Level {p.overall.level}</Text>
+            {gain > 0 && <span key={id} className="xp-gain" aria-hidden>+{gain} XP</span>}
             <Text type="supporting" size="xsm" hasTabularNumbers>
               {p.overall.into} / {p.overall.needed} XP
             </Text>

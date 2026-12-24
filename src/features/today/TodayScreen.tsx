@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router';
-import { Check, ChevronRight, Play, Plus } from 'lucide-react';
+import { ChevronRight, Play, Plus } from 'lucide-react';
 import { Button } from '@astryxdesign/core/Button';
 import { Card } from '@astryxdesign/core/Card';
 import { Heading } from '@astryxdesign/core/Heading';
@@ -8,6 +8,7 @@ import { ProgressBar } from '@astryxdesign/core/ProgressBar';
 import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Text } from '@astryxdesign/core/Text';
 import { saveBackup, snoozeBackup, useBackupState } from '../../shared/backup';
+import { DoneIcon } from '../../shared/DoneIcon';
 import { useNow } from '../../shared/useNow';
 import { nextPlans } from '../fitness/lib';
 import { startWorkout, usePlans, useWorkouts } from '../fitness/store';
@@ -89,7 +90,7 @@ function HabitsSection({ today }: { today: string }) {
               label={`${h.name}${count} ${isDone(h) ? 'zurücksetzen' : 'abhaken'}`}
               size="sm"
               variant={isDone(h) ? 'primary' : 'secondary'}
-              icon={isDone(h) ? <Check size={14} /> : undefined}
+              icon={<DoneIcon isDone={isDone(h)} />}
               onClick={() => void checkIn(h.id)}
             >
               {h.icon} {h.name}{count}
@@ -187,7 +188,7 @@ function QuestSection({ today }: { today: string }) {
             label={`${q.title} ${done.has(q.id) ? 'wieder öffnen' : 'erledigt'}`}
             size="sm"
             variant={done.has(q.id) ? 'primary' : 'secondary'}
-            icon={<Check size={14} />}
+            icon={<DoneIcon isDone={done.has(q.id)} />}
             onClick={() => void toggleBonus(today, q.id)}
           />
         </HStack>
