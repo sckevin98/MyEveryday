@@ -12,7 +12,8 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg', 'apple-touch-icon-180x180.png'],
+      includeAssets: ['favicon.ico', 'apple-touch-icon-180x180.png'],
+      workbox: { globPatterns: ['**/*.{js,css,html,webp}'] },
       manifest: {
         name: 'MyEveryday',
         short_name: 'MyEveryday',
@@ -20,8 +21,8 @@ export default defineConfig({
         lang: 'de',
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#0b0c0e',
-        theme_color: '#0b0c0e',
+        background_color: '#15181d',
+        theme_color: '#15181d',
         icons: [
           { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
