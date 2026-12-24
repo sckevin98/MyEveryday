@@ -1,6 +1,5 @@
 @import '@astryxdesign/core/reset.css';
 @import '@astryxdesign/core/astryx.css';
-@import '@astryxdesign/theme-neutral/theme.css';
 
 html,
 body,
@@ -14,8 +13,29 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Behind the phone-shaped column, wide screens show the same scene blurred. */
+.app-frame {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-background-body);
+  color: var(--color-text-primary);
+}
+
+.app-frame::before {
+  content: '';
+  position: absolute;
+  inset: -40px;
+  background: var(--scene) center / cover;
+  filter: blur(24px) brightness(0.6);
+}
+
 /* Content scrolls, bottom nav stays put; max width keeps it phone-shaped on desktop. */
 .app {
+  position: relative;
+  /* The veil keeps text that sits directly on the scene readable. */
+  --veil: light-dark(rgb(243 240 234 / 0.8), rgb(12 16 20 / 0.4));
+  background: linear-gradient(var(--veil), var(--veil)), var(--scene) center / cover;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -30,6 +50,8 @@ body {
 
 .app-content {
   flex: 1;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-emphasized) transparent;
   overflow-y: auto;
   padding: var(--spacing-4);
 }
@@ -37,7 +59,7 @@ body {
 .bottom-nav {
   display: flex;
   border-top: 1px solid var(--color-border);
-  background: var(--color-background-surface);
+  background: color-mix(in srgb, var(--color-background-surface) 90%, transparent);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
@@ -54,7 +76,7 @@ body {
 }
 
 .bottom-nav a.active {
-  color: var(--color-text-primary);
+  color: var(--color-accent);
   font-weight: 600;
 }
 
@@ -169,4 +191,214 @@ body {
   border-radius: var(--radius-element);
   font-weight: 800;
   background: var(--color-background-card);
+}
+
+
+/* Fullscreen dialogs with a fixed action row: only the middle part scrolls. */
+.dialog-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--spacing-4);
+}
+
+.dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+  padding: var(--spacing-3) var(--spacing-4);
+  padding-bottom: calc(var(--spacing-3) + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--color-border);
+}
+
+.exercise-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: var(--spacing-2);
+}
+
+.exercise-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-2);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-element);
+  background: var(--color-background-card);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  /* Long German compounds must wrap inside a narrow tile. */
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
+.exercise-tile[aria-pressed='true'] {
+  border-color: var(--color-accent);
+}
+
+.exercise-position {
+  position: absolute;
+  top: var(--spacing-1);
+  right: var(--spacing-1);
+  min-width: 20px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: 700;
+  text-align: center;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.set-grid {
+  display: grid;
+  grid-template-columns: 32px 1fr 1fr auto;
+  gap: var(--spacing-2);
+  align-items: center;
+}
+
+.set-row {
+  display: contents;
+}
+
+/* Stays visible while scrolling through the exercises. */
+.rest-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+  padding: var(--spacing-2) var(--spacing-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-element);
+  background: var(--color-background-popover);
+}
+
+/* Planner */
+.week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--spacing-1);
+}
+
+.week-strip button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--spacing-2) 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-element);
+  background: var(--color-background-card);
+  color: var(--color-text-primary);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.week-strip strong {
+  font-size: 16px;
+}
+
+.week-strip .today strong {
+  color: var(--color-accent);
+}
+
+.week-strip button[aria-pressed='true'] {
+  border-color: var(--color-accent);
+  background: var(--color-accent-muted);
+}
+
+.week-strip .dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+
+.week-strip .dot[data-on] {
+  background: var(--color-accent);
+}
+
+/* --hour-height matches HOUR_HEIGHT in PlannerScreen.tsx. */
+.timeline {
+  --hour-height: 64px;
+  --hour-label: 48px;
+  position: relative;
+}
+
+.timeline-hour {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  height: var(--hour-height);
+  padding: 4px 0 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  background: none;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Lets taps on free space through to the hour buttons below. */
+.timeline-entries {
+  position: absolute;
+  inset: 0 0 0 var(--hour-label);
+  pointer-events: none;
+}
+
+.timeline-entries .plan-entry {
+  pointer-events: auto;
+}
+
+.timeline-now {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 2px solid var(--color-text-error);
+}
+
+.plan-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-1);
+  overflow: hidden;
+  padding-inline: var(--spacing-2) 1px;
+  padding-top: 1px;
+  border-inline-start: 3px solid var(--color-accent);
+  border-radius: var(--radius-inner);
+  background: var(--color-accent-muted);
+}
+
+.plan-entry.important {
+  border-inline-start-color: light-dark(#b45309, #fbbf24);
+}
+
+.plan-entry.done {
+  opacity: 0.6;
+}
+
+.plan-entry-title {
+  flex: 1;
+  align-self: stretch;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.inline-icon {
+  display: inline;
+  margin-inline-end: 4px;
 }

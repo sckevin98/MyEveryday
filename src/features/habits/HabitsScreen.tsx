@@ -40,7 +40,7 @@ function HabitCard({ habit }: { habit: Habit }) {
           <div className="card-title">
             <Text weight="semibold" maxLines={1}>{habit.name}</Text>
             <Text type="supporting" size="xsm">
-              <Flame size={11} color={habit.color} aria-hidden /> {streak} {streak === 1 ? 'Tag' : 'Tage'}
+              <Flame size={11} color={habit.color} style={{ display: 'inline' }} aria-hidden /> {streak} {streak === 1 ? 'Tag' : 'Tage'}
             </Text>
           </div>
           <IconButton

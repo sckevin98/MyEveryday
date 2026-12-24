@@ -1,5 +1,7 @@
 import Dexie, { type EntityTable, type Table } from 'dexie';
+import type { Exercise, Plan, Workout } from './features/fitness/lib';
 import type { DateKey, Habit } from './features/habits/lib';
+import type { PlanEntry, Review } from './features/planner/lib';
 
 export interface MetaRow {
   key: string;
@@ -17,6 +19,12 @@ export const db = new Dexie('myeveryday') as Dexie & {
   habits: EntityTable<Habit, 'id'>;
   meta: EntityTable<MetaRow, 'key'>;
   bonusDone: Table<BonusDone, [DateKey, string]>;
+  /** Custom exercises only; the built-in ones live in features/fitness/exercises.ts. */
+  exercises: EntityTable<Exercise, 'id'>;
+  plans: EntityTable<Plan, 'id'>;
+  workouts: EntityTable<Workout, 'id'>;
+  planEntries: EntityTable<PlanEntry, 'id'>;
+  reviews: EntityTable<Review, 'date'>;
 };
 
 db.version(1).stores({
@@ -28,35 +36,63 @@ db.version(2).stores({
   bonusDone: '[date+questId], date',
 });
 
+db.version(3).stores({
+  exercises: 'id',
+  plans: 'id, createdAt',
+  workouts: 'id, startedAt',
+});
+
+db.version(4).stores({
+  planEntries: 'id, date',
+  reviews: 'date',
+});
+
 export interface Backup {
   app: 'myeveryday';
-  version: 2;
+  version: 4;
   exportedAt: string;
   habits: Habit[];
   meta?: MetaRow[];
   bonusDone?: BonusDone[];
+  exercises?: Exercise[];
+  plans?: Plan[];
+  workouts?: Workout[];
+  planEntries?: PlanEntry[];
+  reviews?: Review[];
 }
 
-const ALL_TABLES = () => [db.habits, db.meta, db.bonusDone];
+const ALL_TABLES = () => [
+  db.habits, db.meta, db.bonusDone, db.exercises, db.plans, db.workouts, db.planEntries, db.reviews,
+];
 
 export async function exportBackup(): Promise<Backup> {
   return {
     app: 'myeveryday',
-    version: 2,
+    version: 4,
     exportedAt: new Date().toISOString(),
     habits: await db.habits.toArray(),
     meta: await db.meta.toArray(),
     bonusDone: await db.bonusDone.toArray(),
+    exercises: await db.exercises.toArray(),
+    plans: await db.plans.toArray(),
+    workouts: await db.workouts.toArray(),
+    planEntries: await db.planEntries.toArray(),
+    reviews: await db.reviews.toArray(),
   };
 }
 
 /** Replaces everything with the backup. Old MyHabits backups only carry habits. */
-export async function restoreBackup(b: Pick<Backup, 'habits' | 'meta' | 'bonusDone'>): Promise<void> {
+export async function restoreBackup(b: Omit<Backup, 'app' | 'version' | 'exportedAt'>): Promise<void> {
   await db.transaction('rw', ALL_TABLES(), async () => {
     await Promise.all(ALL_TABLES().map((t) => t.clear()));
     await db.habits.bulkPut(b.habits.map((h, i) => ({ ...h, order: h.order ?? i })));
     if (b.meta) await db.meta.bulkPut(b.meta);
     if (b.bonusDone) await db.bonusDone.bulkPut(b.bonusDone);
+    if (b.exercises) await db.exercises.bulkPut(b.exercises);
+    if (b.plans) await db.plans.bulkPut(b.plans);
+    if (b.workouts) await db.workouts.bulkPut(b.workouts);
+    if (b.planEntries) await db.planEntries.bulkPut(b.planEntries);
+    if (b.reviews) await db.reviews.bulkPut(b.reviews);
   });
 }
 

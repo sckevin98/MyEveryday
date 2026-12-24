@@ -7,8 +7,8 @@ Self-built everyday tools that replace paid subscriptions, packaged as one insta
 |---|---|
 | Habit tracker (streaks, heatmap, HabitKit/CSV import) | done |
 | Leveling: XP, area levels, ranks E to S, penalties, daily bonus quests | done |
-| Daily planner | planned |
-| Fitness tracker | planned |
+| Daily planner: timeline with fixed times, week view, daily look back, XP | done |
+| Fitness tracker: plans, set logging, rest timer, records, XP | done |
 | Calorie tracker (Open Food Facts, barcode scan) | planned |
 
 Built with Vite, React 19, TypeScript, the [Astryx](https://github.com/meta/astryx) design system,

@@ -1,6 +1,6 @@
 # MyEveryday
 
-Personal everyday tools in one installable PWA: habits (done), daily planner, fitness and
+Personal everyday tools in one installable PWA: habits, fitness and daily planner (done),
 calorie tracker (planned). Astryx-specific agent rules live in `.claude/CLAUDE.md`.
 
 ## Commands
@@ -18,6 +18,9 @@ calorie tracker (planned). Astryx-specific agent rules live in `.claude/CLAUDE.m
   must include every module's tables.
 - `src/features/<module>/`: `lib.ts` holds pure, tested logic; `store.ts` holds Dexie
   reads (`useLiveQuery`) and writes; screens are `*Screen.tsx`.
+- `src/shared/theme.ts` extends the neutral Astryx theme with the logo palette; `src/shared/scenes.ts`
+  maps the first path segment to a background in `src/assets/scenes/` (WebP, about 880 px wide).
+  Cards are translucent on purpose; anything sticky or stacked uses the opaque popover color.
 - Data stays on the device. There is no backend; the JSON backup is the only copy elsewhere.
 
 ## Habits
@@ -30,10 +33,24 @@ come from `labels.ts`.
 `habitkit_export.json` in the repo root holds personal data. It is gitignored and the test that
 uses it skips when it is missing.
 
+## Fitness
+
+Design: `docs/superpowers/specs/2026-12-24-fitness-tracker-design.md`. Built-in exercises live in
+`exercises.ts` (ids are stored in user data, never rename them), only custom ones are in Dexie.
+Pictograms are drawn per movement in `pictograms.ts`. A workout without `finishedAt` is the
+running one; there is at most one. Records and XP are recomputed, never stored. The habit linked
+through `meta['fitness.habitId']` gives no XP of its own on training days.
+
+## Planner
+
+Design: `docs/superpowers/specs/2026-12-24-planner-design.md`. An entry with a `ref` points to a
+habit or training plan; its title and done state are read live from there (`useEntries`), its own
+`done` is unused. A review is stored under the day it looks back at.
+
 ## Leveling (`src/features/game/`)
 
 One global XP system across all modules. `engine.ts` recomputes everything from raw data on
-each render (habit entries, `bonusDone` rows, `meta['game.startDate']`). No XP totals are
+each render (habit entries, `bonusDone` rows, workouts, planner, `meta['game.startDate']`). No XP totals are
 stored, so the score cannot drift from what was logged, and the engine is fully unit-tested.
 
 - Four areas (Stärke, Vitalität, Geist, Disziplin). Habits map to an area by category through

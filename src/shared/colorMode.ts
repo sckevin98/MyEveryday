@@ -8,7 +8,8 @@ const listeners = new Set<() => void>();
 
 function read(): ColorMode {
   const v = localStorage.getItem(KEY);
-  return v === 'light' || v === 'dark' ? v : 'system';
+  // Dark by default: the background scenes are night pictures.
+  return v === 'light' || v === 'system' ? v : 'dark';
 }
 
 export function setColorMode(mode: ColorMode): void {

@@ -28,6 +28,14 @@ export const XP = {
   missedHabit: -15,
   /** Every scheduled habit of a day done; credited to discipline. */
   perfectDay: 20,
+  trainingDay: 30,
+  record: 10,
+  /** Records beyond this give no XP that day. */
+  recordsPerDayMax: 3,
+  task: 5,
+  /** Tasks beyond this give no XP that day, so splitting them up does not pay off. */
+  tasksPerDayMax: 5,
+  review: 10,
 };
 
 export interface BonusQuest {
@@ -121,7 +129,22 @@ export function rankFor(level: number) {
 }
 
 // ── progress computation ─────────────────────────────────────────────────────
-export type EventKind = 'habit' | 'missed' | 'perfect' | 'bonus';
+export type EventKind = 'habit' | 'missed' | 'perfect' | 'bonus' | 'training' | 'record' | 'task' | 'review';
+
+/** Done tasks and the look back, from the planner module. */
+export interface PlannerDay {
+  date: DateKey;
+  tasks: string[];
+  isReviewed: boolean;
+}
+
+/** A day with at least one finished workout, from the fitness module. */
+export interface TrainingDay {
+  date: DateKey;
+  label: string;
+  /** Names of the exercises with a new record. */
+  records: string[];
+}
 
 export interface XpEvent {
   date: DateKey;
@@ -143,6 +166,10 @@ export interface Progress {
 export interface ProgressInput {
   habits: Habit[];
   bonusDone: { date: DateKey; questId: string }[];
+  training?: TrainingDay[];
+  /** Checked off by a workout; gives no XP of its own on training days, so nothing counts twice. */
+  trainingHabitId?: string;
+  planner?: PlannerDay[];
   /** First day that counts. Earlier history (e.g. imports) gives no XP and no penalties. */
   startDate: DateKey;
   today: DateKey;
@@ -166,12 +193,15 @@ export function areaOf(habit: Habit): AreaId {
   return CATEGORY_AREA[habit.category] ?? 'discipline';
 }
 
-export function computeProgress({ habits, bonusDone, startDate, today }: ProgressInput): Progress {
+export function computeProgress({ habits, bonusDone, training = [], trainingHabitId, planner = [], startDate, today }: ProgressInput): Progress {
   const xp: Record<AreaId, number> = { strength: 0, vitality: 0, mind: 0, discipline: 0 };
   const events: XpEvent[] = [];
   const questById = new Map(BONUS_QUESTS.map((q) => [q.id, q]));
   const bonusByDate = new Map<DateKey, string[]>();
   for (const b of bonusDone) bonusByDate.set(b.date, [...(bonusByDate.get(b.date) ?? []), b.questId]);
+
+  const plannerByDate = new Map(planner.map((p) => [p.date, p]));
+  const trainingByDate = new Map(training.map((t) => [t.date, t]));
 
   const active = habits.filter((h) => !h.archived);
   const add = (e: XpEvent) => {
@@ -186,6 +216,7 @@ export function computeProgress({ habits, bonusDone, startDate, today }: Progres
     const dayEnd = addDays(d, 1).getTime();
     let scheduledCount = 0;
     let scheduledDone = 0;
+    const trained = trainingByDate.get(key);
 
     for (const h of active) {
       if (h.createdAt >= dayEnd) continue; // did not exist yet that day
@@ -194,11 +225,25 @@ export function computeProgress({ habits, bonusDone, startDate, today }: Progres
       if (scheduled) scheduledCount++;
       if (done) {
         if (scheduled) scheduledDone++;
+        if (trained && h.id === trainingHabitId) continue;
         add({ date: key, area: areaOf(h), xp: XP.habitDone + streakAt(h, d, XP.streakBonusMax), kind: 'habit', label: h.name });
       } else if (scheduled && isPast) {
         add({ date: key, area: areaOf(h), xp: XP.missedHabit, kind: 'missed', label: h.name });
       }
     }
+
+    if (trained) {
+      add({ date: key, area: 'strength', xp: XP.trainingDay, kind: 'training', label: trained.label });
+      for (const name of trained.records.slice(0, XP.recordsPerDayMax)) {
+        add({ date: key, area: 'strength', xp: XP.record, kind: 'record', label: `Rekord: ${name}` });
+      }
+    }
+
+    const planned = plannerByDate.get(key);
+    for (const title of planned?.tasks.slice(0, XP.tasksPerDayMax) ?? []) {
+      add({ date: key, area: 'discipline', xp: XP.task, kind: 'task', label: title });
+    }
+    if (planned?.isReviewed) add({ date: key, area: 'discipline', xp: XP.review, kind: 'review', label: 'Rückblick' });
 
     if (scheduledCount > 0 && scheduledDone === scheduledCount) {
       add({ date: key, area: 'discipline', xp: XP.perfectDay, kind: 'perfect', label: 'Perfekter Tag' });

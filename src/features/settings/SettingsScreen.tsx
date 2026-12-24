@@ -3,12 +3,15 @@ import { Banner } from '@astryxdesign/core/Banner';
 import { Button } from '@astryxdesign/core/Button';
 import { Card } from '@astryxdesign/core/Card';
 import { Heading } from '@astryxdesign/core/Heading';
+import { Selector } from '@astryxdesign/core/Selector';
 import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
-import { VStack } from '@astryxdesign/core/Stack';
+import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Text } from '@astryxdesign/core/Text';
 import { db, exportBackup, restoreBackup, wipeAll } from '../../db';
 import { isNativeBackup, mergeCsvImport, parseCsv, parseHabitKit, todayKey } from '../habits/lib';
 import { appendHabits, replaceAllHabits } from '../habits/store';
+import { formatTime } from '../planner/lib';
+import { setPlannerHours, usePlannerHours } from '../planner/store';
 import { type ColorMode, setColorMode, useColorMode } from '../../shared/colorMode';
 
 type Msg = { status: 'success' | 'error'; text: string } | null;
@@ -38,12 +41,31 @@ async function importFile(file: File): Promise<string | null> {
   if (isNativeBackup(json)) {
     if (!confirm('Alle aktuellen Daten durch dieses Backup ersetzen?')) return null;
     await restoreBackup(json);
-    return `${json.habits.length} Habits wiederhergestellt.`;
+    return 'Backup wiederhergestellt.';
   }
   const imported = parseHabitKit(json);
   if (!confirm(`${imported.length} Habits aus HabitKit zu deinen bestehenden hinzufügen?`)) return null;
   await appendHabits(imported);
   return `${imported.length} Habits aus HabitKit importiert.`;
+}
+
+const hourOptions = (from: number, to: number) =>
+  Array.from({ length: to - from + 1 }, (_, i) => ({ value: String(from + i), label: formatTime((from + i) * 60) }));
+
+function PlannerSettings() {
+  const hours = usePlannerHours();
+  if (!hours) return null;
+  return (
+    <Card padding={4}>
+      <VStack gap={3}>
+        <Text weight="semibold">Planer</Text>
+        <HStack gap={3}>
+          <Selector label="Tag beginnt um" width="100%" options={hourOptions(0, hours.to - 1)} value={String(hours.from)} onChange={(v) => void setPlannerHours(Number(v), hours.to)} />
+          <Selector label="Tag endet um" width="100%" options={hourOptions(hours.from + 1, 24)} value={String(hours.to)} onChange={(v) => void setPlannerHours(hours.from, Number(v))} />
+        </HStack>
+      </VStack>
+    </Card>
+  );
 }
 
 export function SettingsScreen() {
@@ -65,6 +87,8 @@ export function SettingsScreen() {
           </SegmentedControl>
         </VStack>
       </Card>
+
+      <PlannerSettings />
 
       <Card padding={4}>
         <VStack gap={3}>

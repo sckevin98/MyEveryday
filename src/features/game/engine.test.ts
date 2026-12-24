@@ -68,6 +68,35 @@ describe('computeProgress', () => {
   });
 });
 
+describe('training', () => {
+  const base = { bonusDone: [], startDate: '2026-03-02', today: '2026-03-04' };
+  const day = { date: '2026-03-03', label: 'Push', records: ['a', 'b', 'c', 'd'] };
+
+  test('a training day gives strength XP and at most three records', () => {
+    const p = computeProgress({ ...base, habits: [], training: [day, { ...day, date: '2026-03-01' }] });
+    expect(p.areas.strength.xp).toBe(XP.trainingDay + 3 * XP.record);
+  });
+
+  test('the linked habit gives no extra XP that day but still completes it', () => {
+    const habits = [habit({ entries: { '2026-03-03': 1 }, schedule: [1] })];
+    const p = computeProgress({ ...base, habits, training: [{ ...day, records: [] }], trainingHabitId: 'h1' });
+    expect(p.areas.strength.xp).toBe(XP.trainingDay);
+    expect(p.areas.discipline.xp).toBe(XP.perfectDay);
+  });
+
+  test('days without training cost nothing', () => {
+    expect(computeProgress({ ...base, habits: [], training: [] }).events).toEqual([]);
+  });
+});
+
+test('planner: tasks are capped per day and the look back adds discipline XP', () => {
+  const p = computeProgress({
+    habits: [], bonusDone: [], startDate: '2026-03-02', today: '2026-03-04',
+    planner: [{ date: '2026-03-03', tasks: ['1', '2', '3', '4', '5', '6'], isReviewed: true }],
+  });
+  expect(p.areas.discipline.xp).toBe(5 * XP.task + XP.review);
+});
+
 describe('bonus quests', () => {
   test('stable per date and spread over different areas', () => {
     const a = bonusQuestsFor('2026-03-04');

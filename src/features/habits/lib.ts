@@ -262,6 +262,8 @@ export function parseHabitKit(obj: any, options: { skipEmpty?: boolean } = {}): 
 
 /** Old MyHabits backups store habits[].entries as an object map; HabitKit does not. */
 export function isNativeBackup(obj: any): obj is { habits: Habit[] } {
+  // Our own export may hold no habits at all, only data of other modules.
+  if (obj?.app === 'myeveryday' && Array.isArray(obj.habits)) return true;
   return !!obj && Array.isArray(obj.habits) && obj.habits.length > 0
     && typeof obj.habits[0].entries === 'object' && !Array.isArray(obj.habits[0].entries);
 }
