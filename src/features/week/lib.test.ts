@@ -21,6 +21,7 @@ test('week stats count only that week, and habits only up to today', () => {
     goals: [{ from: '2026-12-01', kcal: 2000, protein: 100 }],
     tasks: [{ ...task, id: 'a', date: '2026-12-24' }, { ...task, id: 'b', date: '2026-12-20' }],
     reviews: [{ date: '2026-12-22', filledOn: '2026-12-23', answers: {}, gratitude: 'Kaffee' }],
+    puzzles: [{ id: 'p', date: '2026-12-24', mateIn: 2, isClean: true }, { id: 'q', date: '2026-12-20', mateIn: 2, isClean: true }],
     events: [
       { date: '2026-12-22', area: 'mind', xp: 10, kind: 'habit', label: '' },
       { date: '2026-12-23', area: 'mind', xp: -15, kind: 'missed', label: '' },
@@ -28,5 +29,5 @@ test('week stats count only that week, and habits only up to today', () => {
     ],
     today: '2026-12-24',
   });
-  expect(s).toMatchObject({ xp: -5, habitsDone: 2, habitsDue: 4, avgKcal: 1500, proteinDays: 1, tasksDone: 1, trainings: 0, gratitude: ['Kaffee'] });
+  expect(s).toMatchObject({ xp: -5, habitsDone: 2, habitsDue: 4, avgKcal: 1500, proteinDays: 1, tasksDone: 1, puzzles: 1, trainings: 0, gratitude: ['Kaffee'] });
 });

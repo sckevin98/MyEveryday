@@ -56,6 +56,12 @@ nutrient values, they never reference a food. `off.ts` talks to Open Food Facts:
 product reads per minute, so search on submit only, and keep the source credit in the picker.
 Never add XP for eating less. `Scanner.tsx` is lazy-loaded (WebAssembly).
 
+## Chess
+
+Design: `docs/superpowers/specs/2026-12-24-chess-design.md`. Mate puzzles are static files in
+`src/assets/chess/` (sorted by rating, the levels rely on it). `rules.ts` is the only user of
+`chess.js`; keep it out of `lib.ts`, which the XP store imports at app start.
+
 ## Leveling (`src/features/game/`)
 
 One global XP system across all modules. `engine.ts` recomputes everything from raw data on

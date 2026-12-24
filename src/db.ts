@@ -1,6 +1,7 @@
 import Dexie, { type EntityTable, type Table } from 'dexie';
 import type { Exercise, Plan, Workout } from './features/fitness/lib';
 import type { DateKey, Habit } from './features/habits/lib';
+import type { SolvedPuzzle } from './features/chess/lib';
 import type { DiaryEntry, Food, Meal } from './features/nutrition/lib';
 import type { PlanEntry, Review } from './features/planner/lib';
 import type { WeightEntry } from './features/weight/lib';
@@ -32,6 +33,7 @@ export const db = new Dexie('myeveryday') as Dexie & {
   meals: EntityTable<Meal, 'id'>;
   diary: EntityTable<DiaryEntry, 'id'>;
   weights: EntityTable<WeightEntry, 'date'>;
+  solvedPuzzles: EntityTable<SolvedPuzzle, 'id'>;
 };
 
 db.version(1).stores({
@@ -64,9 +66,13 @@ db.version(6).stores({
   weights: 'date',
 });
 
+db.version(7).stores({
+  solvedPuzzles: 'id, date',
+});
+
 export interface Backup {
   app: 'myeveryday';
-  version: 6;
+  version: 7;
   exportedAt: string;
   habits: Habit[];
   meta?: MetaRow[];
@@ -80,17 +86,19 @@ export interface Backup {
   meals?: Meal[];
   diary?: DiaryEntry[];
   weights?: WeightEntry[];
+  solvedPuzzles?: SolvedPuzzle[];
 }
 
 const ALL_TABLES = () => [
   db.habits, db.meta, db.bonusDone, db.exercises, db.plans, db.workouts, db.planEntries, db.reviews,
   db.foods, db.meals, db.diary, db.weights,
+  db.solvedPuzzles,
 ];
 
 export async function exportBackup(): Promise<Backup> {
   return {
     app: 'myeveryday',
-    version: 6,
+    version: 7,
     exportedAt: new Date().toISOString(),
     habits: await db.habits.toArray(),
     meta: await db.meta.toArray(),
@@ -104,6 +112,7 @@ export async function exportBackup(): Promise<Backup> {
     meals: await db.meals.toArray(),
     diary: await db.diary.toArray(),
     weights: await db.weights.toArray(),
+    solvedPuzzles: await db.solvedPuzzles.toArray(),
   };
 }
 
@@ -123,6 +132,7 @@ export async function restoreBackup(b: Omit<Backup, 'app' | 'version' | 'exporte
     if (b.meals) await db.meals.bulkPut(b.meals);
     if (b.diary) await db.diary.bulkPut(b.diary);
     if (b.weights) await db.weights.bulkPut(b.weights);
+    if (b.solvedPuzzles) await db.solvedPuzzles.bulkPut(b.solvedPuzzles);
   });
 }
 

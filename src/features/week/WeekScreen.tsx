@@ -30,6 +30,7 @@ const ROWS: { title: string; rows: { label: string; value: (s: WeekStats) => str
     rows: [
       { label: 'Habits erledigt', value: (s) => `${s.habitsDone} von ${s.habitsDue}` },
       { label: 'Aufgaben erledigt', value: (s) => String(s.tasksDone) },
+      { label: 'Schachaufgaben gelöst', value: (s) => String(s.puzzles) },
     ],
   },
 ];
@@ -47,6 +48,7 @@ export function WeekScreen() {
     goals: await readGoals(),
     tasks: await db.planEntries.toArray(),
     reviews: await db.reviews.toArray(),
+    puzzles: await db.solvedPuzzles.toArray(),
   }));
   if (!progress || !data) return null;
 

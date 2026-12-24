@@ -1,4 +1,5 @@
 // Pure week review: no React, no storage.
+import type { SolvedPuzzle } from '../chess/lib.ts';
 import { findRecords, volume, type Workout } from '../fitness/lib.ts';
 import type { XpEvent } from '../game/engine.ts';
 import { addDays, type DateKey, type Habit, keyToDate, weekdayIndex } from '../habits/lib.ts';
@@ -12,6 +13,7 @@ export interface WeekInput {
   goals: Goal[];
   tasks: PlanEntry[];
   reviews: Review[];
+  puzzles: SolvedPuzzle[];
   events: XpEvent[];
   today: DateKey;
 }
@@ -27,6 +29,7 @@ export interface WeekStats {
   avgKcal?: number;
   proteinDays: number;
   tasksDone: number;
+  puzzles: number;
   gratitude: string[];
 }
 
@@ -59,6 +62,7 @@ export function weekStats(week: DateKey[], input: WeekInput): WeekStats {
     avgKcal: foodDays ? sumNutrients(diary).kcal / foodDays : undefined,
     proteinDays: nutritionDays(diary, input.goals).filter((d) => d.isProteinMet).length,
     tasksDone: input.tasks.filter((t) => days.has(t.date) && t.done && !t.ref).length,
+    puzzles: input.puzzles.filter((p) => days.has(p.date)).length,
     gratitude: input.reviews.filter((r) => days.has(r.date) && r.gratitude).sort((a, b) => a.date.localeCompare(b.date)).map((r) => r.gratitude),
   };
 }

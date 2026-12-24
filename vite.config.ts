@@ -13,11 +13,11 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'apple-touch-icon-180x180.png'],
-      workbox: { globPatterns: ['**/*.{js,css,html,webp,wasm}'] },
+      workbox: { globPatterns: ['**/*.{js,css,html,webp,wasm,svg}'] },
       manifest: {
         name: 'MyEveryday',
         short_name: 'MyEveryday',
-        description: 'Habits, Planer, Fitness und Kalorien an einem Ort. Funktioniert offline.',
+        description: 'Habits, Planer, Fitness, Kalorien und Schach an einem Ort. Funktioniert offline.',
         lang: 'de',
         display: 'standalone',
         orientation: 'portrait',

@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { type CSSProperties, lazy, Suspense } from 'react';
 import { Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router';
 import { LayoutGrid, Settings, Sun } from 'lucide-react';
 import { IconButton } from '@astryxdesign/core/IconButton';
@@ -18,6 +18,9 @@ import { WeekScreen } from './features/week/WeekScreen';
 import { WeightScreen } from './features/weight/WeightScreen';
 import { areaOf, sceneFor } from './shared/areas';
 import { useFavorites } from './shared/favorites';
+
+// Brings its own rules engine, so it loads on demand.
+const ChessScreen = lazy(() => import('./features/chess/ChessScreen'));
 
 export default function App() {
   const { pathname } = useLocation();
@@ -41,6 +44,7 @@ export default function App() {
             <Route path="/today" element={<TodayScreen />} />
             <Route path="/areas" element={<AreasScreen />} />
             <Route path="/weight" element={<WeightScreen />} />
+            <Route path="/chess" element={<Suspense><ChessScreen /></Suspense>} />
             <Route path="/week" element={<WeekScreen />} />
             <Route path="/habits" element={<HabitsScreen />} />
             <Route path="/habits/:id" element={<HabitDetailScreen />} />
