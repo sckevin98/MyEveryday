@@ -1,0 +1,20 @@
+import { useLiveQuery } from 'dexie-react-hooks';
+import { db } from '../db';
+import { type Area, AREAS } from './areas';
+
+const KEY = 'nav.favorites';
+export const MAX_FAVORITES = 3;
+const DEFAULT = ['/fitness', '/nutrition', '/planner'];
+
+/** Areas pinned to the bottom bar, in the order they were picked. */
+export function useFavorites(): Area[] | undefined {
+  return useLiveQuery(async () => {
+    const row = await db.meta.get(KEY);
+    const paths = row ? (JSON.parse(row.value) as string[]) : DEFAULT;
+    return paths.flatMap((p) => AREAS.find((a) => a.path === p) ?? []);
+  });
+}
+
+export async function setFavorites(areas: Area[]): Promise<void> {
+  await db.meta.put({ key: KEY, value: JSON.stringify(areas.slice(0, MAX_FAVORITES).map((a) => a.path)) });
+}

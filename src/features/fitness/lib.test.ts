@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 import { EXERCISES } from './exercises.ts';
 import { PICTOGRAMS } from './pictograms.ts';
 import {
-  bestEver, type Exercise, findRecords, finishWorkout, formatClock, formatSets, lastSets, prefillSets,
+  bestEver, type Exercise, findRecords, finishWorkout, formatClock, formatSets, lastSets, nextPlans, prefillSets,
   trainingDays, type Workout, type WorkoutSet, workoutSummary,
 } from './lib.ts';
 
@@ -41,6 +41,12 @@ describe('finishWorkout', () => {
   test('is null when no set was done', () => {
     expect(finishWorkout(workout(1, [set(60, 10, false)]), 9000)).toBeNull();
   });
+});
+
+test('nextPlans puts the plan first that was trained longest ago', () => {
+  const plan = (id: string) => ({ id, name: id, items: [], createdAt: 0 });
+  const done = [workout(1, [], { planId: 'a' }), workout(3, [], { planId: 'b' }), workout(4, [], { planId: 'a' })];
+  expect(nextPlans([plan('a'), plan('b'), plan('new')], done).map((p) => p.id)).toEqual(['new', 'b', 'a']);
 });
 
 describe('records', () => {

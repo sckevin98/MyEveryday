@@ -96,6 +96,12 @@ export function finishWorkout(w: Workout, now: number): Workout | null {
   return { ...rest, exercises, finishedAt: now };
 }
 
+/** Plans in training order: never done first, then the one that was longest ago. */
+export function nextPlans(plans: Plan[], workouts: Workout[]): Plan[] {
+  const last = (p: Plan) => Math.max(0, ...workouts.filter((w) => w.planId === p.id).map((w) => w.startedAt));
+  return [...plans].sort((a, b) => last(a) - last(b));
+}
+
 // ── records ──────────────────────────────────────────────────────────────────
 /** Estimated one-rep max (Epley). */
 export function oneRepMax({ kg, reps }: Pick<WorkoutSet, 'kg' | 'reps'>): number {

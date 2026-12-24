@@ -40,6 +40,9 @@ export const SLOTS: { id: Slot; label: string }[] = [
   { id: 'snack', label: 'Snacks' },
 ];
 
+/** The slot one is most likely eating at this hour. */
+export const slotAt = (hour: number): Slot => (hour < 11 ? 'breakfast' : hour < 15 ? 'lunch' : hour < 17 ? 'snack' : 'dinner');
+
 export interface DiaryEntry extends FoodItem {
   id: string;
   date: DateKey;

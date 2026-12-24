@@ -3,6 +3,7 @@ import type { Exercise, Plan, Workout } from './features/fitness/lib';
 import type { DateKey, Habit } from './features/habits/lib';
 import type { DiaryEntry, Food, Meal } from './features/nutrition/lib';
 import type { PlanEntry, Review } from './features/planner/lib';
+import type { WeightEntry } from './features/weight/lib';
 
 export interface MetaRow {
   key: string;
@@ -30,6 +31,7 @@ export const db = new Dexie('myeveryday') as Dexie & {
   foods: EntityTable<Food, 'id'>;
   meals: EntityTable<Meal, 'id'>;
   diary: EntityTable<DiaryEntry, 'id'>;
+  weights: EntityTable<WeightEntry, 'date'>;
 };
 
 db.version(1).stores({
@@ -58,9 +60,13 @@ db.version(5).stores({
   diary: 'id, date',
 });
 
+db.version(6).stores({
+  weights: 'date',
+});
+
 export interface Backup {
   app: 'myeveryday';
-  version: 5;
+  version: 6;
   exportedAt: string;
   habits: Habit[];
   meta?: MetaRow[];
@@ -73,17 +79,18 @@ export interface Backup {
   foods?: Food[];
   meals?: Meal[];
   diary?: DiaryEntry[];
+  weights?: WeightEntry[];
 }
 
 const ALL_TABLES = () => [
   db.habits, db.meta, db.bonusDone, db.exercises, db.plans, db.workouts, db.planEntries, db.reviews,
-  db.foods, db.meals, db.diary,
+  db.foods, db.meals, db.diary, db.weights,
 ];
 
 export async function exportBackup(): Promise<Backup> {
   return {
     app: 'myeveryday',
-    version: 5,
+    version: 6,
     exportedAt: new Date().toISOString(),
     habits: await db.habits.toArray(),
     meta: await db.meta.toArray(),
@@ -96,6 +103,7 @@ export async function exportBackup(): Promise<Backup> {
     foods: await db.foods.toArray(),
     meals: await db.meals.toArray(),
     diary: await db.diary.toArray(),
+    weights: await db.weights.toArray(),
   };
 }
 
@@ -114,6 +122,7 @@ export async function restoreBackup(b: Omit<Backup, 'app' | 'version' | 'exporte
     if (b.foods) await db.foods.bulkPut(b.foods);
     if (b.meals) await db.meals.bulkPut(b.meals);
     if (b.diary) await db.diary.bulkPut(b.diary);
+    if (b.weights) await db.weights.bulkPut(b.weights);
   });
 }
 

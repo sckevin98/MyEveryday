@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
-import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router';
-import { CalendarDays, Dumbbell, ListChecks, Settings, Utensils, type LucideIcon } from 'lucide-react';
+import { Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router';
+import { LayoutGrid, Settings, Sun } from 'lucide-react';
+import { IconButton } from '@astryxdesign/core/IconButton';
 import { HabitsScreen } from './features/habits/HabitsScreen';
 import { HabitDetailScreen } from './features/habits/HabitDetailScreen';
 import { FitnessScreen } from './features/fitness/FitnessScreen';
@@ -11,25 +12,20 @@ import { PlannerScreen } from './features/planner/PlannerScreen';
 import { SettingsScreen } from './features/settings/SettingsScreen';
 import { StatusBar } from './features/game/StatusBar';
 import { StatusScreen } from './features/game/StatusScreen';
-import { sceneFor } from './shared/scenes';
-
-interface Module {
-  path: string;
-  label: string;
-  icon: LucideIcon;
-}
-
-// One entry per tool. A new module gets a route below and an entry here.
-const MODULES: Module[] = [
-  { path: '/habits', label: 'Habits', icon: ListChecks },
-  { path: '/planner', label: 'Planer', icon: CalendarDays },
-  { path: '/fitness', label: 'Fitness', icon: Dumbbell },
-  { path: '/nutrition', label: 'Kalorien', icon: Utensils },
-  { path: '/settings', label: 'Einstellungen', icon: Settings },
-];
+import { AreasScreen } from './features/areas/AreasScreen';
+import { TodayScreen } from './features/today/TodayScreen';
+import { WeekScreen } from './features/week/WeekScreen';
+import { WeightScreen } from './features/weight/WeightScreen';
+import { areaOf, sceneFor } from './shared/areas';
+import { useFavorites } from './shared/favorites';
 
 export default function App() {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const favorites = useFavorites() ?? [];
+  const area = areaOf(pathname);
+  // An open area without its own tab belongs to "Alle".
+  const isInAll = pathname === '/areas' || (!!area && !favorites.includes(area));
   const scene = { '--scene': `url("${sceneFor(pathname)}")` } as CSSProperties;
   return (
     <div className="app-frame" style={scene}>
@@ -37,10 +33,15 @@ export default function App() {
         {/* Level and rank are global, so they sit above every module. */}
         <header className="app-header">
           <StatusBar />
+          <IconButton label="Einstellungen" variant="ghost" icon={<Settings size={20} />} onClick={() => navigate('/settings')} />
         </header>
         <main className="app-content">
           <Routes>
-            <Route path="/" element={<Navigate to="/habits" replace />} />
+            <Route path="/" element={<Navigate to="/today" replace />} />
+            <Route path="/today" element={<TodayScreen />} />
+            <Route path="/areas" element={<AreasScreen />} />
+            <Route path="/weight" element={<WeightScreen />} />
+            <Route path="/week" element={<WeekScreen />} />
             <Route path="/habits" element={<HabitsScreen />} />
             <Route path="/habits/:id" element={<HabitDetailScreen />} />
             <Route path="/planner" element={<PlannerScreen />} />
@@ -51,16 +52,24 @@ export default function App() {
             <Route path="/nutrition" element={<NutritionScreen />} />
             <Route path="/status" element={<StatusScreen />} />
             <Route path="/settings" element={<SettingsScreen />} />
-            <Route path="*" element={<Navigate to="/habits" replace />} />
+            <Route path="*" element={<Navigate to="/today" replace />} />
           </Routes>
         </main>
-        <nav className="bottom-nav" aria-label="Module">
-          {MODULES.map(({ path, label, icon: Icon }) => (
+        <nav className="bottom-nav" aria-label="Hauptnavigation">
+          <NavLink to="/today">
+            <Sun size={20} aria-hidden />
+            Heute
+          </NavLink>
+          {favorites.map(({ path, label, icon: Icon }) => (
             <NavLink key={path} to={path}>
               <Icon size={20} aria-hidden />
               {label}
             </NavLink>
           ))}
+          <NavLink to="/areas" className={isInAll ? 'active' : ''}>
+            <LayoutGrid size={20} aria-hidden />
+            Alle
+          </NavLink>
         </nav>
       </div>
     </div>

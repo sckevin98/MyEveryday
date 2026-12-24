@@ -6,6 +6,7 @@ import deDE from '@astryxdesign/core/locales/de-DE.generated.js';
 import { Theme } from '@astryxdesign/core/theme';
 import './index.css';
 import App from './App';
+import { keepStorage } from './shared/backup';
 import { useColorMode } from './shared/colorMode';
 import { appTheme } from './shared/theme';
 
@@ -23,6 +24,8 @@ function Root() {
     </InternationalizationProvider>
   );
 }
+
+keepStorage();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

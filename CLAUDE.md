@@ -12,13 +12,15 @@ calorie tracker. Astryx-specific agent rules live in `.claude/CLAUDE.md`.
 
 ## Architecture
 
-- `src/App.tsx`: bottom nav plus one route per module. A new module adds a `MODULES` entry and routes.
+- `src/shared/areas.ts`: registry of all areas (tile, icon, scene). A new module adds an entry there
+  and its routes in `src/App.tsx`. The bottom bar only shows Heute, up to three favorites and Alle.
+- `src/features/today/`: start screen that reuses the stores of the other modules.
 - `src/db.ts`: one Dexie (IndexedDB) database for all modules. A module adds tables in a new
   `db.version(n)` block; shipped versions are never edited. Backup export lives here too and
   must include every module's tables.
 - `src/features/<module>/`: `lib.ts` holds pure, tested logic; `store.ts` holds Dexie
   reads (`useLiveQuery`) and writes; screens are `*Screen.tsx`.
-- `src/shared/theme.ts` extends the neutral Astryx theme with the logo palette; `src/shared/scenes.ts`
+- `src/shared/theme.ts` extends the neutral Astryx theme with the logo palette; `src/shared/areas.ts`
   maps the first path segment to a background in `src/assets/scenes/` (WebP, about 880 px wide).
   Cards are translucent on purpose; anything sticky or stacked uses the opaque popover color.
 - Data stays on the device. There is no backend; the JSON backup is the only copy elsewhere.

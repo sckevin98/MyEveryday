@@ -44,6 +44,9 @@ body {
 }
 
 .app-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
   padding: var(--spacing-2) var(--spacing-4) 0;
   padding-top: calc(var(--spacing-2) + env(safe-area-inset-top, 0px));
 }
@@ -446,4 +449,119 @@ body {
   object-fit: cover;
   border-radius: var(--radius-container);
   background: var(--color-background-muted);
+}
+
+.app-header > :first-child {
+  flex: 1;
+}
+
+/* Areas */
+.area-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-2);
+}
+
+/* Always dark: the label sits on a night picture in both color modes. */
+.area-tile {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing-2);
+  height: 104px;
+  padding: var(--spacing-3);
+  border: 2px solid transparent;
+  border-radius: var(--radius-container);
+  background-size: cover;
+  background-position: center 75%;
+  color: var(--color-on-dark);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.area-tile[aria-pressed='true'] {
+  border-color: var(--color-accent);
+}
+
+.area-tile:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.area-star {
+  position: absolute;
+  top: var(--spacing-2);
+  right: var(--spacing-2);
+}
+
+/* Weight */
+.weight-form {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--spacing-3);
+}
+
+.weight-chart {
+  width: 100%;
+  /* Horizontal swipes read values, vertical ones still scroll the page. */
+  touch-action: pan-y;
+}
+
+.weight-chart text {
+  font-size: 10px;
+  fill: var(--color-text-secondary);
+}
+
+.weight-chart .grid-line {
+  stroke: var(--color-border);
+}
+
+.weight-chart .crosshair {
+  stroke: var(--color-border-emphasized);
+}
+
+.weight-chart .raw-dot {
+  fill: var(--color-text-secondary);
+  opacity: 0.7;
+}
+
+.weight-chart .trend-line {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.weight-chart .trend-dot {
+  fill: var(--color-accent);
+  stroke: var(--color-background-popover);
+  stroke-width: 2;
+}
+
+.legend-dot,
+.legend-line {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.legend-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-text-secondary);
+}
+
+.legend-line {
+  width: 14px;
+  height: 2px;
+  background: var(--color-accent);
+}
+
+.stat-table {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: var(--spacing-2) var(--spacing-4);
+  align-items: baseline;
 }

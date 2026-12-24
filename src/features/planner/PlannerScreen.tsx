@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
-import { Check, ChevronLeft, ChevronRight, Dumbbell, Play, Plus, Star } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Plus } from 'lucide-react';
 import { Button } from '@astryxdesign/core/Button';
 import { Card } from '@astryxdesign/core/Card';
 import { ClickableCard } from '@astryxdesign/core/ClickableCard';
@@ -9,13 +8,13 @@ import { IconButton } from '@astryxdesign/core/IconButton';
 import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
 import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Text } from '@astryxdesign/core/Text';
-import { usePlans, startWorkout } from '../fitness/store';
 import { type DateKey, keyToDate, todayKey, WEEKDAYS } from '../habits/lib';
 import { useNow } from '../../shared/useNow';
+import { EntryBlock } from './EntryBlock';
 import { EntryEditor } from './EntryEditor';
 import { formatTime, layoutDay, type PlanEntry, shiftDay, visibleHours, weekOf } from './lib';
-import { ReviewDialog } from './ReviewDialog';
-import { moveToToday, type ResolvedEntry, toggleEntry, useEntries, useOverdue, usePlannerHours, useYesterdaysReview } from './store';
+import { type ResolvedEntry, useEntries, usePlannerHours } from './store';
+import { TodayCards } from './TodayCards';
 
 /** Keep in sync with --hour-height in index.css. */
 const HOUR_HEIGHT = 64;
@@ -23,56 +22,6 @@ const HOUR_HEIGHT = 64;
 type Slot = PlanEntry | { date: DateKey; time?: number };
 
 const formatDate = (date: DateKey, options: Intl.DateTimeFormatOptions) => keyToDate(date).toLocaleDateString('de-DE', options);
-
-function EntryAction({ entry }: { entry: ResolvedEntry }) {
-  const navigate = useNavigate();
-  const plans = usePlans();
-  const isTraining = entry.ref?.kind === 'plan';
-  const plan = isTraining ? plans?.find((p) => p.id === entry.ref?.id) : undefined;
-  if (isTraining && !entry.done) {
-    if (!plan || entry.date !== todayKey()) return null;
-    return (
-      <IconButton
-        label={`${entry.title} starten`}
-        size="sm"
-        variant="primary"
-        icon={<Play size={14} />}
-        // With a workout already running this just opens that one.
-        onClick={async () => {
-          await startWorkout(plan);
-          navigate('/fitness/training');
-        }}
-      />
-    );
-  }
-  return (
-    <IconButton
-      label={`${entry.title} ${entry.done ? 'wieder öffnen' : 'erledigt'}`}
-      size="sm"
-      variant={entry.done ? 'primary' : 'secondary'}
-      icon={<Check size={14} />}
-      isDisabled={isTraining || entry.date > todayKey()}
-      onClick={() => void toggleEntry(entry)}
-    />
-  );
-}
-
-function EntryBlock({ entry, detail, style, onEdit }: { entry: ResolvedEntry; detail?: string; style?: React.CSSProperties; onEdit: () => void }) {
-  return (
-    <div className={`plan-entry${entry.done ? ' done' : ''}${entry.isImportant ? ' important' : ''}`} style={style}>
-      <button type="button" className="plan-entry-title" aria-label={`${entry.title} bearbeiten`} onClick={onEdit}>
-        <Text size="sm" weight="semibold" maxLines={1} hasStrikethrough={entry.done}>
-          {entry.isImportant && <Star size={12} className="inline-icon" fill="currentColor" aria-label="Wichtig" />}
-          {entry.ref?.kind === 'plan' && <Dumbbell size={12} className="inline-icon" aria-hidden />}
-          {entry.icon && `${entry.icon} `}
-          {entry.title}
-        </Text>
-        {detail && <Text type="supporting" size="xsm" maxLines={1}>{detail}</Text>}
-      </button>
-      <EntryAction entry={entry} />
-    </div>
-  );
-}
 
 function Timeline({ date, entries, onOpen }: { date: DateKey; entries: ResolvedEntry[]; onOpen: (slot: Slot) => void }) {
   const hours = usePlannerHours();
@@ -118,36 +67,6 @@ function Timeline({ date, entries, onOpen }: { date: DateKey; entries: ResolvedE
         </div>
       </div>
     </Card>
-  );
-}
-
-function TodayCards() {
-  const overdue = useOverdue();
-  const review = useYesterdaysReview();
-  const [isReviewing, setReviewing] = useState(false);
-  if (!overdue || review === undefined) return null;
-  return (
-    <>
-      {(!review || overdue.length > 0) && (
-        <Card padding={3}>
-          <VStack gap={2}>
-            {!review && (
-              <HStack justify="between" align="center" gap={2}>
-                <Text>Rückblick auf gestern</Text>
-                <Button label="Ausfüllen" size="sm" onClick={() => setReviewing(true)} />
-              </HStack>
-            )}
-            {overdue.length > 0 && (
-              <HStack justify="between" align="center" gap={2}>
-                <Text>{overdue.length === 1 ? '1 Aufgabe ist' : `${overdue.length} Aufgaben sind`} noch offen</Text>
-                <Button label="Auf heute" size="sm" onClick={() => void moveToToday(overdue)} />
-              </HStack>
-            )}
-          </VStack>
-        </Card>
-      )}
-      {isReviewing && <ReviewDialog existing={review} onClose={() => setReviewing(false)} />}
-    </>
   );
 }
 

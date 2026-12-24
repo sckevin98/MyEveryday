@@ -7,24 +7,16 @@ import { Selector } from '@astryxdesign/core/Selector';
 import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
 import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Text } from '@astryxdesign/core/Text';
-import { db, exportBackup, restoreBackup, wipeAll } from '../../db';
-import { isNativeBackup, mergeCsvImport, parseCsv, parseHabitKit, todayKey } from '../habits/lib';
+import { db, restoreBackup, wipeAll } from '../../db';
+import { isNativeBackup, mergeCsvImport, parseCsv, parseHabitKit } from '../habits/lib';
 import { appendHabits, replaceAllHabits } from '../habits/store';
 import { formatTime } from '../planner/lib';
 import { setPlannerHours, usePlannerHours } from '../planner/store';
+import { downloadBackup, saveBackup, useBackupState } from '../../shared/backup';
+import { formatDay } from '../fitness/lib';
 import { type ColorMode, setColorMode, useColorMode } from '../../shared/colorMode';
 
 type Msg = { status: 'success' | 'error'; text: string } | null;
-
-async function download() {
-  const blob = new Blob([JSON.stringify(await exportBackup(), null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `myeveryday-backup-${todayKey()}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
-}
 
 /** Accepts our own backups, old MyHabits backups, HabitKit exports and CSV. */
 async function importFile(file: File): Promise<string | null> {
@@ -70,6 +62,7 @@ function PlannerSettings() {
 
 export function SettingsScreen() {
   const mode = useColorMode();
+  const backup = useBackupState();
   const fileRef = useRef<HTMLInputElement>(null);
   const [msg, setMsg] = useState<Msg>(null);
 
@@ -96,7 +89,9 @@ export function SettingsScreen() {
           <Text type="supporting">
             Alle Daten liegen nur auf diesem Gerät. Exportiere regelmäßig ein Backup, besonders vor dem Wechsel auf ein neues Gerät.
           </Text>
-          <Button label="Backup exportieren (.json)" clickAction={download} width="100%" />
+          <Text type="supporting" size="sm">Letztes Backup: {backup?.last ? formatDay(backup.last) : 'noch keins'}</Text>
+          <Button label="Backup sichern oder teilen" variant="primary" clickAction={saveBackup} width="100%" />
+          <Button label="Backup als Datei herunterladen" clickAction={downloadBackup} width="100%" />
           <Button label="Daten importieren (.json oder .csv)" onClick={() => fileRef.current?.click()} width="100%" />
           <input
             ref={fileRef}
