@@ -9,6 +9,7 @@ import { IconButton } from '@astryxdesign/core/IconButton';
 import { NumberInput } from '@astryxdesign/core/NumberInput';
 import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Text } from '@astryxdesign/core/Text';
+import { formatDecimal, selectAll } from '../../shared/numberField';
 import { useNow } from '../../shared/useNow';
 import { ExerciseIcon } from './ExerciseIcon';
 import { ExercisePicker } from './ExercisePicker';
@@ -17,13 +18,6 @@ import {
   addSet, addToWorkout, completeWorkout, deleteWorkout, extendRest, patchSet, removeFromWorkout, removeLastSet,
   skipRest, toggleSet, useFitnessSettings, useWorkouts,
 } from './store';
-
-/** Tapping a field selects its value, so typing replaces it. Deferred: the tap itself places the caret last. */
-const selectAll = (e: React.FocusEvent<HTMLInputElement>) => {
-  const input = e.currentTarget;
-  setTimeout(() => input.select());
-};
-const formatDecimal = (n: number) => String(n).replace('.', ',');
 
 function Elapsed({ since }: { since: number }) {
   return <Text type="supporting" hasTabularNumbers>{formatClock(useNow(500) - since)}</Text>;

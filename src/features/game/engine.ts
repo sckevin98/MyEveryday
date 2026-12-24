@@ -36,6 +36,9 @@ export const XP = {
   /** Tasks beyond this give no XP that day, so splitting them up does not pay off. */
   tasksPerDayMax: 5,
   review: 10,
+  /** Food logged in at least two slots. How much was eaten is deliberately not scored. */
+  foodLogged: 10,
+  proteinGoal: 10,
 };
 
 export interface BonusQuest {
@@ -129,7 +132,14 @@ export function rankFor(level: number) {
 }
 
 // ── progress computation ─────────────────────────────────────────────────────
-export type EventKind = 'habit' | 'missed' | 'perfect' | 'bonus' | 'training' | 'record' | 'task' | 'review';
+export type EventKind = 'habit' | 'missed' | 'perfect' | 'bonus' | 'training' | 'record' | 'task' | 'review' | 'food';
+
+/** From the nutrition module. */
+export interface NutritionDay {
+  date: DateKey;
+  isLogged: boolean;
+  isProteinMet: boolean;
+}
 
 /** Done tasks and the look back, from the planner module. */
 export interface PlannerDay {
@@ -170,6 +180,7 @@ export interface ProgressInput {
   /** Checked off by a workout; gives no XP of its own on training days, so nothing counts twice. */
   trainingHabitId?: string;
   planner?: PlannerDay[];
+  nutrition?: NutritionDay[];
   /** First day that counts. Earlier history (e.g. imports) gives no XP and no penalties. */
   startDate: DateKey;
   today: DateKey;
@@ -193,13 +204,14 @@ export function areaOf(habit: Habit): AreaId {
   return CATEGORY_AREA[habit.category] ?? 'discipline';
 }
 
-export function computeProgress({ habits, bonusDone, training = [], trainingHabitId, planner = [], startDate, today }: ProgressInput): Progress {
+export function computeProgress({ habits, bonusDone, training = [], trainingHabitId, planner = [], nutrition = [], startDate, today }: ProgressInput): Progress {
   const xp: Record<AreaId, number> = { strength: 0, vitality: 0, mind: 0, discipline: 0 };
   const events: XpEvent[] = [];
   const questById = new Map(BONUS_QUESTS.map((q) => [q.id, q]));
   const bonusByDate = new Map<DateKey, string[]>();
   for (const b of bonusDone) bonusByDate.set(b.date, [...(bonusByDate.get(b.date) ?? []), b.questId]);
 
+  const nutritionByDate = new Map(nutrition.map((n) => [n.date, n]));
   const plannerByDate = new Map(planner.map((p) => [p.date, p]));
   const trainingByDate = new Map(training.map((t) => [t.date, t]));
 
@@ -244,6 +256,10 @@ export function computeProgress({ habits, bonusDone, training = [], trainingHabi
       add({ date: key, area: 'discipline', xp: XP.task, kind: 'task', label: title });
     }
     if (planned?.isReviewed) add({ date: key, area: 'discipline', xp: XP.review, kind: 'review', label: 'Rückblick' });
+
+    const food = nutritionByDate.get(key);
+    if (food?.isLogged) add({ date: key, area: 'vitality', xp: XP.foodLogged, kind: 'food', label: 'Essen eingetragen' });
+    if (food?.isProteinMet) add({ date: key, area: 'vitality', xp: XP.proteinGoal, kind: 'food', label: 'Eiweißziel erreicht' });
 
     if (scheduledCount > 0 && scheduledDone === scheduledCount) {
       add({ date: key, area: 'discipline', xp: XP.perfectDay, kind: 'perfect', label: 'Perfekter Tag' });

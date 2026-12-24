@@ -13,7 +13,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'apple-touch-icon-180x180.png'],
-      workbox: { globPatterns: ['**/*.{js,css,html,webp}'] },
+      workbox: { globPatterns: ['**/*.{js,css,html,webp,wasm}'] },
       manifest: {
         name: 'MyEveryday',
         short_name: 'MyEveryday',

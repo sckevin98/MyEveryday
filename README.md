@@ -9,7 +9,7 @@ Self-built everyday tools that replace paid subscriptions, packaged as one insta
 | Leveling: XP, area levels, ranks E to S, penalties, daily bonus quests | done |
 | Daily planner: timeline with fixed times, week view, daily look back, XP | done |
 | Fitness tracker: plans, set logging, rest timer, records, XP | done |
-| Calorie tracker (Open Food Facts, barcode scan) | planned |
+| Calorie tracker: saved meals, barcode scan, Open Food Facts search, goals, XP | done |
 
 Built with Vite, React 19, TypeScript, the [Astryx](https://github.com/meta/astryx) design system,
 and Dexie (IndexedDB). All data stays on the device and works offline.

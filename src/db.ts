@@ -1,6 +1,7 @@
 import Dexie, { type EntityTable, type Table } from 'dexie';
 import type { Exercise, Plan, Workout } from './features/fitness/lib';
 import type { DateKey, Habit } from './features/habits/lib';
+import type { DiaryEntry, Food, Meal } from './features/nutrition/lib';
 import type { PlanEntry, Review } from './features/planner/lib';
 
 export interface MetaRow {
@@ -25,6 +26,10 @@ export const db = new Dexie('myeveryday') as Dexie & {
   workouts: EntityTable<Workout, 'id'>;
   planEntries: EntityTable<PlanEntry, 'id'>;
   reviews: EntityTable<Review, 'date'>;
+  /** Used or own foods, also the offline copy of scanned products. */
+  foods: EntityTable<Food, 'id'>;
+  meals: EntityTable<Meal, 'id'>;
+  diary: EntityTable<DiaryEntry, 'id'>;
 };
 
 db.version(1).stores({
@@ -47,9 +52,15 @@ db.version(4).stores({
   reviews: 'date',
 });
 
+db.version(5).stores({
+  foods: 'id',
+  meals: 'id',
+  diary: 'id, date',
+});
+
 export interface Backup {
   app: 'myeveryday';
-  version: 4;
+  version: 5;
   exportedAt: string;
   habits: Habit[];
   meta?: MetaRow[];
@@ -59,16 +70,20 @@ export interface Backup {
   workouts?: Workout[];
   planEntries?: PlanEntry[];
   reviews?: Review[];
+  foods?: Food[];
+  meals?: Meal[];
+  diary?: DiaryEntry[];
 }
 
 const ALL_TABLES = () => [
   db.habits, db.meta, db.bonusDone, db.exercises, db.plans, db.workouts, db.planEntries, db.reviews,
+  db.foods, db.meals, db.diary,
 ];
 
 export async function exportBackup(): Promise<Backup> {
   return {
     app: 'myeveryday',
-    version: 4,
+    version: 5,
     exportedAt: new Date().toISOString(),
     habits: await db.habits.toArray(),
     meta: await db.meta.toArray(),
@@ -78,6 +93,9 @@ export async function exportBackup(): Promise<Backup> {
     workouts: await db.workouts.toArray(),
     planEntries: await db.planEntries.toArray(),
     reviews: await db.reviews.toArray(),
+    foods: await db.foods.toArray(),
+    meals: await db.meals.toArray(),
+    diary: await db.diary.toArray(),
   };
 }
 
@@ -93,6 +111,9 @@ export async function restoreBackup(b: Omit<Backup, 'app' | 'version' | 'exporte
     if (b.workouts) await db.workouts.bulkPut(b.workouts);
     if (b.planEntries) await db.planEntries.bulkPut(b.planEntries);
     if (b.reviews) await db.reviews.bulkPut(b.reviews);
+    if (b.foods) await db.foods.bulkPut(b.foods);
+    if (b.meals) await db.meals.bulkPut(b.meals);
+    if (b.diary) await db.diary.bulkPut(b.diary);
   });
 }
 

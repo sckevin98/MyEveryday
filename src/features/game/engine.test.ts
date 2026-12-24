@@ -97,6 +97,14 @@ test('planner: tasks are capped per day and the look back adds discipline XP', (
   expect(p.areas.discipline.xp).toBe(5 * XP.task + XP.review);
 });
 
+test('nutrition: logging and the protein goal give vitality XP', () => {
+  const p = computeProgress({
+    habits: [], bonusDone: [], startDate: '2026-03-02', today: '2026-03-04',
+    nutrition: [{ date: '2026-03-03', isLogged: true, isProteinMet: true }, { date: '2026-03-04', isLogged: true, isProteinMet: false }],
+  });
+  expect(p.areas.vitality.xp).toBe(2 * XP.foodLogged + XP.proteinGoal);
+});
+
 describe('bonus quests', () => {
   test('stable per date and spread over different areas', () => {
     const a = bonusQuestsFor('2026-03-04');

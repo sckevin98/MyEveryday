@@ -1,7 +1,7 @@
 # MyEveryday
 
-Personal everyday tools in one installable PWA: habits, fitness and daily planner (done),
-calorie tracker (planned). Astryx-specific agent rules live in `.claude/CLAUDE.md`.
+Personal everyday tools in one installable PWA: habits, fitness, daily planner and
+calorie tracker. Astryx-specific agent rules live in `.claude/CLAUDE.md`.
 
 ## Commands
 
@@ -47,10 +47,17 @@ Design: `docs/superpowers/specs/2026-12-24-planner-design.md`. An entry with a `
 habit or training plan; its title and done state are read live from there (`useEntries`), its own
 `done` is unused. A review is stored under the day it looks back at.
 
+## Nutrition
+
+Design: `docs/superpowers/specs/2026-12-24-calorie-tracker-design.md`. Diary entries and meals copy
+nutrient values, they never reference a food. `off.ts` talks to Open Food Facts: 10 searches and 15
+product reads per minute, so search on submit only, and keep the source credit in the picker.
+Never add XP for eating less. `Scanner.tsx` is lazy-loaded (WebAssembly).
+
 ## Leveling (`src/features/game/`)
 
 One global XP system across all modules. `engine.ts` recomputes everything from raw data on
-each render (habit entries, `bonusDone` rows, workouts, planner, `meta['game.startDate']`). No XP totals are
+each render (habit entries, `bonusDone` rows, workouts, planner, diary, `meta['game.startDate']`). No XP totals are
 stored, so the score cannot drift from what was logged, and the engine is fully unit-tested.
 
 - Four areas (Stärke, Vitalität, Geist, Disziplin). Habits map to an area by category through

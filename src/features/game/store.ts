@@ -4,6 +4,8 @@ import { db } from '../../db';
 import { trainingDays } from '../fitness/lib';
 import { LINKED_HABIT_KEY } from '../fitness/store';
 import { type DateKey, todayKey } from '../habits/lib';
+import { nutritionDays } from '../nutrition/lib';
+import { readGoals } from '../nutrition/store';
 import { plannerDays } from '../planner/lib';
 import { computeProgress, type Progress } from './engine';
 
@@ -29,6 +31,7 @@ export function useProgress(): Progress | undefined {
       training: trainingDays(await db.workouts.toArray()),
       trainingHabitId: (await db.meta.get(LINKED_HABIT_KEY))?.value,
       planner: plannerDays(await db.planEntries.toArray(), await db.reviews.toArray()),
+      nutrition: nutritionDays(await db.diary.toArray(), await readGoals()),
       startDate: start.value,
       today: todayKey(),
     });
