@@ -221,13 +221,9 @@ function BossSection() {
 export function TodayScreen() {
   const hour = new Date(useNow(60_000)).getHours();
   const today = todayKey();
-  const greeting = hour < 5 ? 'Gute Nacht' : hour < 11 ? 'Guten Morgen' : hour < 18 ? 'Hallo' : 'Guten Abend';
   return (
     <VStack gap={3}>
-      <VStack gap={0.5}>
-        <Text type="supporting">{new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</Text>
-        <Heading level={1}>{greeting}</Heading>
-      </VStack>
+      <Heading level={1}>{new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</Heading>
       <BackupReminder />
       <TodayCards />
       <BossSection />
