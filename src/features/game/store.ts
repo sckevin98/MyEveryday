@@ -5,6 +5,8 @@ import { trainingDays } from '../fitness/lib';
 import { LINKED_HABIT_KEY } from '../fitness/store';
 import { gameDays } from '../games/lib';
 import { type DateKey, todayKey } from '../habits/lib';
+import { knowledgeDays } from '../knowledge/lib';
+import { readKnowledge } from '../knowledge/store';
 import { nutritionDays } from '../nutrition/lib';
 import { readGoals } from '../nutrition/store';
 import { plannerDays } from '../planner/lib';
@@ -70,6 +72,7 @@ export function useProgress(): GameState | undefined {
       planner: plannerDays(await db.planEntries.toArray(), await db.reviews.toArray()),
       nutrition: nutritionDays(await db.diary.toArray(), await readGoals()),
       games: gameDays(await db.solvedPuzzles.toArray(), await db.solvedGames.toArray()),
+      knowledge: knowledgeDays(await readKnowledge()),
       startDate: start.value,
       today: todayKey(),
     });

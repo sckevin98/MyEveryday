@@ -40,6 +40,8 @@ export const XP = {
   longGame: 10,
   /** All games share this per day; playing longer is fine, but never beats a training. */
   gamesPerDayMax: 15,
+  /** Enough knowledge cards read, once per day; reading on is fine but gives nothing more. */
+  cardsRead: 10,
   /** Food logged in at least two slots. How much was eaten is deliberately not scored. */
   foodLogged: 10,
   proteinGoal: 10,
@@ -136,7 +138,7 @@ export function rankFor(level: number) {
 }
 
 // ── progress computation ─────────────────────────────────────────────────────
-export type EventKind = 'habit' | 'missed' | 'perfect' | 'bonus' | 'training' | 'record' | 'task' | 'review' | 'food' | 'game';
+export type EventKind = 'habit' | 'missed' | 'perfect' | 'bonus' | 'training' | 'record' | 'task' | 'review' | 'food' | 'game' | 'read';
 
 /** From the games module. */
 export interface GameDay {
@@ -197,6 +199,8 @@ export interface ProgressInput {
   planner?: PlannerDay[];
   nutrition?: NutritionDay[];
   games?: GameDay[];
+  /** Days with enough knowledge cards read. */
+  knowledge?: DateKey[];
   /** First day that counts. Earlier history (e.g. imports) gives no XP and no penalties. */
   startDate: DateKey;
   today: DateKey;
@@ -220,7 +224,7 @@ export function areaOf(habit: Habit): AreaId {
   return CATEGORY_AREA[habit.category] ?? 'discipline';
 }
 
-export function computeProgress({ habits, bonusDone, training = [], trainingHabitId, planner = [], nutrition = [], games = [], startDate, today }: ProgressInput): Progress {
+export function computeProgress({ habits, bonusDone, training = [], trainingHabitId, planner = [], nutrition = [], games = [], knowledge = [], startDate, today }: ProgressInput): Progress {
   const xp: Record<AreaId, number> = { strength: 0, vitality: 0, mind: 0, discipline: 0 };
   const events: XpEvent[] = [];
   const questById = new Map(BONUS_QUESTS.map((q) => [q.id, q]));
@@ -279,6 +283,8 @@ export function computeProgress({ habits, bonusDone, training = [], trainingHabi
       const xp = Math.min(XP.gamesPerDayMax, XP.puzzle * played.quick + XP.longGame * played.long);
       add({ date: key, area: 'mind', xp, kind: 'game', label: `Spiele: ${played.quick + played.long} gelöst`, id: 'games' });
     }
+
+    if (knowledge.includes(key)) add({ date: key, area: 'mind', xp: XP.cardsRead, kind: 'read', label: 'Wissenskarten gelesen', id: 'read' });
 
     const food = nutritionByDate.get(key);
     if (food?.isLogged) add({ date: key, area: 'vitality', xp: XP.foodLogged, kind: 'food', label: 'Essen eingetragen' });

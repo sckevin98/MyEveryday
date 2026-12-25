@@ -542,6 +542,63 @@ body {
   right: var(--spacing-2);
 }
 
+/* One card per swipe. The feed scrolls inside its own box, so header and navigation stay. */
+.knowledge {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.knowledge-bar {
+  padding: var(--spacing-3) var(--spacing-4);
+}
+
+.knowledge-feed {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+}
+
+/* The scenes are night pictures, so cards stay dark in light mode too. */
+.knowledge-card {
+  --knowledge-shade: linear-gradient(rgb(8 12 16 / 0.55), rgb(8 12 16 / 0.8));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+  /* Large system fonts may need more than one screen. */
+  min-height: 100%;
+  padding: var(--spacing-5) var(--spacing-4) var(--spacing-3);
+  background-position: center;
+  background-size: cover;
+  color: var(--color-text-primary);
+  color-scheme: dark;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.knowledge-title {
+  font-size: 26px;
+  line-height: 1.2;
+  text-wrap: balance;
+  hyphens: auto;
+}
+
+.knowledge-text {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.knowledge-action {
+  padding-left: var(--spacing-3);
+  border-left: 3px solid var(--color-accent);
+}
+
 .friend-row {
   display: flex;
   align-items: center;
@@ -813,13 +870,13 @@ body {
   height: 100%;
   object-fit: contain;
   transform: skewY(7deg);
-  mask-image: radial-gradient(closest-side, #000 80%, transparent);
 }
 
 /* The calm full-body picture, zoomed to the upper body until there is an attack picture. */
 .kill-cut img[data-standing] {
   object-fit: cover;
   object-position: 50% 14%;
+  mask-image: radial-gradient(closest-side, #000 80%, transparent);
 }
 
 .kill-flash {

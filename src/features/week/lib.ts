@@ -14,6 +14,8 @@ export interface WeekInput {
   reviews: Review[];
   /** Everything solved in any game. */
   games: { date: DateKey }[];
+  /** Knowledge cards read per day. */
+  cardsRead: Record<DateKey, number>;
   events: XpEvent[];
   today: DateKey;
 }
@@ -30,6 +32,7 @@ export interface WeekStats {
   proteinDays: number;
   tasksDone: number;
   games: number;
+  cardsRead: number;
   gratitude: string[];
 }
 
@@ -63,6 +66,7 @@ export function weekStats(week: DateKey[], input: WeekInput): WeekStats {
     proteinDays: nutritionDays(diary, input.goals).filter((d) => d.isProteinMet).length,
     tasksDone: input.tasks.filter((t) => days.has(t.date) && t.done && !t.ref).length,
     games: input.games.filter((p) => days.has(p.date)).length,
+    cardsRead: week.reduce((sum, d) => sum + (input.cardsRead[d] ?? 0), 0),
     gratitude: input.reviews.filter((r) => days.has(r.date) && r.gratitude).sort((a, b) => a.date.localeCompare(b.date)).map((r) => r.gratitude),
   };
 }

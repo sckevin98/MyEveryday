@@ -34,6 +34,12 @@ describe('levels', () => {
 describe('computeProgress', () => {
   const base = { bonusDone: [], startDate: '2026-03-02', today: '2026-03-04' };
 
+  test('reading enough cards gives XP once per day', () => {
+    const p = computeProgress({ ...base, habits: [], knowledge: ['2026-03-02', '2026-03-03', '2026-03-01'] });
+    expect(p.events.filter((e) => e.kind === 'read').map((e) => e.xp)).toEqual([10, 10]);
+    expect(p.areas.mind.xp).toBe(20);
+  });
+
   test('all games share one daily XP limit', () => {
     const p = computeProgress({ ...base, habits: [], games: [{ date: '2026-03-02', quick: 2, long: 0 }, { date: '2026-03-03', quick: 40, long: 3 }, { date: '2026-03-01', quick: 9, long: 0 }, { date: '2026-03-04', quick: 1, long: 1 }] });
     expect(p.areas.mind.xp).toBe(6 + 15 + 13);

@@ -9,6 +9,7 @@ import { Text } from '@astryxdesign/core/Text';
 import { db } from '../../db';
 import { useProgress } from '../game/store';
 import { type DateKey, keyToDate, todayKey } from '../habits/lib';
+import { readKnowledge } from '../knowledge/store';
 import { formatInt, formatKcal } from '../nutrition/lib';
 import { readGoals } from '../nutrition/store';
 import { shiftDay, weekOf } from '../planner/lib';
@@ -31,6 +32,7 @@ const ROWS: { title: string; rows: { label: string; value: (s: WeekStats) => str
       { label: 'Habits erledigt', value: (s) => `${s.habitsDone} von ${s.habitsDue}` },
       { label: 'Aufgaben erledigt', value: (s) => String(s.tasksDone) },
       { label: 'Spiele gelöst', value: (s) => String(s.games) },
+      { label: 'Wissenskarten gelesen', value: (s) => String(s.cardsRead) },
     ],
   },
 ];
@@ -49,6 +51,7 @@ export function WeekScreen() {
     tasks: await db.planEntries.toArray(),
     reviews: await db.reviews.toArray(),
     games: [...(await db.solvedPuzzles.toArray()), ...(await db.solvedGames.toArray())],
+    cardsRead: (await readKnowledge()).days,
   }));
   if (!progress || !data) return null;
 

@@ -75,6 +75,13 @@ Design: `docs/superpowers/specs/2026-12-24-chess-design.md`. Mate puzzles are st
 `src/assets/chess/` (sorted by rating, the levels rely on it). `rules.ts` is the only user of
 `chess.js`; keep it out of `lib.ts`, which the XP store imports at app start.
 
+## Knowledge
+
+Design: `docs/superpowers/specs/2026-12-25-knowledge-design.md`. Cards are own texts in `src/features/knowledge/cards/<topic>.txt`,
+one per line: `id|title|text|action|source`. Ids are stored in user data, never rename or reuse them; the first letter is the topic.
+Never copy texts from Deepstash or books. State lives in `meta['knowledge.state']`. Only `cards.ts` imports the texts, keep it out of
+`lib.ts` and `store.ts`, which the XP store loads at app start.
+
 ## Leveling (`src/features/game/`)
 
 One global XP system across all modules. `engine.ts` recomputes everything from raw data on

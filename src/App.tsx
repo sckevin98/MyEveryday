@@ -23,10 +23,11 @@ import { areaOf, sceneFor } from './shared/areas';
 import { Scene } from './shared/Scene';
 import { useFavorites } from './shared/favorites';
 
-// Games bring rules, puzzles and word lists, so each loads on demand.
+// Games and knowledge cards bring a lot of content, so each loads on demand.
 const ChessScreen = lazy(() => import('./features/chess/ChessScreen'));
 const SudokuScreen = lazy(() => import('./features/sudoku/SudokuScreen'));
 const CrosswordScreen = lazy(() => import('./features/crossword/CrosswordScreen'));
+const KnowledgeScreen = lazy(() => import('./features/knowledge/KnowledgeScreen'));
 
 export default function App() {
   const { pathname } = useLocation();
@@ -64,6 +65,7 @@ export default function App() {
             <Route path="/games/sudoku" element={<Suspense><SudokuScreen /></Suspense>} />
             <Route path="/games/crossword" element={<Suspense><CrosswordScreen /></Suspense>} />
             <Route path="/chess" element={<Navigate to="/games/chess" replace />} />
+            <Route path="/knowledge" element={<Suspense><KnowledgeScreen /></Suspense>} />
             <Route path="/friends" element={<FriendsScreen />} />
             <Route path="/week" element={<WeekScreen />} />
             <Route path="/habits" element={<HabitsScreen />} />

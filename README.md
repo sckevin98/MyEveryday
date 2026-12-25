@@ -10,6 +10,7 @@ Self-built everyday tools that replace paid subscriptions, packaged as one insta
 | Daily planner: timeline with fixed times, week view, daily look back, XP | done |
 | Fitness tracker: plans, set logging, rest timer, records, XP | done |
 | Games: chess mate puzzles, Sudoku, crosswords, unlimited and offline | done |
+| Knowledge: 300 own short idea cards to swipe through, saving with repetition, tips go to the planner | done |
 | Today screen, week review, weight trend, backup reminder | done |
 | Friends: optional leaderboard (Cloudflare Worker in `server/`) | done |
 | Calorie tracker: saved meals, barcode scan, Open Food Facts search, goals, XP | done |
