@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronRight, Gem, type LucideIcon, Shield, Sword, UserRound } from 'lucide-react';
+import { ChevronRight, UserRound } from 'lucide-react';
 import { Button } from '@astryxdesign/core/Button';
 import { Card } from '@astryxdesign/core/Card';
 import { Dialog, DialogHeader } from '@astryxdesign/core/Dialog';
@@ -7,11 +7,9 @@ import { Heading } from '@astryxdesign/core/Heading';
 import { List, ListItem } from '@astryxdesign/core/List';
 import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Text } from '@astryxdesign/core/Text';
+import { characterImage } from './characterImage';
 import { type Equipped, itemName, itemText, type OwnedItem, RARITY_LABEL, type Slot, SLOTS } from './loot';
-
-const images = import.meta.glob<string>('../../assets/character/*.webp', { eager: true, query: '?url', import: 'default' });
-
-const SLOT_ICON: Record<Slot, LucideIcon> = { weapon: Sword, armor: Shield, amulet: Gem };
+import { LootIcon } from './LootIcon';
 
 const imageStyle: React.CSSProperties = {
   flexShrink: 0,
@@ -23,7 +21,7 @@ const imageStyle: React.CSSProperties = {
 
 /** Falls back to an icon until the picture of the rank exists. */
 function CharacterImage({ rank }: { rank: string }) {
-  const src = images[`../../assets/character/${rank}.webp`];
+  const src = characterImage(rank);
   if (src) return <img src={src} alt="" style={imageStyle} />;
   return (
     <VStack align="center" justify="center" style={{ ...imageStyle, background: 'var(--color-background-muted)' }}>
@@ -56,12 +54,11 @@ export function CharacterCard({ rank, level, owned, equipped, onEquip }: Props) 
         </HStack>
         <List aria-label="Ausrüstung">
           {SLOTS.map(({ id, label }) => {
-            const Icon = SLOT_ICON[id];
             const item = owned.find((i) => i.slot === id && i.id === equipped[id]);
             return (
               <ListItem
                 key={id}
-                startContent={<Icon size={20} aria-hidden />}
+                startContent={<LootIcon item={item} slot={id} size={20} />}
                 label={`${label}: ${item ? itemName(item) : 'leer'}`}
                 description={item && <Text type="supporting" size="xsm">{itemText(item)}</Text>}
                 endContent={<ChevronRight size={16} aria-hidden />}
@@ -94,7 +91,6 @@ interface SlotDialogProps {
 
 function SlotDialog({ slot, items, wornId, onPick, onClose }: SlotDialogProps) {
   const label = SLOTS.find((s) => s.id === slot)?.label;
-  const Icon = SLOT_ICON[slot];
   const isWorn = items.some((i) => i.id === wornId);
   return (
     <Dialog isOpen onOpenChange={onClose}>
@@ -107,7 +103,7 @@ function SlotDialog({ slot, items, wornId, onPick, onClose }: SlotDialogProps) {
             {items.map((i) => (
               <ListItem
                 key={i.id}
-                startContent={<Icon size={20} aria-hidden />}
+                startContent={<LootIcon item={i} slot={i.slot} size={20} />}
                 label={itemName(i)}
                 description={<Text type="supporting" size="xsm">{RARITY_LABEL[i.rarity]} · {itemText(i)}</Text>}
                 endContent={i.id === wornId && <Text type="supporting" size="xsm">Angelegt</Text>}

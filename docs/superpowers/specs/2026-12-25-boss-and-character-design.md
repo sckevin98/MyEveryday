@@ -3,7 +3,7 @@
 **Why.** Leveling only fills a bar. There is no opponent, no goal for the week and nothing to collect.
 
 **Decided with the user.** Build order: (1) weekly boss and trophies, (2) character and equipment,
-(3) rank exam. The character is the fighter from the app logo.
+(3) rank exam. The character is the young man of the rooftop background.
 
 ## 1. Weekly boss
 - One boss per week, Monday to Sunday. Every XP event deals its XP as damage, doubled for the area the

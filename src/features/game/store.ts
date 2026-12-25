@@ -8,13 +8,21 @@ import { type DateKey, todayKey } from '../habits/lib';
 import { nutritionDays } from '../nutrition/lib';
 import { readGoals } from '../nutrition/store';
 import { plannerDays } from '../planner/lib';
-import { type BossFight, computeBattles } from './boss';
+import { type BossFight, computeBattles, fightKey } from './boss';
 import { computeProgress, type Progress } from './engine';
-import { cleanEquipped, type EquipEntry, type Equipped, equipDate, gearOn, type OwnedItem, type Slot, withEquipped } from './loot';
+import { cleanEquipped, collect, type EquipEntry, type Equipped, equipDate, gearOn, type OwnedItem, type Slot, withEquipped } from './loot';
 import { computeRank, type RankState } from './exam';
+import { computeStreak, type Streak } from './streak';
 
 const START_KEY = 'game.startDate';
 const EQUIP_KEY = 'game.equipment';
+/** Keys of the fights whose chest was opened. */
+const CHESTS_KEY = 'game.openedChests';
+
+async function readOpened(): Promise<string[]> {
+  const row = await db.meta.get(CHESTS_KEY);
+  return row ? (JSON.parse(row.value) as string[]) : [];
+}
 
 async function readEquipHistory(): Promise<EquipEntry[]> {
   const row = await db.meta.get(EQUIP_KEY);
@@ -34,6 +42,10 @@ export interface GameState extends Progress {
   /** One per day, oldest first; the last one is today's. */
   dailyFights: BossFight[];
   exam: RankState;
+  streak: Streak;
+  /** Won fights whose chest is still closed, oldest first. */
+  chests: BossFight[];
+  /** Items from opened chests. */
   owned: OwnedItem[];
   /** What the user picked; after a win it counts from tomorrow on. */
   equipped: Equipped;
@@ -66,15 +78,24 @@ export function useProgress(): GameState | undefined {
     const { weekly: fights, daily: dailyFights, owned, gear } = computeBattles(progress.events, start.value, today, history);
     const exam = computeRank({ events: progress.events, fights, startDate: start.value, today });
     // The level alone no longer grants a rank, it only unlocks the exam.
-    const date = equipDate([...fights, ...dailyFights].map((f) => f.beatenOn), today);
+    const wins = [...fights, ...dailyFights].filter((f) => f.beatenOn);
+    const date = equipDate(wins.map((f) => f.beatenOn), today);
+    const equipped = cleanEquipped(gearOn(history, date), owned);
+    const opened = new Set(await readOpened());
+    const chests = wins.filter((f) => !opened.has(fightKey(f))).sort((a, b) => a.beatenOn!.localeCompare(b.beatenOn!));
+    const found = collect(wins.flatMap((f) => (f.drop && opened.has(fightKey(f)) ? [f.drop] : [])));
+    // Worn since before there were chests: stays visible even if its chest is still closed.
+    const worn = owned.filter((i) => equipped[i.slot] === i.id && !found.some((f) => f.id === i.id));
     return {
       ...progress,
       rank: exam.rank,
       fights,
       dailyFights,
       exam,
-      owned,
-      equipped: cleanEquipped(gearOn(history, date), owned),
+      streak: computeStreak(progress.events, start.value, today),
+      chests,
+      owned: [...found, ...worn],
+      equipped,
       equipDate: date,
       gear,
     };
@@ -84,6 +105,14 @@ export function useProgress(): GameState | undefined {
 export async function equip(date: DateKey, slot: Slot, itemId?: string): Promise<void> {
   await db.transaction('rw', db.meta, async () => {
     await db.meta.put({ key: EQUIP_KEY, value: JSON.stringify(withEquipped(await readEquipHistory(), date, slot, itemId)) });
+  });
+}
+
+export async function openChest(fight: BossFight): Promise<void> {
+  await db.transaction('rw', db.meta, async () => {
+    const opened = await readOpened();
+    const key = fightKey(fight);
+    if (!opened.includes(key)) await db.meta.put({ key: CHESTS_KEY, value: JSON.stringify([...opened, key]) });
   });
 }
 

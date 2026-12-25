@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { BOSSES, computeBattles, DAILY_BOSSES, hitsOn, trophies } from './boss.ts';
+import { BOSSES, computeBattles, DAILY_BOSSES, fightKey, hitsOn, isCrit, trophies } from './boss.ts';
 import type { AreaId, XpEvent } from './engine.ts';
 import { dailyDrop, epicOf } from './loot.ts';
 
@@ -92,5 +92,34 @@ describe('daily boss', () => {
 
   test('a weekly boss drops its epic item', () => {
     expect(play([ev(start, 250)], start).owned).toContainEqual({ ...epicOf(BOSSES[0].id)!, level: 0 });
+  });
+});
+
+describe('critical hits', () => {
+  const day = '2026-12-21';
+  const all = Array.from({ length: 1000 }, (_, i): XpEvent => ({ ...ev(day, 10), id: `h${i}` }));
+  const crit = all.find(isCrit)!;
+  const normal = all.find((e) => !isCrit(e))!;
+
+  test('about every tenth, never for a missed habit', () => {
+    const count = all.filter(isCrit).length;
+    expect(count).toBeGreaterThan(70);
+    expect(count).toBeLessThan(130);
+    expect(all.some((e) => isCrit({ ...e, xp: -15 }))).toBe(false);
+  });
+
+  test('a new name does not draw again', () => {
+    expect(isCrit({ ...crit, label: 'renamed' })).toBe(true);
+  });
+
+  test('deal double damage but leave the comparison with friends alone', () => {
+    expect(run([normal], day, day)[0]).toMatchObject({ hp: 240, dealt: 10, crits: 0 });
+    expect(run([crit], day, day)[0]).toMatchObject({ hp: 230, dealt: 10, crits: 1 });
+    expect(hitsOn([crit], BOSSES[0], day)).toEqual([{ label: 'x', damage: 20 }]);
+  });
+
+  test('daily and weekly fights starting the same day have different keys', () => {
+    const { weekly, daily } = computeBattles([], day, day);
+    expect([fightKey(weekly[0]), fightKey(daily[0])]).toEqual([`week:${day}`, `day:${day}`]);
   });
 });

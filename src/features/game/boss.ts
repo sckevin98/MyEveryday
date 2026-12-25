@@ -34,6 +34,8 @@ export const DAILY_BOSSES: Boss[] = [
 ];
 
 export const WEAKNESS_FACTOR = 2;
+export const CRIT_FACTOR = 2;
+const CRIT_CHANCE = 0.1;
 const FIRST_HP = 250;
 const MIN_HP = 150;
 const HP_FACTOR = 1.15;
@@ -57,9 +59,14 @@ export interface BossFight {
   dealt: number;
   /** What it drops, also while it is still standing. */
   drop?: Item;
+  /** Critical hits so far, also after the final hit. */
+  crits: number;
   /** Day of the final hit. */
   beatenOn?: DateKey;
 }
+
+/** Stored in user data for opened chests: never change. */
+export const fightKey = (f: BossFight): string => `${f.from === f.to ? 'day' : 'week'}:${f.from}`;
 
 export const mondayOf = (date: DateKey): DateKey => {
   const d = keyToDate(date);
@@ -69,6 +76,17 @@ export const mondayOf = (date: DateKey): DateKey => {
 /** Positive for damage, negative for healing. */
 export const damageOf = (event: XpEvent, boss: Boss): number =>
   event.xp > 0 && event.area === boss.weakness ? event.xp * WEAKNESS_FACTOR : event.xp;
+
+/**
+ * About every tenth hit. Drawn per day and deed, so unchecking and checking again changes nothing.
+ * Not part of `dealt`: luck must not decide the leaderboard.
+ */
+export const isCrit = (e: XpEvent): boolean =>
+  e.xp > 0 && seeded(`${e.date} crit ${e.kind} ${e.id ?? e.label}`) < CRIT_CHANCE;
+
+/** What really hits the boss: weakness, equipment and critical hits. */
+const hitOf = (e: XpEvent, boss: Boss, gear: OwnedItem[]): number =>
+  applyGear(damageOf(e, boss), e.area, gear) * (isCrit(e) ? CRIT_FACTOR : 1);
 
 export interface Battles {
   /** Oldest first; the last one is the current week or day. */
@@ -106,7 +124,7 @@ export function computeBattles(events: XpEvent[], startDate: DateKey, today: Dat
     const past = earnedPerWeek.slice(-HISTORY_WEEKS);
     const usual = past.length ? Math.max(MIN_HP, average(past) * HP_FACTOR) : (FIRST_HP * days) / 7;
     const maxHp = Math.round(usual / 10) * 10;
-    weekly.push({ boss, from, to: dateKey(addDays(keyToDate(from), 6)), maxHp, hp: maxHp, dealt: 0, drop: epicOf(boss.id) });
+    weekly.push({ boss, from, to: dateKey(addDays(keyToDate(from), 6)), maxHp, hp: maxHp, dealt: 0, crits: 0, drop: epicOf(boss.id) });
     missed = 0;
   };
   const endWeek = ({ boss, beatenOn }: BossFight, days: number) => {
@@ -134,7 +152,7 @@ export function computeBattles(events: XpEvent[], startDate: DateKey, today: Dat
     const past = earnedPerDay.slice(-DAILY_HISTORY);
     const maxHp = past.length ? Math.max(DAILY_MIN_HP, Math.round((average(past) * DAILY_HP_FACTOR) / 5) * 5) : DAILY_FIRST_HP;
     const enemy = DAILY_BOSSES[Math.floor(seeded(`${date} boss`) * DAILY_BOSSES.length)];
-    const day: BossFight = { boss: enemy, from: date, to: date, maxHp, hp: maxHp, dealt: 0, drop: dailyDrop(date) };
+    const day: BossFight = { boss: enemy, from: date, to: date, maxHp, hp: maxHp, dealt: 0, crits: 0, drop: dailyDrop(date) };
     daily.push(day);
 
     gear = wornItems(gearOn(history, date), collect(drops));
@@ -144,9 +162,13 @@ export function computeBattles(events: XpEvent[], startDate: DateKey, today: Dat
     for (const e of ofDay) {
       week.dealt += damageOf(e, week.boss);
       if (e.xp > 0) day.dealt += damageOf(e, enemy);
-      if (e.xp > 0) hit(day, applyGear(damageOf(e, enemy), e.area, gear), date);
+      if (isCrit(e)) {
+        week.crits++;
+        day.crits++;
+      }
+      if (e.xp > 0) hit(day, hitOf(e, enemy, gear), date);
       if (e.xp < 0 && ++missed <= ignoredHeals(gear)) continue;
-      hit(week, applyGear(damageOf(e, week.boss), e.area, gear), date);
+      hit(week, hitOf(e, week.boss, gear), date);
     }
     earnedPerDay.push(ofDay.reduce((sum, e) => sum + Math.max(0, e.xp), 0));
   }
@@ -156,7 +178,7 @@ export function computeBattles(events: XpEvent[], startDate: DateKey, today: Dat
 /** Today's hits on the boss, strongest first; healing is negative. */
 export function hitsOn(events: XpEvent[], boss: Boss, date: DateKey, gear: OwnedItem[] = []): { label: string; damage: number }[] {
   const sums = new Map<string, number>();
-  for (const e of events) if (e.date === date) sums.set(e.label, (sums.get(e.label) ?? 0) + applyGear(damageOf(e, boss), e.area, gear));
+  for (const e of events) if (e.date === date) sums.set(e.label, (sums.get(e.label) ?? 0) + hitOf(e, boss, gear));
   return [...sums].map(([label, damage]) => ({ label, damage })).sort((a, b) => b.damage - a.damage);
 }
 

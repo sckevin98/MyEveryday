@@ -12,7 +12,7 @@ import { Text } from '@astryxdesign/core/Text';
 import { TextInput } from '@astryxdesign/core/TextInput';
 import { useToast } from '@astryxdesign/core/Toast';
 import { mondayOf } from '../game/boss';
-import { RankBadge } from '../game/StatusBar';
+import { RankBadge } from '../game/RankBadge';
 import { type GameState, useProgress } from '../game/store';
 import { todayKey } from '../habits/lib';
 import { shiftDay } from '../planner/lib';

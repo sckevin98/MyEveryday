@@ -89,8 +89,10 @@ stored, so the score cannot drift from what was logged, and the engine is fully 
   three per day picked by date seed, and give XP without any penalty.
 - Daily and weekly bosses (`boss.ts`): XP events are their damage, recomputed day by day; daily drops are
   random but seeded by date. Pictures go to
-  `src/assets/bosses/<id>.webp`, a skull shows until then. Character pictures: `src/assets/character/<rank>.webp`.
+  `src/assets/bosses/<id>.webp`, daily bosses have none and show an icon. Character pictures: `src/assets/character/<rank>.webp`.
 - Equipment (`loot.ts`) only changes boss damage, never XP. Item ids are stored, never rename them.
+- Rewards (hits, critical hits, chests, streak, album): `docs/superpowers/specs/2026-12-25-rewards-design.md`. Only a deed or a tap
+  triggers them. `XpEvent.id` seeds the critical hits, keep it stable. Opened chests are stored in `meta['game.openedChests']`.
 - Ranks need a passed exam (`exam.ts`); the level only unlocks it. Design: `docs/superpowers/specs/2026-12-25-boss-and-character-design.md`.
 - The start date is set on first run, so imported history is never scored.
 

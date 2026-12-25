@@ -573,19 +573,133 @@ body {
   object-fit: cover;
 }
 
-/* Not beaten yet: only the outline shows. */
+/* Not beaten yet: blurred, just enough to make curious. */
 .boss-image[data-hidden] {
-  opacity: 0.35;
+  opacity: 0.5;
 }
 
 .boss-image[data-hidden] img {
-  filter: brightness(0);
+  filter: grayscale(1) brightness(1.3) blur(2px);
 }
 
 .trophy-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: var(--spacing-3) var(--spacing-2);
+}
+
+/* Equipment, chests and streak */
+[data-rarity='common'] {
+  --rarity: var(--color-icon-gray);
+}
+
+[data-rarity='rare'] {
+  --rarity: var(--color-icon-blue);
+}
+
+[data-rarity='epic'] {
+  --rarity: var(--color-icon-purple);
+}
+
+.loot-tile {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--rarity);
+  border-radius: var(--radius-container);
+  background: color-mix(in srgb, var(--rarity) 18%, var(--color-background-popover));
+  color: var(--color-text-primary);
+}
+
+.loot-tile[data-hidden] {
+  border-color: var(--color-border);
+  background: transparent;
+  color: var(--color-text-secondary);
+  opacity: 0.35;
+}
+
+.streak-flame {
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+}
+
+.streak-flame[data-lit] {
+  color: var(--color-icon-orange);
+  fill: color-mix(in srgb, var(--color-icon-orange) 45%, transparent);
+}
+
+.chest {
+  display: block;
+}
+
+.chest-lid {
+  transform-origin: 8px 31px;
+}
+
+/* The open state is the resting one, the animations below only lead there. */
+.chest-stage {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  width: 100%;
+  height: 240px;
+  overflow: clip;
+}
+
+.chest-stage .chest {
+  position: relative;
+}
+
+.chest-stage .chest-lid {
+  transform: translateY(-5px) rotate(-24deg);
+}
+
+.chest-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle closest-side, var(--rarity), transparent);
+  opacity: 0.7;
+}
+
+.chest-stage .chest-item {
+  position: absolute;
+  top: var(--spacing-4);
+  width: 80px;
+  height: 80px;
+  box-shadow: 0 0 32px var(--rarity);
+}
+
+.rank-up {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.rank-up::before {
+  content: '';
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(var(--color-accent), transparent 65%);
+  opacity: 0.45;
+}
+
+.rank-up-character {
+  position: relative;
+  width: 240px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-container);
+}
+
+.rank-up-badge {
+  position: relative;
+}
+
+.rank-up-character + .rank-up-badge {
+  margin-top: -64px;
 }
 
 /* Weight */
@@ -889,6 +1003,84 @@ body {
   animation: xp-gain 1.6s ease-out;
 }
 
+/* Critical hits: gold in both modes. */
+.xp-gain[data-critical],
+.boss-damage[data-critical] {
+  color: light-dark(#a16207, #fbbf24);
+}
+
+.boss-stage {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.boss-damage {
+  position: absolute;
+  inset: 0 -12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-primary);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-shadow: 0 0 6px var(--color-background-popover), 0 0 2px var(--color-background-popover);
+  opacity: 0;
+  pointer-events: none;
+  animation: boss-damage 1.3s ease-out;
+}
+
+.boss-damage[data-critical] {
+  font-size: 28px;
+}
+
+.boss-damage small {
+  color: inherit;
+  font-size: 12px;
+}
+
+.boss-hit-0 {
+  animation: boss-hit-0 360ms ease-out;
+}
+
+.boss-hit-1 {
+  animation: boss-hit-1 360ms ease-out;
+}
+
+.chest-stage .chest {
+  animation: chest-shake 900ms ease-in-out;
+}
+
+.chest-stage .chest-lid {
+  animation: chest-open 300ms ease-out 900ms backwards;
+}
+
+.chest-glow {
+  animation: chest-glow 1.1s ease-in;
+}
+
+.chest-item {
+  animation: chest-item 500ms var(--ease-entrance) 1s backwards;
+}
+
+.chest-result {
+  animation: chest-result 300ms ease-out 1.4s backwards;
+}
+
+.rank-up::before {
+  animation: rank-glow 1.2s ease-out;
+}
+
+.rank-up-character {
+  animation: chest-result 600ms ease-out backwards;
+}
+
+.rank-up-badge {
+  animation: rank-stamp 600ms var(--ease-entrance) 300ms backwards;
+}
+
 .bottom-nav svg {
   transition: transform var(--duration-medium-min) var(--ease-standard);
 }
@@ -971,6 +1163,107 @@ body {
   }
 }
 
+@keyframes boss-damage {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.5);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.25);
+  }
+  35%,
+  70% {
+    opacity: 1;
+    transform: translateY(-8px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-32px);
+  }
+}
+
+@keyframes boss-hit-0 {
+  25% {
+    transform: translateX(-5px);
+  }
+  55% {
+    transform: translateX(4px);
+  }
+  80% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes boss-hit-1 {
+  25% {
+    transform: translateX(-5px);
+  }
+  55% {
+    transform: translateX(4px);
+  }
+  80% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes chest-shake {
+  0%,
+  100% {
+    transform: none;
+  }
+  20%,
+  60% {
+    transform: rotate(-4deg);
+  }
+  40%,
+  80% {
+    transform: rotate(4deg) scale(1.04);
+  }
+}
+
+@keyframes chest-open {
+  from {
+    transform: none;
+  }
+}
+
+@keyframes chest-glow {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+@keyframes chest-item {
+  from {
+    opacity: 0;
+    transform: translateY(96px) scale(0.2);
+  }
+}
+
+/* Hidden, not just transparent: an unseen button must not be tapped by accident. */
+@keyframes chest-result {
+  from {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+@keyframes rank-glow {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
+@keyframes rank-stamp {
+  from {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
 @keyframes piece-slide {
   from {
     transform: translate(calc(var(--dx) * 100%), calc(var(--dy) * 100%));
@@ -982,6 +1275,16 @@ body {
   .mote,
   .page-enter,
   .done-pop,
+  .boss-hit-0,
+  .boss-hit-1,
+  .chest-stage .chest,
+  .chest-stage .chest-lid,
+  .chest-glow,
+  .chest-item,
+  .chest-result,
+  .rank-up::before,
+  .rank-up-character,
+  .rank-up-badge,
   .chess-board .moved {
     animation: none;
   }

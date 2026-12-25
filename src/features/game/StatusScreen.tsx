@@ -10,7 +10,9 @@ import { AREAS, areaOf, bonusQuestsFor, XP } from './engine';
 import { BossCard, DailyBossCard, TrophyCard } from './BossCard';
 import { CharacterCard } from './CharacterCard';
 import { ExamCard } from './ExamCard';
-import { RankBadge } from './StatusBar';
+import { AlbumCard } from './AlbumCard';
+import { RankBadge } from './RankBadge';
+import { StreakCard } from './StreakCard';
 import { equip, toggleBonus, useBonusDoneToday, useProgress } from './store';
 
 const AREA_LABEL = Object.fromEntries(AREAS.map((a) => [a.id, a.label]));
@@ -22,6 +24,8 @@ export function StatusScreen() {
   if (!p || !habits || !bonusDone) return null;
 
   const today = todayKey();
+  const dailyFight = p.dailyFights[p.dailyFights.length - 1];
+  const fight = p.fights[p.fights.length - 1];
   const dueToday = habits.filter((h) => h.schedule.includes(weekdayIndex(new Date())));
 
   return (
@@ -54,9 +58,11 @@ export function StatusScreen() {
         </HStack>
       </Card>
 
-      <DailyBossCard fight={p.dailyFights[p.dailyFights.length - 1]} />
+      <StreakCard streak={p.streak} />
 
-      <BossCard fight={p.fights[p.fights.length - 1]} events={p.events} gear={p.gear} />
+      <DailyBossCard fight={dailyFight} isChestClosed={p.chests.includes(dailyFight)} />
+
+      <BossCard fight={fight} events={p.events} gear={p.gear} isChestClosed={p.chests.includes(fight)} />
 
       <ExamCard state={p.exam} level={p.overall.level} />
 
@@ -80,6 +86,8 @@ export function StatusScreen() {
       </Card>
 
       <TrophyCard fights={p.fights} />
+
+      <AlbumCard owned={p.owned} />
 
       <Card padding={4}>
         <VStack gap={3}>

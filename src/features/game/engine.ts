@@ -175,6 +175,8 @@ export interface XpEvent {
   xp: number;
   kind: EventKind;
   label: string;
+  /** Set where the label may change later; see `isCrit`. */
+  id?: string;
 }
 
 export interface Progress {
@@ -253,14 +255,14 @@ export function computeProgress({ habits, bonusDone, training = [], trainingHabi
       if (done) {
         if (scheduled) scheduledDone++;
         if (trained && h.id === trainingHabitId) continue;
-        add({ date: key, area: areaOf(h), xp: XP.habitDone + streakAt(h, d, XP.streakBonusMax), kind: 'habit', label: h.name });
+        add({ date: key, area: areaOf(h), xp: XP.habitDone + streakAt(h, d, XP.streakBonusMax), kind: 'habit', label: h.name, id: h.id });
       } else if (scheduled && isPast) {
         add({ date: key, area: areaOf(h), xp: XP.missedHabit, kind: 'missed', label: h.name });
       }
     }
 
     if (trained) {
-      add({ date: key, area: 'strength', xp: XP.trainingDay, kind: 'training', label: trained.label });
+      add({ date: key, area: 'strength', xp: XP.trainingDay, kind: 'training', label: trained.label, id: 'training' });
       for (const name of trained.records.slice(0, XP.recordsPerDayMax)) {
         add({ date: key, area: 'strength', xp: XP.record, kind: 'record', label: `Rekord: ${name}` });
       }
@@ -275,7 +277,7 @@ export function computeProgress({ habits, bonusDone, training = [], trainingHabi
     const played = gamesByDate.get(key);
     if (played) {
       const xp = Math.min(XP.gamesPerDayMax, XP.puzzle * played.quick + XP.longGame * played.long);
-      add({ date: key, area: 'mind', xp, kind: 'game', label: `Spiele: ${played.quick + played.long} gelöst` });
+      add({ date: key, area: 'mind', xp, kind: 'game', label: `Spiele: ${played.quick + played.long} gelöst`, id: 'games' });
     }
 
     const food = nutritionByDate.get(key);

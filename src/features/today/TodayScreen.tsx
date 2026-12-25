@@ -15,6 +15,7 @@ import { useNow } from '../../shared/useNow';
 import { nextPlans } from '../fitness/lib';
 import { startWorkout, usePlans, useWorkouts } from '../fitness/store';
 import { BossStatus } from '../game/BossCard';
+import { ChestCard } from '../game/ChestCard';
 import { bonusQuestsFor } from '../game/engine';
 import { toggleBonus, useBonusDoneToday, useProgress } from '../game/store';
 import { todayKey, weekdayIndex } from '../habits/lib';
@@ -206,11 +207,14 @@ function BossSection() {
   const p = useProgress();
   if (!p) return null;
   return (
-    <ClickableCard label="Bosse öffnen" padding={3} onClick={() => navigate('/status')}>
-      <VStack gap={3}>
-        {[p.dailyFights.at(-1), p.fights.at(-1)].map((f) => f && <BossStatus key={f.boss.id} fight={f} />)}
-      </VStack>
-    </ClickableCard>
+    <>
+      <ChestCard state={p} />
+      <ClickableCard label="Bosse öffnen" padding={3} onClick={() => navigate('/status')}>
+        <VStack gap={3}>
+          {[p.dailyFights.at(-1), p.fights.at(-1)].map((f) => f && <BossStatus key={f.boss.id} fight={f} isChestClosed={p.chests.includes(f)} />)}
+        </VStack>
+      </ClickableCard>
+    </>
   );
 }
 

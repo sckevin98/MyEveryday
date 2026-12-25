@@ -79,7 +79,7 @@ export const LOOT: Record<string, Item[]> = {
   ],
 };
 
-const ITEMS = Object.values(LOOT).flat();
+export const ITEMS = Object.values(LOOT).flat();
 const byRarity = (rarity: Rarity) => ITEMS.filter((i) => i.rarity === rarity);
 
 /** What a weekly boss always drops. */
