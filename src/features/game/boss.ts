@@ -53,6 +53,8 @@ export interface BossFight {
   to: DateKey;
   maxHp: number;
   hp: number;
+  /** Damage minus healing without equipment, going on after the final hit; for comparing with friends. */
+  dealt: number;
   /** What it drops, also while it is still standing. */
   drop?: Item;
   /** Day of the final hit. */
@@ -104,7 +106,7 @@ export function computeBattles(events: XpEvent[], startDate: DateKey, today: Dat
     const past = earnedPerWeek.slice(-HISTORY_WEEKS);
     const usual = past.length ? Math.max(MIN_HP, average(past) * HP_FACTOR) : (FIRST_HP * days) / 7;
     const maxHp = Math.round(usual / 10) * 10;
-    weekly.push({ boss, from, to: dateKey(addDays(keyToDate(from), 6)), maxHp, hp: maxHp, drop: epicOf(boss.id) });
+    weekly.push({ boss, from, to: dateKey(addDays(keyToDate(from), 6)), maxHp, hp: maxHp, dealt: 0, drop: epicOf(boss.id) });
     missed = 0;
   };
   const endWeek = ({ boss, beatenOn }: BossFight, days: number) => {
@@ -132,7 +134,7 @@ export function computeBattles(events: XpEvent[], startDate: DateKey, today: Dat
     const past = earnedPerDay.slice(-DAILY_HISTORY);
     const maxHp = past.length ? Math.max(DAILY_MIN_HP, Math.round((average(past) * DAILY_HP_FACTOR) / 5) * 5) : DAILY_FIRST_HP;
     const enemy = DAILY_BOSSES[Math.floor(seeded(`${date} boss`) * DAILY_BOSSES.length)];
-    const day: BossFight = { boss: enemy, from: date, to: date, maxHp, hp: maxHp, drop: dailyDrop(date) };
+    const day: BossFight = { boss: enemy, from: date, to: date, maxHp, hp: maxHp, dealt: 0, drop: dailyDrop(date) };
     daily.push(day);
 
     gear = wornItems(gearOn(history, date), collect(drops));
@@ -140,6 +142,8 @@ export function computeBattles(events: XpEvent[], startDate: DateKey, today: Dat
     // Otherwise a boss beaten today could be alive again tomorrow.
     const ofDay = [...(byDay.get(date) ?? [])].sort((a, b) => Number(a.xp < 0) - Number(b.xp < 0));
     for (const e of ofDay) {
+      week.dealt += damageOf(e, week.boss);
+      if (e.xp > 0) day.dealt += damageOf(e, enemy);
       if (e.xp > 0) hit(day, applyGear(damageOf(e, enemy), e.area, gear), date);
       if (e.xp < 0 && ++missed <= ignoredHeals(gear)) continue;
       hit(week, applyGear(damageOf(e, week.boss), e.area, gear), date);

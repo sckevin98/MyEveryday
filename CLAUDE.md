@@ -27,7 +27,8 @@ calorie tracker. Astryx-specific agent rules live in `.claude/CLAUDE.md`.
   Cards are translucent on purpose; anything sticky or stacked uses the opaque popover color.
 - Motion (end of `src/index.css`): the background drifts slowly, everything else only answers a tap.
   Never animate because a screen opened; the user finds that annoying.
-- Data stays on the device. There is no backend; the JSON backup is the only copy elsewhere.
+- Data stays on the device; the JSON backup is the only copy elsewhere. The one exception is the optional
+  friends leaderboard, see below.
 
 ## Habits
 
@@ -92,6 +93,13 @@ stored, so the score cannot drift from what was logged, and the engine is fully 
 - Equipment (`loot.ts`) only changes boss damage, never XP. Item ids are stored, never rename them.
 - Ranks need a passed exam (`exam.ts`); the level only unlocks it. Design: `docs/superpowers/specs/2026-12-25-boss-and-character-design.md`.
 - The start date is set on first run, so imported history is never scored.
+
+## Friends (`src/features/friends/`, `server/`)
+
+Design: `docs/superpowers/specs/2026-12-25-friends-design.md`. `payloadOf` in `store.ts` is everything that
+leaves the device; never add health data, habits or entries. The server is a Cloudflare Worker with D1
+(`cd server && npm run dev`, then `npm test`); deploy it by hand with `npm run deploy`, before the app if the
+API changes. The same Cloudflare account holds other projects of the user: only touch `myeveryday-friends`.
 
 ## Deploy
 

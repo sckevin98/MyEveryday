@@ -5,6 +5,7 @@ import { ProgressBar } from '@astryxdesign/core/ProgressBar';
 import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Text } from '@astryxdesign/core/Text';
 import { useToast } from '@astryxdesign/core/Toast';
+import { useFriendsSync } from '../friends/store';
 import { AREAS } from './engine';
 import { type GameState, useProgress } from './store';
 
@@ -61,6 +62,7 @@ export function StatusBar() {
   const p = useProgress();
   const navigate = useNavigate();
   useLevelToasts(p);
+  useFriendsSync(p);
   const { gain, id } = useXpGain(p?.totalXp);
   if (!p) return null;
 

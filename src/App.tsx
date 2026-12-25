@@ -14,6 +14,7 @@ import { SettingsScreen } from './features/settings/SettingsScreen';
 import { StatusBar } from './features/game/StatusBar';
 import { StatusScreen } from './features/game/StatusScreen';
 import { AreasScreen } from './features/areas/AreasScreen';
+import { FriendsScreen } from './features/friends/FriendsScreen';
 import { GamesScreen } from './features/games/GamesScreen';
 import { TodayScreen } from './features/today/TodayScreen';
 import { WeekScreen } from './features/week/WeekScreen';
@@ -63,6 +64,7 @@ export default function App() {
             <Route path="/games/sudoku" element={<Suspense><SudokuScreen /></Suspense>} />
             <Route path="/games/crossword" element={<Suspense><CrosswordScreen /></Suspense>} />
             <Route path="/chess" element={<Navigate to="/games/chess" replace />} />
+            <Route path="/friends" element={<FriendsScreen />} />
             <Route path="/week" element={<WeekScreen />} />
             <Route path="/habits" element={<HabitsScreen />} />
             <Route path="/habits/:id" element={<HabitDetailScreen />} />

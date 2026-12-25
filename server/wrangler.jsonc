@@ -1,0 +1,12 @@
+{
+  "name": "myeveryday-friends",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-04-01",
+  "observability": { "enabled": false },
+  "d1_databases": [
+    // Not a secret: it only works with access to the account.
+    { "binding": "DB", "database_name": "myeveryday-friends", "database_id": "807c60ac-00ce-4a3a-acc9-913685630ba7" }
+  ],
+  // Guessing codes and creating groups in bulk; per IP address.
+  "ratelimits": [{ "name": "JOIN_LIMIT", "namespace_id": "7301", "simple": { "limit": 10, "period": 60 } }]
+}

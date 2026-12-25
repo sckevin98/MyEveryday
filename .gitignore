@@ -26,3 +26,6 @@ dist-ssr
 # Personal data exports used as local test fixtures
 habitkit_export.json
 *-backup-*.json
+
+# Local Cloudflare state
+.wrangler

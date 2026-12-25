@@ -64,7 +64,7 @@ describe('rank exam', () => {
     const week = (monday: number) => [...days(monday, 5, 'training'), ...days(monday, 5, 'perfect'), ...days(monday, 5, 'bonus'), ...days(monday, 5, 'review')];
     const events = [ev('2026-11-02', 'habit', 1_000_000), ...week(7), ...week(14), ...week(21)];
     const january = [4, 11].flatMap((m) => week(m).map((e) => ({ ...e, date: e.date.replace('2026-12', '2027-01') })));
-    const fight = (from: string): BossFight => ({ boss: { id: 'b', name: 'b', weakness: 'mind' }, from, to: from, maxHp: 1, hp: 0, beatenOn: from });
+    const fight = (from: string): BossFight => ({ boss: { id: 'b', name: 'b', weakness: 'mind' }, from, to: from, maxHp: 1, hp: 0, dealt: 1, beatenOn: from });
     const all = [...events, ...january];
     expect(run(all, '2027-01-17').rank.rank).toBe('B');
     const s = run(all, '2027-01-17', [fight('2027-01-04'), fight('2027-01-11')]);

@@ -11,10 +11,12 @@ Self-built everyday tools that replace paid subscriptions, packaged as one insta
 | Fitness tracker: plans, set logging, rest timer, records, XP | done |
 | Games: chess mate puzzles, Sudoku, crosswords, unlimited and offline | done |
 | Today screen, week review, weight trend, backup reminder | done |
+| Friends: optional leaderboard (Cloudflare Worker in `server/`) | done |
 | Calorie tracker: saved meals, barcode scan, Open Food Facts search, goals, XP | done |
 
 Built with Vite, React 19, TypeScript, the [Astryx](https://github.com/meta/astryx) design system,
-and Dexie (IndexedDB). All data stays on the device and works offline.
+and Dexie (IndexedDB). All data stays on the device and works offline;
+only the optional leaderboard sends a nickname, rank, level and weekly score.
 
 ## Develop
 

@@ -1,0 +1,16 @@
+{
+  "name": "myeveryday-friends",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler d1 migrations apply myeveryday-friends --local && wrangler dev",
+    "test": "node test.mjs",
+    "typecheck": "tsc",
+    "deploy": "wrangler d1 migrations apply myeveryday-friends --remote && wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260101.0",
+    "typescript": "~5.9.0",
+    "wrangler": "4.86.0"
+  }
+}

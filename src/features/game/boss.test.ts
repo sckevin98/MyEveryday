@@ -29,7 +29,7 @@ describe('weekly boss', () => {
 
   test('a beaten boss stays beaten', () => {
     const [f] = run([ev('2026-12-21', 250), ev('2026-12-22', -15)], '2026-12-21', '2026-12-23');
-    expect(f).toMatchObject({ hp: 0, beatenOn: '2026-12-21' });
+    expect(f).toMatchObject({ hp: 0, beatenOn: '2026-12-21', dealt: 235 });
   });
 
   test('a miss charged later does not undo the final hit of the same day', () => {

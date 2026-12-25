@@ -542,6 +542,18 @@ body {
   right: var(--spacing-2);
 }
 
+.friend-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-2);
+  border-radius: var(--radius-element);
+}
+
+.friend-row[data-me] {
+  background: var(--color-accent-muted);
+}
+
 /* Boss */
 .boss-image {
   display: grid;
