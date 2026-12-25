@@ -35,3 +35,18 @@ left for later.
 
 **Approaches considered.** Real randomness for critical hits (would need storing every roll and could be
 rerolled) and opening chests automatically (breaks the rule that nothing pops up by itself).
+
+## 3. Item sets (added the same day)
+- The three items of a weekly boss form a set, one per slot. Two worn items give +5 % damage, all three also
+  the ability listed in `SETS` (`loot.ts`); its numbers are constants in `boss.ts`.
+- Sets change the fight only. `dealt` ignores them, and the golem set lowers the starting HP but not `maxHp`,
+  so the leaderboard stays fair.
+- The album is sorted by set, missing items show as shadows.
+
+## 4. The final blow
+- A full-screen scene when a deed beats a boss: the boss appears, the character cuts in, a slash (rank E: a
+  shock wave) splits the boss, its chest drops and can be opened right away. 1.8 s for a daily, 2.8 s for a
+  weekly boss. A tap skips it, and it plays once per fight.
+- If one deed beats both bosses, only the weekly one gets the scene; the other chest waits on the start screen.
+- Level-ups of the same deed are listed in the scene, a passed rank exam follows after it.
+- Built from still pictures and CSS. Videos were ruled out: 16 bosses times 6 ranks, several MB each.

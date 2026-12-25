@@ -604,19 +604,25 @@ body {
 .loot-tile {
   display: grid;
   place-items: center;
-  width: 56px;
-  height: 56px;
-  border: 1px solid var(--rarity);
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 2px solid var(--rarity, var(--color-border));
   border-radius: var(--radius-container);
-  background: color-mix(in srgb, var(--rarity) 18%, var(--color-background-popover));
-  color: var(--color-text-primary);
+  color: var(--color-text-secondary);
 }
 
+.loot-tile img {
+  width: 100%;
+  height: 100%;
+}
+
+/* Not found yet: a dark shadow of the item. */
 .loot-tile[data-hidden] {
   border-color: var(--color-border);
-  background: transparent;
-  color: var(--color-text-secondary);
-  opacity: 0.35;
+}
+
+.loot-tile[data-hidden] img {
+  filter: grayscale(1) brightness(0.75);
 }
 
 .streak-flame {
@@ -664,9 +670,8 @@ body {
 
 .chest-stage .chest-item {
   position: absolute;
-  top: var(--spacing-4);
-  width: 80px;
-  height: 80px;
+  top: var(--spacing-2);
+  border-radius: var(--radius-container);
   box-shadow: 0 0 32px var(--rarity);
 }
 
@@ -700,6 +705,133 @@ body {
 
 .rank-up-character + .rank-up-badge {
   margin-top: -64px;
+}
+
+/* The final blow. Always a night scene, in light mode too. As with the chests, the end of the scene is
+   the resting state; skipping and reduced motion just switch the animations off. */
+.kill {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 30%, #17323b, #05080b 70%);
+  color: #f4f6f7;
+  color-scheme: dark;
+  user-select: none;
+}
+
+.kill-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(86vw, 42dvh);
+  aspect-ratio: 1;
+}
+
+.kill-boss {
+  position: absolute;
+  inset: 0;
+}
+
+.kill-half {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.4;
+  filter: grayscale(0.8);
+  mask-image: radial-gradient(closest-side, #000 72%, transparent);
+}
+
+.kill-half:first-child {
+  clip-path: polygon(0 0, 100% 0, 100% 22%, 0 78%);
+  transform: translate(-14px, -16px) rotate(-5deg);
+}
+
+.kill-half:last-child {
+  clip-path: polygon(0 78%, 100% 22%, 100% 100%, 0 100%);
+  transform: translate(14px, 18px) rotate(5deg);
+}
+
+.kill-slash {
+  position: absolute;
+  width: 160%;
+  height: 10px;
+  rotate: -29deg;
+  background: linear-gradient(90deg, transparent, #fff 30% 70%, transparent);
+  box-shadow: 0 0 28px 6px #5eead4;
+  clip-path: polygon(0 50%, 50% 0, 100% 50%, 50% 100%);
+  opacity: 0;
+}
+
+.kill-ring {
+  position: absolute;
+  width: 60%;
+  aspect-ratio: 1;
+  border: 10px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 28px 6px #5eead4, inset 0 0 28px 6px #5eead4;
+  opacity: 0;
+}
+
+/* Rank E fights with bare hands: a shock wave instead of a blade. */
+.kill:not([data-fist]) .kill-ring,
+.kill[data-fist] .kill-slash {
+  display: none;
+}
+
+.kill-spark {
+  position: absolute;
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  background: #ffd884;
+  opacity: 0;
+}
+
+.kill-cut {
+  position: absolute;
+  top: 24%;
+  left: -10%;
+  width: 120%;
+  height: min(110vw, 50dvh);
+  overflow: hidden;
+  border-block: 4px solid #5eead4;
+  background: repeating-linear-gradient(90deg, #0d1620 0 26px, #13303a 26px 30px, #0d1620 30px 74px, #1a4650 74px 76px);
+  opacity: 0;
+  pointer-events: none;
+  transform: skewY(-7deg);
+}
+
+.kill-cut img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: skewY(7deg);
+  mask-image: radial-gradient(closest-side, #000 80%, transparent);
+}
+
+/* The calm full-body picture, zoomed to the upper body until there is an attack picture. */
+.kill-cut img[data-standing] {
+  object-fit: cover;
+  object-position: 50% 14%;
+}
+
+.kill-flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.kill-end {
+  position: relative;
 }
 
 /* Weight */
@@ -1069,6 +1201,52 @@ body {
   animation: chest-result 300ms ease-out 1.4s backwards;
 }
 
+/* Everything runs for the length of the whole scene; the blow lands at 60 %. */
+.kill-boss {
+  animation: kill-boss var(--kill) linear;
+}
+
+.kill-half {
+  animation: kill-half var(--kill) ease-out;
+}
+
+.kill-cut {
+  animation: kill-cut var(--kill) linear;
+}
+
+.kill-cut img {
+  animation: kill-cut-in var(--kill) linear;
+}
+
+.kill-slash {
+  animation: kill-slash var(--kill) ease-out;
+}
+
+.kill-ring {
+  animation: kill-ring var(--kill) ease-out;
+}
+
+.kill-flash {
+  animation: kill-flash var(--kill) linear;
+}
+
+.kill-spark {
+  animation: kill-spark var(--kill) ease-out;
+}
+
+.kill-end {
+  animation: chest-result 250ms ease-out calc(var(--kill) * 0.88) backwards;
+}
+
+.kill-chest {
+  animation: kill-chest 500ms ease-in calc(var(--kill) * 0.88) backwards;
+}
+
+.kill[data-skipped] *,
+.kill[data-skipped] {
+  animation: none;
+}
+
 .rank-up::before {
   animation: rank-glow 1.2s ease-out;
 }
@@ -1250,6 +1428,162 @@ body {
   }
 }
 
+@keyframes kill-boss {
+  0% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+  10% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  14% {
+    transform: scale(1.08) translateX(-7px);
+  }
+  18% {
+    transform: scale(1.1) translateX(7px);
+  }
+  22% {
+    transform: scale(1.1) translateX(-5px);
+  }
+  26%,
+  60% {
+    transform: scale(1.12);
+  }
+  63% {
+    transform: scale(1.12) translate(12px, -8px);
+  }
+  66% {
+    transform: scale(1.12) translate(-12px, 6px);
+  }
+  69% {
+    transform: scale(1.1) translate(6px, 4px);
+  }
+  72% {
+    transform: scale(1.1);
+  }
+}
+
+/* Whole until shortly after the blow, then both halves slide apart. */
+@keyframes kill-half {
+  0%,
+  72% {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+@keyframes kill-cut {
+  0%,
+  24% {
+    opacity: 1;
+    transform: translateX(-110%) skewY(-7deg);
+  }
+  31% {
+    opacity: 1;
+    transform: translateX(-2%) skewY(-7deg);
+  }
+  54% {
+    opacity: 1;
+    transform: translateX(2%) skewY(-7deg);
+  }
+  60%,
+  100% {
+    opacity: 1;
+    transform: translateX(115%) skewY(-7deg);
+  }
+}
+
+@keyframes kill-cut-in {
+  0%,
+  26% {
+    transform: skewY(7deg) translateX(-30%) scale(1.05);
+  }
+  34% {
+    transform: skewY(7deg) translateX(-3%) scale(1.1);
+  }
+  100% {
+    transform: skewY(7deg) translateX(8%) scale(1.25);
+  }
+}
+
+@keyframes kill-slash {
+  0%,
+  59% {
+    opacity: 1;
+    transform: translateX(-60%) scaleX(0);
+  }
+  65% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  72% {
+    opacity: 1;
+    transform: scaleY(1.6);
+  }
+  82%,
+  100% {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+}
+
+@keyframes kill-ring {
+  0%,
+  59% {
+    opacity: 1;
+    transform: scale(0);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+
+@keyframes kill-flash {
+  0%,
+  58% {
+    opacity: 0;
+  }
+  60% {
+    opacity: 0.85;
+  }
+  68%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kill-spark {
+  0%,
+  61% {
+    opacity: 1;
+    transform: rotate(var(--angle)) translateX(0) scaleX(0);
+  }
+  70% {
+    opacity: 1;
+    transform: rotate(var(--angle)) translateX(calc(var(--way) * 0.7)) scaleX(2);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateX(var(--way)) scaleX(0.4);
+  }
+}
+
+@keyframes kill-chest {
+  0% {
+    transform: translateY(-60dvh);
+  }
+  65% {
+    transform: none;
+  }
+  80% {
+    transform: translateY(-14px);
+  }
+}
+
 @keyframes rank-glow {
   from {
     opacity: 0;
@@ -1261,6 +1595,13 @@ body {
   from {
     opacity: 0;
     transform: scale(2.6);
+  }
+}
+
+@keyframes tile-hop {
+  40% {
+    background: #ffd84a;
+    transform: translateY(-10px);
   }
 }
 
@@ -1277,11 +1618,13 @@ body {
   .done-pop,
   .boss-hit-0,
   .boss-hit-1,
+  .crossword-board[data-solved] button,
   .chest-stage .chest,
   .chest-stage .chest-lid,
   .chest-glow,
   .chest-item,
   .chest-result,
+  .kill *,
   .rank-up::before,
   .rank-up-character,
   .rank-up-badge,
@@ -1346,21 +1689,15 @@ body {
   background: color-mix(in srgb, var(--color-accent) 14%, transparent);
 }
 
-.crossword-board .word {
-  background: color-mix(in srgb, var(--color-accent) 30%, transparent);
-}
-
 .sudoku-board .same {
   background: color-mix(in srgb, var(--color-accent) 32%, transparent);
 }
 
-.sudoku-board .selected,
-.crossword-board .selected {
+.sudoku-board .selected {
   background: color-mix(in srgb, var(--color-accent) 60%, transparent);
 }
 
-.sudoku-board .wrong,
-.crossword-board .wrong {
+.sudoku-board .wrong {
   color: var(--color-text-error);
 }
 
@@ -1435,11 +1772,17 @@ body {
   gap: var(--spacing-2);
 }
 
+/* Looks like a printed crossword in both modes: white cells, black squares. */
 .crossword-board {
   display: grid;
-  gap: 2px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
   width: 100%;
+  /* Shorter phones get a smaller grid, so the keys stay in view. */
+  max-width: clamp(200px, 100dvh - 455px, 300px);
   margin: 0 auto;
+  border: 3px solid #0b0d0f;
+  background: #0b0d0f;
   touch-action: manipulation;
   user-select: none;
 }
@@ -1449,29 +1792,61 @@ body {
   aspect-ratio: 1;
   min-width: 0;
   /* Moves the letter away from the number in the corner. */
-  padding: 4px 0 0 4px;
-  border: 1px solid var(--color-border-emphasized);
-  border-radius: 3px;
-  background: color-mix(in srgb, var(--color-text-primary) 14%, transparent);
-  color: var(--color-text-primary);
-  font-size: 15px;
-  font-weight: 700;
+  padding: 10px 0 0;
+  border: 0;
+  background: #fff;
+  color: #14181b;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1;
   cursor: pointer;
+}
+
+.crossword-board .word {
+  background: #a9d9f5;
+}
+
+.crossword-board .selected {
+  background: #ffd84a;
+}
+
+.crossword-board .wrong {
+  color: #c62828;
+  text-decoration: line-through;
+}
+
+.crossword-board button:focus-visible {
+  outline: 3px solid #14181b;
+  outline-offset: -3px;
+}
+
+.crossword-board[data-solved] button {
+  animation: tile-hop 450ms var(--ease-standard) calc(var(--order) * 60ms) backwards;
 }
 
 .crossword-number {
   position: absolute;
-  top: 1px;
-  left: 1px;
-  color: var(--color-text-secondary);
-  font-size: 7px;
-  font-weight: 400;
+  top: 4px;
+  left: 4px;
+  font-size: 11px;
+  font-weight: 500;
   line-height: 1;
 }
 
 .crossword-clue {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
   /* Room for two lines, so the keys below stay put when the clue changes. */
-  min-height: 56px;
+  min-height: 52px;
+  border-radius: var(--radius-element);
+  background: var(--color-accent-muted);
+}
+
+.clue-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-3);
 }
 
 .clue-row {

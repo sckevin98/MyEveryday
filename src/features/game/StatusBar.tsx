@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { ClickableCard } from '@astryxdesign/core/ClickableCard';
 import { ProgressBar } from '@astryxdesign/core/ProgressBar';
 import { HStack, VStack } from '@astryxdesign/core/Stack';
@@ -8,53 +8,64 @@ import { useToast } from '@astryxdesign/core/Toast';
 import { useChange } from '../../shared/useChange';
 import { useFriendsSync } from '../friends/store';
 import { todayKey } from '../habits/lib';
-import { fightKey } from './boss';
+import { type BossFight, fightKey } from './boss';
+import { ChestDialog } from './ChestDialog';
 import { AREAS } from './engine';
+import { KillScene } from './KillScene';
 import { RankBadge } from './RankBadge';
 import { RankUpDialog } from './RankUpDialog';
-import { type GameState, useProgress } from './store';
+import { type GameState, openChest, useProgress } from './store';
 import { StreakFlame } from './StreakFlame';
 
+interface Win {
+  fight: BossFight;
+  /** What else the final deed brought, e.g. a new level. */
+  news: string[];
+}
+
 /**
- * Toasts on beaten bosses and on level and rank changes, including drops caused by penalties.
- * A rank whose exam was passed just now goes to `onRankUp` instead.
+ * Toasts on level and rank changes, including drops caused by penalties. The two big moments get their
+ * own scene instead: a beaten boss goes to `onWin`, a rank whose exam was passed just now to `onRankUp`.
  */
-function useLevelToasts(p: GameState | undefined, onRankUp: (rank: string) => void) {
+function useLevelToasts(p: GameState | undefined, onRankUp: (rank: string) => void, onWin: (win: Win) => void) {
   const toast = useToast();
-  // The start screen shows the chest itself.
-  const isChestVisible = useLocation().pathname === '/today';
+  /** Unchecking and checking again wins the same fight twice, but shows it only once. */
+  const shown = useRef(new Set<string>());
   const prev = useRef<GameState | undefined>(undefined);
   useEffect(() => {
     if (!p) return;
     const before = prev.current;
     prev.current = p;
     if (!before) return; // first load: nothing changed, just the current state
-    if (p.rank.rank !== before.rank.rank) {
-      const up = p.rank.minLevel > before.rank.minLevel;
-      // Restoring a backup also raises the rank, but that is no moment to celebrate.
-      if (up && p.exam.passedOn === todayKey()) {
-        onRankUp(p.rank.rank);
-        return; // this moment belongs to the rank, no toasts on top
-      }
-      toast({ body: up ? `Neuer Rang: ${p.rank.rank}` : `Rang verloren: jetzt ${p.rank.rank}`, type: up ? 'info' : 'error', isAutoHide: true });
-    }
+    const news: { body: string; type?: 'info' | 'error' }[] = [];
+    const isNewRank = p.rank.rank !== before.rank.rank;
+    const isRankUp = p.rank.minLevel > before.rank.minLevel;
+    // Restoring a backup also raises the rank, but that is no moment to celebrate.
+    const isPassed = isNewRank && isRankUp && p.exam.passedOn === todayKey();
+    if (isPassed) onRankUp(p.rank.rank);
+    else if (isNewRank) news.push(isRankUp ? { body: `Neuer Rang: ${p.rank.rank}` } : { body: `Rang verloren: jetzt ${p.rank.rank}`, type: 'error' });
     if (p.overall.level !== before.overall.level) {
-      const up = p.overall.level > before.overall.level;
-      toast({ body: up ? `Level up! Jetzt Level ${p.overall.level}` : `Level verloren: jetzt Level ${p.overall.level}`, type: up ? 'info' : 'error', isAutoHide: true });
-    }
-    for (const list of ['dailyFights', 'fights'] as const) {
-      const fight = p[list].at(-1);
-      const last = before[list].at(-1);
-      if (!isChestVisible && fight?.beatenOn && fight.from === last?.from && !last.beatenOn) {
-        toast({ body: `${fight.boss.name} besiegt! Die Truhe wartet auf „Heute“.` });
-      }
+      const { level } = p.overall;
+      news.push(level > before.overall.level ? { body: `Level up! Jetzt Level ${level}` } : { body: `Level verloren: jetzt Level ${level}`, type: 'error' });
     }
     for (const a of AREAS) {
-      if (p.areas[a.id].level > before.areas[a.id].level) {
-        toast({ body: `${a.label} steigt auf Level ${p.areas[a.id].level}` });
-      }
+      if (p.areas[a.id].level > before.areas[a.id].level) news.push({ body: `${a.label} steigt auf Level ${p.areas[a.id].level}` });
     }
-  }, [p, toast, onRankUp, isChestVisible]);
+    // One deed can beat both bosses: the weekly one is the bigger moment, the other chest waits on the start screen.
+    const fight = (['fights', 'dailyFights'] as const).map((list) => {
+      const now = p[list].at(-1);
+      const last = before[list].at(-1);
+      const isWin = now?.beatenOn && now.from === last?.from && !last.beatenOn;
+      return isWin && p.chests.includes(now) && !shown.current.has(fightKey(now)) ? now : undefined;
+    }).find(Boolean);
+    if (fight) {
+      shown.current.add(fightKey(fight));
+      onWin({ fight, news: news.map((n) => n.body) });
+    } else if (!isPassed) {
+      // Toasts would cover the buttons of the big moments.
+      for (const n of news) toast({ ...n, isAutoHide: true });
+    }
+  }, [p, toast, onRankUp, onWin]);
 }
 
 /** Short buzz in the hand; iPhones do not support it. */
@@ -69,7 +80,9 @@ export function StatusBar() {
   const p = useProgress();
   const navigate = useNavigate();
   const [newRank, setNewRank] = useState<string>();
-  useLevelToasts(p, setNewRank);
+  const [won, setWon] = useState<Win>();
+  const [opening, setOpening] = useState<BossFight>();
+  useLevelToasts(p, setNewRank, setWon);
   useFriendsSync(p);
   const week = p?.fights.at(-1);
   const { diffs, id } = useChange(p && week && [p.totalXp, week.crits, p.streak.days], week && fightKey(week));
@@ -103,7 +116,22 @@ export function StatusBar() {
           </VStack>
         </HStack>
       </ClickableCard>
-      {newRank && <RankUpDialog rank={newRank} onClose={() => setNewRank(undefined)} />}
+      {won && (
+        <KillScene
+          key={fightKey(won.fight)}
+          fight={won.fight}
+          news={won.news}
+          rank={p.rank.rank}
+          onOpenChest={() => {
+            void openChest(won.fight);
+            setOpening(won.fight);
+            setWon(undefined);
+          }}
+          onClose={() => setWon(undefined)}
+        />
+      )}
+      {opening && <ChestDialog key={fightKey(opening)} fight={opening} state={p} onClose={() => setOpening(undefined)} />}
+      {newRank && !won && !opening && <RankUpDialog rank={newRank} onClose={() => setNewRank(undefined)} />}
     </>
   );
 }

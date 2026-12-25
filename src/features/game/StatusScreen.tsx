@@ -62,7 +62,7 @@ export function StatusScreen() {
 
       <DailyBossCard fight={dailyFight} isChestClosed={p.chests.includes(dailyFight)} />
 
-      <BossCard fight={fight} events={p.events} gear={p.gear} isChestClosed={p.chests.includes(fight)} />
+      <BossCard fight={fight} events={p.events} gear={p.gear} streak={p.streak.days} isChestClosed={p.chests.includes(fight)} />
 
       <ExamCard state={p.exam} level={p.overall.level} />
 

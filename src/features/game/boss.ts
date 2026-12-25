@@ -1,7 +1,8 @@
 // Weekly and daily bosses: pure functions on top of the XP events, nothing is stored.
 import { addDays, type DateKey, dateKey, keyToDate, weekdayIndex } from '../habits/lib.ts';
 import type { AreaId, XpEvent } from './engine.ts';
-import { applyGear, collect, dailyDrop, epicOf, type EquipEntry, gearOn, ignoredHeals, type Item, type OwnedItem, seeded, wornItems } from './loot.ts';
+import { computeStreak } from './streak.ts';
+import { applyGear, collect, dailyDrop, epicOf, type EquipEntry, fullSet, gearOn, ignoredHeals, type Item, type OwnedItem, seeded, wornItems } from './loot.ts';
 
 export interface Boss {
   /** Also the file name of the picture in src/assets/bosses/. */
@@ -36,6 +37,14 @@ export const DAILY_BOSSES: Boss[] = [
 export const WEAKNESS_FACTOR = 2;
 export const CRIT_FACTOR = 2;
 const CRIT_CHANCE = 0.1;
+/** Full sets, see `SETS` in loot.ts. */
+const WOLF_CRIT_CHANCE = 0.2;
+const DREAM_CRIT_FACTOR = 3;
+const QUEEN_WEAKNESS_FACTOR = 3;
+const KNIGHT_PERFECT_FACTOR = 3;
+const BULL_TRAINING_FACTOR = 2;
+const GOLEM_HP_FACTOR = 0.9;
+const CLOCK_MAX_PERCENT = 15;
 const FIRST_HP = 250;
 const MIN_HP = 150;
 const HP_FACTOR = 1.15;
@@ -74,19 +83,27 @@ export const mondayOf = (date: DateKey): DateKey => {
 };
 
 /** Positive for damage, negative for healing. */
-export const damageOf = (event: XpEvent, boss: Boss): number =>
-  event.xp > 0 && event.area === boss.weakness ? event.xp * WEAKNESS_FACTOR : event.xp;
+export const damageOf = (event: XpEvent, boss: Boss, weaknessFactor = WEAKNESS_FACTOR): number =>
+  event.xp > 0 && event.area === boss.weakness ? event.xp * weaknessFactor : event.xp;
 
 /**
  * About every tenth hit. Drawn per day and deed, so unchecking and checking again changes nothing.
  * Not part of `dealt`: luck must not decide the leaderboard.
  */
-export const isCrit = (e: XpEvent): boolean =>
-  e.xp > 0 && seeded(`${e.date} crit ${e.kind} ${e.id ?? e.label}`) < CRIT_CHANCE;
+export const isCrit = (e: XpEvent, gear: OwnedItem[] = []): boolean =>
+  e.xp > 0 && seeded(`${e.date} crit ${e.kind} ${e.id ?? e.label}`) < (fullSet(gear) === 'shadow-wolf' ? WOLF_CRIT_CHANCE : CRIT_CHANCE);
 
-/** What really hits the boss: weakness, equipment and critical hits. */
-const hitOf = (e: XpEvent, boss: Boss, gear: OwnedItem[]): number =>
-  applyGear(damageOf(e, boss), e.area, gear) * (isCrit(e) ? CRIT_FACTOR : 1);
+/** What really hits the boss: weakness, equipment, sets and critical hits. `streak` is its length that day. */
+function hitOf(e: XpEvent, boss: Boss, gear: OwnedItem[], streak: number): number {
+  const set = fullSet(gear);
+  const base = damageOf(e, boss, set === 'thorn-queen' ? QUEEN_WEAKNESS_FACTOR : WEAKNESS_FACTOR);
+  const damage = applyGear(base, e.area, gear, set === 'clock-demon' ? Math.min(CLOCK_MAX_PERCENT, streak) : 0);
+  let factor = 1;
+  if (set === 'chain-knight' && e.kind === 'perfect') factor = KNIGHT_PERFECT_FACTOR;
+  if (set === 'thunder-bull' && e.kind === 'training') factor = BULL_TRAINING_FACTOR;
+  if (isCrit(e, gear)) factor *= set === 'dream-eater' ? DREAM_CRIT_FACTOR : CRIT_FACTOR;
+  return damage * factor;
+}
 
 export interface Battles {
   /** Oldest first; the last one is the current week or day. */
@@ -117,14 +134,18 @@ export function computeBattles(events: XpEvent[], startDate: DateKey, today: Dat
   const earnedPerDay: number[] = [];
   const earnedPerWeek: number[] = [];
   let missed = 0;
-  let gear: OwnedItem[] = [];
+  const streaks = computeStreak(events, startDate, today).byDay;
+  const gearAt = (date: DateKey) => wornItems(gearOn(history, date), collect(drops));
+  let gear = gearAt(startDate);
+  // `maxHp` stays, because the leaderboard measures by it.
+  const startHp = (maxHp: number) => (fullSet(gear) === 'frost-golem' ? Math.round(maxHp * GOLEM_HP_FACTOR) : maxHp);
 
   const startWeek = (from: DateKey, days: number) => {
     const boss = queue.shift()!;
     const past = earnedPerWeek.slice(-HISTORY_WEEKS);
     const usual = past.length ? Math.max(MIN_HP, average(past) * HP_FACTOR) : (FIRST_HP * days) / 7;
     const maxHp = Math.round(usual / 10) * 10;
-    weekly.push({ boss, from, to: dateKey(addDays(keyToDate(from), 6)), maxHp, hp: maxHp, dealt: 0, crits: 0, drop: epicOf(boss.id) });
+    weekly.push({ boss, from, to: dateKey(addDays(keyToDate(from), 6)), maxHp, hp: startHp(maxHp), dealt: 0, crits: 0, drop: epicOf(boss.id) });
     missed = 0;
   };
   const endWeek = ({ boss, beatenOn }: BossFight, days: number) => {
@@ -144,6 +165,8 @@ export function computeBattles(events: XpEvent[], startDate: DateKey, today: Dat
   const firstDays = 7 - weekdayIndex(keyToDate(startDate));
   startWeek(mondayOf(startDate), firstDays);
   for (let date = startDate; date <= today; date = nextDay(date)) {
+    gear = gearAt(date);
+    const streak = streaks.get(date) ?? 0;
     if (date !== startDate && mondayOf(date) === date) {
       endWeek(weekly[weekly.length - 1], weekly.length === 1 ? firstDays : 7);
       startWeek(date, 7);
@@ -152,23 +175,22 @@ export function computeBattles(events: XpEvent[], startDate: DateKey, today: Dat
     const past = earnedPerDay.slice(-DAILY_HISTORY);
     const maxHp = past.length ? Math.max(DAILY_MIN_HP, Math.round((average(past) * DAILY_HP_FACTOR) / 5) * 5) : DAILY_FIRST_HP;
     const enemy = DAILY_BOSSES[Math.floor(seeded(`${date} boss`) * DAILY_BOSSES.length)];
-    const day: BossFight = { boss: enemy, from: date, to: date, maxHp, hp: maxHp, dealt: 0, crits: 0, drop: dailyDrop(date) };
+    const day: BossFight = { boss: enemy, from: date, to: date, maxHp, hp: startHp(maxHp), dealt: 0, crits: 0, drop: dailyDrop(date) };
     daily.push(day);
 
-    gear = wornItems(gearOn(history, date), collect(drops));
     // Missed habits are only known once the day is over, so they come after everything done that day.
     // Otherwise a boss beaten today could be alive again tomorrow.
     const ofDay = [...(byDay.get(date) ?? [])].sort((a, b) => Number(a.xp < 0) - Number(b.xp < 0));
     for (const e of ofDay) {
       week.dealt += damageOf(e, week.boss);
       if (e.xp > 0) day.dealt += damageOf(e, enemy);
-      if (isCrit(e)) {
+      if (isCrit(e, gear)) {
         week.crits++;
         day.crits++;
       }
-      if (e.xp > 0) hit(day, hitOf(e, enemy, gear), date);
+      if (e.xp > 0) hit(day, hitOf(e, enemy, gear, streak), date);
       if (e.xp < 0 && ++missed <= ignoredHeals(gear)) continue;
-      hit(week, hitOf(e, week.boss, gear), date);
+      hit(week, hitOf(e, week.boss, gear, streak), date);
     }
     earnedPerDay.push(ofDay.reduce((sum, e) => sum + Math.max(0, e.xp), 0));
   }
@@ -176,9 +198,9 @@ export function computeBattles(events: XpEvent[], startDate: DateKey, today: Dat
 }
 
 /** Today's hits on the boss, strongest first; healing is negative. */
-export function hitsOn(events: XpEvent[], boss: Boss, date: DateKey, gear: OwnedItem[] = []): { label: string; damage: number }[] {
+export function hitsOn(events: XpEvent[], boss: Boss, date: DateKey, gear: OwnedItem[] = [], streak = 0): { label: string; damage: number }[] {
   const sums = new Map<string, number>();
-  for (const e of events) if (e.date === date) sums.set(e.label, (sums.get(e.label) ?? 0) + hitOf(e, boss, gear));
+  for (const e of events) if (e.date === date) sums.set(e.label, (sums.get(e.label) ?? 0) + hitOf(e, boss, gear, streak));
   return [...sums].map(([label, damage]) => ({ label, damage })).sort((a, b) => b.damage - a.damage);
 }
 

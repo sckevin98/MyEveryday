@@ -8,7 +8,7 @@ import { List, ListItem } from '@astryxdesign/core/List';
 import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Text } from '@astryxdesign/core/Text';
 import { characterImage } from './characterImage';
-import { type Equipped, itemName, itemText, type OwnedItem, RARITY_LABEL, type Slot, SLOTS } from './loot';
+import { type Equipped, itemName, itemText, type OwnedItem, PAIR_PERCENT, RARITY_LABEL, setOf, type Slot, SLOTS, wornItems, wornSet } from './loot';
 import { LootIcon } from './LootIcon';
 
 const imageStyle: React.CSSProperties = {
@@ -41,6 +41,7 @@ interface Props {
 
 export function CharacterCard({ rank, level, owned, equipped, onEquip }: Props) {
   const [picking, setPicking] = useState<Slot>();
+  const worn = wornSet(wornItems(equipped, owned));
   return (
     <Card padding={4}>
       <VStack gap={3}>
@@ -58,7 +59,7 @@ export function CharacterCard({ rank, level, owned, equipped, onEquip }: Props) 
             return (
               <ListItem
                 key={id}
-                startContent={<LootIcon item={item} slot={id} size={20} />}
+                startContent={<LootIcon item={item} slot={id} size={44} />}
                 label={`${label}: ${item ? itemName(item) : 'leer'}`}
                 description={item && <Text type="supporting" size="xsm">{itemText(item)}</Text>}
                 endContent={<ChevronRight size={16} aria-hidden />}
@@ -67,6 +68,13 @@ export function CharacterCard({ rank, level, owned, equipped, onEquip }: Props) 
             );
           })}
         </List>
+        <Text type="supporting" size="xsm">
+          {!worn
+            ? `Zwei Teile desselben Sets geben +${PAIR_PERCENT} % Schaden, drei eine besondere Fähigkeit.`
+            : worn.count === SLOTS.length
+              ? `Set ${worn.set.name} komplett: +${PAIR_PERCENT} % Schaden. ${worn.set.bonus}.`
+              : `Set ${worn.set.name} ${worn.count} von 3: +${PAIR_PERCENT} % Schaden. Mit dem dritten Teil: ${worn.set.bonus}.`}
+        </Text>
       </VStack>
       {picking && (
         <SlotDialog
@@ -103,9 +111,9 @@ function SlotDialog({ slot, items, wornId, onPick, onClose }: SlotDialogProps) {
             {items.map((i) => (
               <ListItem
                 key={i.id}
-                startContent={<LootIcon item={i} slot={i.slot} size={20} />}
+                startContent={<LootIcon item={i} slot={i.slot} size={44} />}
                 label={itemName(i)}
-                description={<Text type="supporting" size="xsm">{RARITY_LABEL[i.rarity]} · {itemText(i)}</Text>}
+                description={<Text type="supporting" size="xsm">{RARITY_LABEL[i.rarity]} · Set {setOf(i).name} · {itemText(i)}</Text>}
                 endContent={i.id === wornId && <Text type="supporting" size="xsm">Angelegt</Text>}
                 isSelected={i.id === wornId}
                 onClick={() => (i.id === wornId ? onClose() : onPick(i.id))}

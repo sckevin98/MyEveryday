@@ -7,16 +7,15 @@ import { Text } from '@astryxdesign/core/Text';
 import { useChange } from '../../shared/useChange';
 import { todayKey } from '../habits/lib';
 import { BOSSES, type Boss, type BossFight, CRIT_FACTOR, DAILY_BOSSES, fightKey, hitsOn, trophies, WEAKNESS_FACTOR } from './boss';
+import { bossImage } from './bossImage';
 import { daysLeft } from './daysLeft';
 import { AREAS, type XpEvent } from './engine';
 import { type OwnedItem, RARITY_LABEL } from './loot';
 
-const images = import.meta.glob<string>('../../assets/bosses/*.webp', { eager: true, query: '?url', import: 'default' });
-
 /** Falls back to an icon until the picture exists. */
 function BossImage({ boss, isHidden }: { boss: Boss; isHidden?: boolean }) {
   const Icon = DAILY_BOSSES.includes(boss) ? Ghost : Skull;
-  const src = images[`../../assets/bosses/${boss.id}.webp`];
+  const src = bossImage(boss.id);
   return (
     <div className="boss-image" data-hidden={isHidden || undefined}>
       {src ? <img src={src} alt="" /> : <Icon size={32} aria-hidden />}
@@ -71,8 +70,8 @@ export function DailyBossCard({ fight, isChestClosed }: { fight: BossFight; isCh
   );
 }
 
-export function BossCard({ fight, events, gear, isChestClosed }: { fight: BossFight; events: XpEvent[]; gear: OwnedItem[]; isChestClosed: boolean }) {
-  const hits = hitsOn(events, fight.boss, todayKey(), gear);
+export function BossCard({ fight, events, gear, streak, isChestClosed }: { fight: BossFight; events: XpEvent[]; gear: OwnedItem[]; streak: number; isChestClosed: boolean }) {
+  const hits = hitsOn(events, fight.boss, todayKey(), gear, streak);
   return (
     <Card padding={4}>
       <VStack gap={3}>

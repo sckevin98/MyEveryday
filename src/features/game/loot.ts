@@ -79,6 +79,45 @@ export const LOOT: Record<string, Item[]> = {
   ],
 };
 
+export interface LootSet {
+  /** Id of the weekly boss it belongs to. */
+  id: string;
+  name: string;
+  /** What all three items together do; the numbers are in `boss.ts`. */
+  bonus: string;
+}
+
+/** One item per slot each, so a full set fills all three. */
+export const SETS: LootSet[] = [
+  { id: 'shadow-wolf', name: 'Schattenwolf', bonus: 'Kritische Treffer kommen doppelt so oft' },
+  { id: 'mist-witch', name: 'Nebelhexe', bonus: 'Verpasste Habits heilen den Wochenboss nicht' },
+  { id: 'frost-golem', name: 'Frostgolem', bonus: 'Neue Bosse starten mit 10 % weniger Leben' },
+  { id: 'chain-knight', name: 'Kettenritter', bonus: 'Ein perfekter Tag trifft 3-fach' },
+  { id: 'thunder-bull', name: 'Donnerstier', bonus: 'Trainings treffen doppelt' },
+  { id: 'dream-eater', name: 'Traumfresser', bonus: 'Kritische Treffer machen 3-fachen Schaden' },
+  { id: 'thorn-queen', name: 'Dornenkönigin', bonus: 'Die Schwäche eines Bosses zählt 3-fach' },
+  { id: 'clock-demon', name: 'Uhrendämon', bonus: '+1 % Schaden pro Tag deiner Serie, höchstens 15 %' },
+];
+
+/** Two items of a set: a little more damage for everything. */
+export const PAIR_PERCENT = 5;
+
+const SET_OF = new Map(Object.entries(LOOT).flatMap(([id, items]) => items.map((i) => [i.id, id] as const)));
+export const setOf = (item: Item): LootSet => SETS.find((s) => s.id === SET_OF.get(item.id))!;
+
+/** The set most of the worn items belong to. With three slots only one can have two or more. */
+export function wornSet(gear: Item[]): { set: LootSet; count: number } | undefined {
+  const sets = gear.map(setOf);
+  const counts = SETS.map((set) => ({ set, count: sets.filter((s) => s === set).length }));
+  return counts.find((c) => c.count >= 2);
+}
+
+/** Id of the set that is worn completely. */
+export const fullSet = (gear: Item[]): string | undefined => {
+  const worn = wornSet(gear);
+  return worn?.count === SLOTS.length ? worn.set.id : undefined;
+};
+
 export const ITEMS = Object.values(LOOT).flat();
 const byRarity = (rarity: Rarity) => ITEMS.filter((i) => i.rarity === rarity);
 
@@ -132,9 +171,9 @@ export const cleanEquipped = (equipped: Equipped, owned: Item[]): Equipped =>
 
 // ── effects ──────────────────────────────────────────────────────────────────
 /** Bonuses add up. Healing (negative) is not changed. */
-export function applyGear(baseDamage: number, area: AreaId, gear: OwnedItem[]): number {
+export function applyGear(baseDamage: number, area: AreaId, gear: OwnedItem[], extraPercent = 0): number {
   if (baseDamage <= 0) return baseDamage;
-  let percent = 100;
+  let percent = 100 + extraPercent + (wornSet(gear) ? PAIR_PERCENT : 0);
   for (const { effect, level } of gear) {
     percent += level;
     if (effect.kind === 'all' || (effect.kind === 'area' && effect.area === area)) percent += effect.percent;
@@ -144,7 +183,7 @@ export function applyGear(baseDamage: number, area: AreaId, gear: OwnedItem[]): 
 
 /** How many missed habits per week do not heal the boss. */
 export const ignoredHeals = (gear: Item[]): number =>
-  gear.reduce((sum, { effect }) => sum + (effect.kind === 'shield' ? effect.count : 0), 0);
+  fullSet(gear) === 'mist-witch' ? Infinity : gear.reduce((sum, { effect }) => sum + (effect.kind === 'shield' ? effect.count : 0), 0);
 
 export const itemName = (i: OwnedItem): string => (i.level ? `${i.name} +${i.level}` : i.name);
 

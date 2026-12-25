@@ -1,733 +1,1652 @@
-Aachen;Domstadt an der Grenze zu Belgien
 Aal;Schlangenförmiger Fisch
+Aas;Kadaver, den Geier fressen
+Abel;Bruder des Kain
 Abend;Tageszeit nach dem Nachmittag
-Abenteuer;Aufregendes Erlebnis
-Abitur;Höchster deutscher Schulabschluss
+aber;Jedoch
+Abo;Regelmäßiger Bezug einer Zeitung, kurz
+Abt;Vorsteher eines Klosters
 Achse;Verbindet zwei Räder
+acht;Anzahl der Beine einer Spinne
 Acker;Bestelltes Feld
 Adam;Erster Mensch der Bibel
+Adams;Bryan, Sänger von „Summer of 69“
+Ade;Abschiedsgruß in Schwaben
+Adel;Grafen und Fürsten
+Adele;Britische Sängerin von „Hello“
+Ader;Blutgefäß
 Adler;Greifvogel im deutschen Wappen
-Advent;Zeit vor Weihnachten
+Ähre;Oberer Teil des Weizens
+Ären;Zeitalter
 Affe;Klettertier im Zoo
-Afrika;Kontinent mit der Sahara
+Agent;007 zum Beispiel
+Agnes;Heilige mit dem Lamm
+Aha;Ausruf beim Verstehen
+Ahle;Werkzeug des Schusters
+Ahne;Vorfahrin
+ahnen;Dunkel vermuten
 Ahorn;Baum, dessen Blatt Kanadas Flagge ziert
-Akte;Sammlung von Unterlagen
+Aida;Oper von Verdi
 Akku;Aufladbarer Stromspeicher
+Akt;Teil eines Theaterstücks
+Akte;Sammlung von Unterlagen
+Akten;Papiere im Büro
+aktiv;In Bewegung
 Alarm;Warnsignal
+Alb;Schwäbisches Mittelgebirge
 Album;Buch für Fotos
 Alge;Wasserpflanze
+Algen;Grüne Plage im Teich
 Alibi;Nachweis, woanders gewesen zu sein
+all;Gesamt, ohne Ausnahme
+Allah;Gott im Islam
+alle;Ohne Ausnahme jeder
+Allee;Straße mit Bäumen auf beiden Seiten
+allen;Jedem Einzelnen
+aller;„Ende ... Dinge“
+alles;Das Ganze
+Alm;Sommerweide in den Bergen
+Alma;Mahlers Ehefrau
 Alpen;Höchstes Gebirge in Europas Mitte
-Alster;Fluss in Hamburg
+also;Folglich
 Alt;Gegenteil von neu
-Ameise;Fleißiges Krabbeltier
+Altar;Tisch in der Kirche
+alte;Nicht die neue
+altem;„Rest von ... Brot“
+alten;„Die guten ... Zeiten“
+alter;Kumpel, in der Jugendsprache
+altes;Nicht neues
+Alu;Leichtes Metall, kurz
+Amen;Schlusswort im Gebet
+Amme;Sie stillte fremde Kinder
+Amor;Römischer Liebesgott mit Pfeil
 Ampel;Regelt den Verkehr mit drei Farben
 Amsel;Schwarzer Singvogel mit gelbem Schnabel
-Ananas;Tropenfrucht mit Blattschopf
+Amt;Behörde
+Ana;Spanischer Frauenname, vorwärts wie rückwärts gleich
 Angel;Fanggerät für Fische
+Angst;Gefühl bei Gefahr
+Anis;Gewürz im Ouzo
+Anke;Komikerin Engelke
 Anker;Hält das Schiff am Platz
-Antenne;Empfängt Funkwellen
+Anna;Schwester von Elsa im Disneyfilm
+Anne;Tagebuchschreiberin Frank
+Anton;Von ihm handelt Kästners Pünktchen-Buch
+Anzug;Er gehört zur Krawatte
 Apfel;Obst, das nicht weit vom Stamm fällt
+App;Programm auf dem Handy
 April;Monat, der macht, was er will
+Ara;Bunter Papagei
+Arche;Schiff von Noah
+Areal;Fläche, Gelände
 Arena;Kampfplatz im alten Rom
+arg;Schlimm, heftig
+Arie;Sologesang in der Oper
+Ariel;Meerjungfrau bei Disney
 Arm;Körperteil mit Ellbogen
+Arme;Beide enden an den Händen
 Armee;Streitkräfte eines Landes
+Armut;Mangel an Geld
+Aroma;Geschmack und Duft
+Arsen;Giftiges Element
+Art;Weise oder Gattung
+Arten;Gattungen
 Arzt;Er behandelt Kranke
 Asche;Rest nach dem Feuer
+Ase;Germanischer Gott wie Odin oder Thor
 Asien;Größter Kontinent
+Asket;Er lebt enthaltsam
+Aspik;Sülze
+aß;Verspeiste
+Assel;Kellertier mit 14 Beinen
+Aßen;Speisten
 Ast;Teil des Baumes
+Asta;Vertretung der Studierenden
+Aster;Blume im Herbst
+Asyl;Schutz für Verfolgte
+Atem;Luft, die man holt
 Athen;Hauptstadt Griechenlands
 Atlas;Buch voller Landkarten
+Atmen;Luft holen
+Atoll;Ringförmige Koralleninsel
 Atom;Winziger Baustein der Materie
+Atome;Winzige Bausteine
 Aue;Feuchte Landschaft am Fluss
 Auge;Sinnesorgan zum Sehen
-August;Achter Monat
-Auster;Muschel, in der Perlen wachsen
+Augen;Man schließt sie beim Schlafen
+Aula;Festsaal der Schule
 Auto;Fahrzeug mit vier Rädern
+Autor;Er schreibt Bücher
 Axt;Werkzeug zum Holzhacken
+Azur;Blau des Himmels
+Baby;Neugeborenes
 Bach;Kleines Fließgewässer
-Backofen;Darin wird der Kuchen gar
+Backe;Wange
+Bad;Raum mit Wanne
+baden;In der Wanne liegen
 Bär;Winterschläfer mit dickem Fell
-Bagger;Baumaschine mit Schaufel
-Bahnhof;Dort halten Züge
-Balkon;Freisitz an der Wohnung
+Bagel;Rundes Gebäck mit Loch
+Bahn;Verkehrsmittel mit Verspätung
+bald;In Kürze
 Ball;Rundes Spielgerät
-Ballett;Tanz auf Spitzen
-Banane;Krumme gelbe Frucht
 Band;Musikgruppe
+Banjo;Zupfinstrument im Country
 Bank;Sitzgelegenheit im Park
+Bann;Kirchlicher Ausschluss
+Bar;Hier gibt es Cocktails
 Bart;Haare im Gesicht
 Basar;Orientalischer Markt
-Batterie;Liefert Strom für die Taschenlampe
+Base;Gegenteil einer Säure
+Basel;Schweizer Stadt am Rhein
+Basis;Grundlage
+Bass;Tiefe Stimme
+Bau;Höhle des Fuchses
 Bauch;Körperteil mit Nabel
+bauen;Ein Haus errichten
 Bauer;Er bestellt den Acker
 Baum;Gewächs mit Stamm und Krone
-Becher;Trinkgefäß ohne Henkel
+Bea;Kurzform von Beate
+Beate;Unternehmerin Uhse
+Beben;Erschütterung der Erde
 Beere;Kleine Frucht am Strauch
 Beet;Angelegte Fläche für Blumen
+Beete;Sie werden im Frühling bepflanzt
+bei;In der Nähe von
+beide;Alle zwei
 Bein;Es trägt den Körper
+Beine;Man vertritt sie sich
+Beleg;Kassenbon
 Berg;Gegenteil von Tal
-Berlin;Deutsche Hauptstadt
 Bern;Sitz der Schweizer Regierung
 Besen;Reitgerät der Hexe
+Beten;Mit Gott sprechen
+Beton;Baustoff aus Zement
 Bett;Möbel zum Schlafen
+Beule;Folge eines Stoßes
+Beute;Sie gehört dem Räuber
 Bibel;Buch der Bücher
 Biber;Nager, der Dämme baut
 Biene;Honigsammlerin
 Bier;Getränk aus Hopfen und Malz
+Biest;Die Schöne und das ...
+Biker;Motorradfahrer
 Bild;Hängt gerahmt an der Wand
+Binde;Verband
+Bingo;Spiel mit Zahlen in Reihen
 Birne;Obst oder Leuchtmittel
+bis;„Von neun ... fünf“
+Bison;Büffel der Prärie
+Biss;Den Vampir erkennt man daran
+bitte;Höfliches Wort
+Blase;Folge zu enger Schuhe
+blass;Bleich
 Blatt;Wächst am Zweig
 Blau;Farbe des Himmels
+Blech;Dünnes Metall
+Blei;Schweres, giftiges Metall
+Blick;Schau aus dem Fenster
+blind;Ohne Augenlicht
 Blitz;Kommt vor dem Donner
+blond;Helle Haarfarbe
+Blues;Schwermütige Musik
 Blume;Rose oder Tulpe
+Bluse;Kleidungsstück für Damen
 Blut;Rote Flüssigkeit in den Adern
+Bob;Schlitten für den Eiskanal
+Boden;Fläche unter den Füßen
+böse;Gegenteil von lieb
 Bogen;Schießt Pfeile ab
 Bohne;Hülsenfrucht
+Boje;Schwimmende Markierung
+Bombe;Sprengkörper
+Bon;Kassenzettel
+Bonus;Extra zum Gehalt
 Boot;Kleines Wasserfahrzeug
+Boote;Schwimmen am Steg
+Borke;Rinde des Baumes
+Borte;Zierband am Stoff
+Boss;Chef
+Bosse;Vorgesetzte
+bot;Machte ein Angebot
+Boten;Überbringer von Nachrichten
+Box;Lautsprecher oder Kiste
+Boxen;Sport mit Handschuhen
 Boxer;Sportler im Ring
 Brand;Großes Schadenfeuer
-Brasilien;Größtes Land Südamerikas
-Bremen;Stadt der vier Musikanten
-Bremse;Bringt das Rad zum Stehen
+Braut;Sie trägt Weiß
+brav;Artig
+Brei;Babynahrung
+breit;Nicht schmal
+Brett;Unterlage beim Schachspiel
 Brief;Post im Umschlag
-Brille;Sehhilfe auf der Nase
+Brise;Leichter Wind
 Brot;Wird vom Bäcker gebacken
-Bruder;Männliches Geschwister
-Brücke;Führt über den Fluss
-Brunnen;Aus ihm schöpft man Wasser
+Brust;Oberkörper vorn
+Bub;Junge in Bayern
 Buch;Hat viele Seiten
-Burg;Wohnsitz der Ritter
+Bucht;Hier ankern Segler geschützt
+Bude;Stand auf dem Weihnachtsmarkt
 Büro;Arbeitsplatz am Schreibtisch
+Bund;Zusammenschluss
+bunt;In vielen Farben
+Burg;Wohnsitz der Ritter
 Bus;Er hält an der Haltestelle
-Butter;Brotaufstrich aus Rahm
+Busch;Strauch
+Busse;Fahrzeuge an der Haltestelle
 Cello;Großes Streichinstrument
+Chaos;Großes Durcheinander
 Chef;Vorgesetzter
+Chile;Schmales Land in Südamerika
 China;Land der Großen Mauer
+Chips;Knabberei aus Kartoffeln
 Chor;Gruppe von Sängern
+Clan;Schottische Großfamilie
+Clou;Höhepunkt einer Sache
 Clown;Spaßmacher im Zirkus
+Code;Geheimer Zugang
+Cola;Braune Limonade
 Comic;Bildgeschichte mit Sprechblasen
-Computer;Rechner
+cool;Lässig
 Couch;Polstermöbel
+Creme;Pflege für die Haut
+Cup;Pokal auf Englisch
+Cut;Schnitt beim Film
 Dach;Oberster Teil des Hauses
 Dachs;Tier mit schwarz-weißem Gesicht
 Dame;Stärkste Figur im Schach
+Damm;Schutzwall gegen Wasser
 Dampf;Steigt aus kochendem Wasser
+Dan;Meistergrad im Judo
+Dank;Er gebührt dem Helfer
+dann;Danach
 Darm;Verdauungsorgan
+das;Sächlicher Artikel
+Date;Romantische Verabredung
+Datei;Dokument auf dem Computer
+Daten;Informationen im Computer
+Dativ;Dritter Fall
 Datum;Tag, Monat und Jahr
-Daumen;Kürzester Finger
+Dauer;Zeitlicher Umfang
+davon;„Auf und ...!“
 Decke;Wärmt im Bett
-Delfin;Kluger Meeressäuger
+Degen;Waffe beim Fechten
 Deich;Schutzwall an der Küste
-Dezember;Letzter Monat des Jahres
-Diamant;Härtester Edelstein
+dein;Nicht mein
+deine;Nicht meine
+Delle;Schaden im Blech
+Delta;Verzweigte Flussmündung
+dem;Artikel im Dativ
+den;Artikel im Akkusativ
+denen;„Die, ... wir helfen“
+denke;„Ich ..., also bin ich“
+der;Männlicher Artikel
+derb;Grob und deftig
+des;Artikel im Genitiv
+Diät;Weniger essen für die Figur
+Diana;Prinzessin von Wales
+dicht;Undurchlässig
+die;Weiblicher Artikel
 Dieb;Er stiehlt
+Diebe;Sie stehlen
+Diele;Brett im Fußboden
+diese;„... Frau da“
+Dill;Kraut im Gurkensalat
+Ding;Sache
+Dinge;Sachen
+dir;„Wie geht es ...?“
+Disko;Hier wird nachts getanzt
+Diva;Launischer Star
+DNA;Träger der Erbinformation, kurz
+Docht;Er brennt in der Kerze
+Dogge;Sehr große Hunderasse
+Dolch;Kurze Stichwaffe
 Dom;Große Bischofskirche
 Donau;Fluss durch Wien und Budapest
-Donner;Folgt auf den Blitz
 Dorf;Kleiner als eine Stadt
+dort;An jenem Platz
 Dose;Behälter aus Blech
-Drache;Feuerspeiendes Fabelwesen
-Dresden;Stadt der Frauenkirche an der Elbe
+Dosen;Behälter mit Pfand
+Dosis;Menge der Arznei
+Drama;Theaterstück
+Dreck;Schmutz
 Drei;Zahl der Musketiere im Romantitel
+Droge;Berauschendes Mittel
+Druck;Stress im Job
+Duell;Kampf zu zweit
+Düne;Sandhügel am Meer
+Duft;Angenehmer Geruch
+dumm;Nicht klug
+Dunst;Leichter Nebel
+Duo;Zwei, die zusammen auftreten
 Durst;Verlangen nach Trinken
-Dusche;Schnelle Alternative zur Badewanne
 Ebbe;Gegenteil von Flut
+eben;Gerade vorhin
+Ebene;Flaches Land
+Eber;Männliches Schwein
+ebnen;Glatt machen
 Echo;Es hallt aus den Bergen zurück
 Ecke;Dort treffen sich zwei Wände
+Ecken;Das Quadrat hat vier davon
+edel;Vornehm
+edle;Vornehme
+edler;Vornehmer
 Efeu;Immergrüne Kletterpflanze
+egal;Gleichgültig
+Egel;Blutsaugender Wurm
 Ehe;Bund fürs Leben
+Eibe;Giftiger Nadelbaum
 Eiche;Laubbaum, Sinnbild für Stärke
-Eidechse;Reptil, das den Schwanz abwerfen kann
+Eid;Schwur vor Gericht
+Eier;Sie liegen im Osternest
+eigen;Mir selbst gehörend
 Eile;Große Hast
+eilen;Sich sputen
 Eimer;Gefäß mit Henkel
+ein;Unbestimmter Artikel
+eine;Weiblicher unbestimmter Artikel
+einem;„In ... Boot sitzen“
+einen;Vereinigen
+eines;„... Tages“
+eins;Beste Schulnote
 Eis;Gefrorenes Wasser
 Eisen;Metall, das rostet
+Eisig;Sehr kalt
+eitel;Selbstverliebt
+Ekel;Heftiger Widerwille
+Elan;Schwung
 Elbe;Fluss durch Dresden und Hamburg
-Elefant;Dickhäuter mit Rüssel
+Elch;Größter Hirsch Schwedens
+Elend;Große Not
 Elf;Zahl der Spieler einer Fußballmannschaft
-Elster;Vogel, der als diebisch gilt
-Eltern;Vater und Mutter
+Elfen;Zarte Märchenwesen
+Elias;Prophet im Alten Testament
+Elite;Die Besten
+Ella;Sängerin Fitzgerald
+Elle;Knochen im Unterarm
+Elsa;Eiskönigin bei Disney
+Else;Dichterin Lasker-Schüler
+Emil;Kästners Junge mit den Detektiven
+Emma;Figur von Jane Austen
+Emmer;Alte Weizenart
+Ems;Fluss in Ostfriesland
+Emu;Laufvogel aus Australien
 Ende;Schluss
+Enden;Die Wurst hat zwei davon
+eng;Kaum Platz lassend
+Enge;Platzmangel
 Engel;Himmelswesen mit Flügeln
-England;Land mit der Hauptstadt London
+engen;„Im ... Kreis“
 Enkel;Kind des Kindes
+enorm;Riesig
 Ente;Schwimmvogel, der quakt
+Enten;Sie schwimmen im Teich
+Enter;Taste am Computer
+Erbe;Hinterlassenes Vermögen
+Erben;Sie streiten ums Vermögen
 Erbse;Kleines grünes Gemüse
 Erde;Unser Planet
+Erden;Mit dem Boden leitend verbinden
+Erika;Heidekraut
+Erna;Alter deutscher Frauenname
+Ernst;Gegenteil von Spaß
 Ernte;Einbringen der Feldfrüchte
+Eros;Griechischer Gott der Liebe
+erst;Nicht vorher
+erste;Vor der zweiten
+Erz;Gestein, aus dem man Metall gewinnt
 Esel;Graues Lasttier
+Esse;Schornstein der Schmiede
+Essen;Stadt im Ruhrgebiet
+Esser;Hungriger am Tisch
 Essig;Saure Zutat im Salat
+Este;Mann aus Tallinn
+Esten;Bewohner von Tallinn
+Ester;Chemische Verbindung aus Säure und Alkohol
+Eta;Siebter griechischer Buchstabe
 Etage;Stockwerk
+Etat;Haushaltsplan
+Ethik;Lehre vom richtigen Handeln
+Ethos;Sittliche Haltung
+Etui;Behälter für die Brille
+etwas;Ein bisschen
+euch;„Ich sehe ...“
+euer;Nicht unser
 Eule;Nachtaktiver Vogel
+Eulen;Man trägt sie nach Athen
 Euro;Unsere Währung
-Europa;Kontinent mit Alpen und Pyrenäen
+Euter;Daraus kommt die Milch
 Eva;Frau des Adam
+ewig;Ohne Ende
+exakt;Ganz genau
+Exil;Leben im Ausland aus politischem Grund
+extra;Zusätzlich
 Fabel;Erzählung mit sprechenden Tieren
-Fabrik;Produktionsstätte
+Fach;Mathe oder Deutsch
+fade;Ohne Geschmack
 Faden;Gehört ins Nadelöhr
 Fahne;Sie weht am Mast
-Fahrrad;Zweirad mit Pedalen
 Falke;Schneller Greifvogel
+Fall;Sturz
 Falle;Damit fängt man Mäuse
-Familie;Eltern und Kinder
+Falte;Sie kommt mit dem Alter
+Fan;Begeisterter Anhänger
 Farbe;Rot oder Grün
+Farm;Bauernhof in Amerika
+Farn;Waldpflanze ohne Blüten
+Fasan;Bunter Hühnervogel
+Faser;Feiner Teil des Stoffs
 Fass;Bauchiger Behälter für Wein
-Februar;Kürzester Monat
-Fee;Sie erfüllt drei Wünsche
+faul;Nicht fleißig
+Faust;Drama von Goethe
 Feder;Bedeckt den Vogel
+Fee;Sie erfüllt drei Wünsche
+Feen;Sie zaubern im Märchen
+fegen;Mit dem Besen arbeiten
+Feier;Party
 Feige;Süße Frucht aus dem Mittelmeerraum
 Feile;Werkzeug zum Glätten
+fein;Nicht grob
+Feind;Gegner
+Feld;Acker
+Fell;Haarkleid von Hund und Katze
 Fels;Großer Stein
-Fenster;Glasöffnung in der Wand
-Ferien;Schulfreie Zeit
+Ferne;Weite
+Ferse;Hinterer Teil des Fußes
+Fes;Orientalische Kopfbedeckung mit Quaste
 Fest;Große Feier
+Feta;Griechischer Käse
+fett;Reich an Öl und Butter
 Feuer;Entsteht mit dem Streichholz
-Fieber;Erhöhte Körpertemperatur
+Fibel;Lesebuch für Anfänger
+fies;Gemein
+Figur;König oder Dame im Schach
 Film;Läuft im Kino
-Finger;Zehn davon hat der Mensch
-Finnland;Land der tausend Seen
+Filz;Material für Hüte und Pantoffeln
+Finne;Mann aus Helsinki
+Firma;Unternehmen
 Fisch;Tier mit Kiemen und Flossen
-Flagge;Nationales Tuch am Mast
-Flasche;Glasgefäß mit engem Hals
-Fliege;Insekt oder Teil des Smokings
+flach;Nicht tief
 Floh;Springender Blutsauger
-Flöte;Blasinstrument aus Holz
+Flora;Pflanzenwelt
+Floß;Fahrzeug aus Baumstämmen
+Fluch;Böser Zauber
 Flug;Reise durch die Luft
+Flur;Gang in der Wohnung
 Fluss;Rhein oder Mosel
 Flut;Steigendes Wasser an der Küste
-Forelle;Speisefisch aus dem Bach
+Föhn;Warmer Fallwind der Alpen
+Folge;Episode einer Serie
+Form;Gestalt
+Forst;Bewirtschafteter Wald
 Foto;Bild aus der Kamera
 Frage;Verlangt eine Antwort
-Frankreich;Land des Eiffelturms
-Freitag;Letzter Tag vor dem Wochenende
-Freund;Vertrauter Kamerad
-Frieden;Gegenteil von Krieg
-Frosch;Grüner Hüpfer am Teich
+Frau;Weiblicher Erwachsener
+frech;Unverschämt
+frei;Nicht gefangen
+Frist;Letzter Termin
+froh;Glücklich
+Front;Vorderseite
 Frost;Temperaturen unter null
-Frühling;Jahreszeit nach dem Winter
+früh;Am Morgen
 Fuchs;Schlaues Tier mit rotem Fell
+fünf;Zehn durch zwei
+Fuge;Werk von Bach
+Fund;Entdeckung
+Funke;Er springt über
 Fuß;Er steckt im Schuh
+Gabe;Geschenk
 Gabel;Besteck mit Zinken
+Gag;Witziger Einfall
+Galle;Bittere Flüssigkeit der Leber
+Gang;Der erste zum Anfahren
 Gans;Vogel, der zu Sankt Martin gebraten wird
-Garage;Dort parkt das Auto
-Garten;Grundstück mit Beeten
+ganz;Vollständig
+gar;Fertig gekocht
+Garde;Leibwache des Königs
+Garn;Zum Nähen
 Gas;Weder fest noch flüssig
+Gasse;Enge Straße
 Gast;Besucher im Hotel
+Gatte;Ehemann
+geben;Seliger als nehmen
+Gebet;Zwiesprache mit Gott
+gehen;Zu Fuß unterwegs sein
+Geier;Er kreist über dem Aas
+Geige;Streichinstrument
 Geist;Er spukt im Schloss
+Geiz;Übertriebene Sparsamkeit
+Gel;Es hält die Frisur
+gelb;Farbe der Zitrone
 Geld;Zahlungsmittel
-Gemüse;Möhren, Lauch und Kohl
+Gelee;Aufstrich aus Fruchtsaft
+gen;In Richtung, veraltet
+Gene;Sie bestimmen das Erbgut
 Genf;Schweizer Stadt mit UN-Sitz
-Gepäck;Koffer und Taschen
-Gewitter;Unwetter mit Blitz und Donner
+Genie;Überragend begabter Mensch
+Genre;Krimi oder Komödie
+genug;Ausreichend
+Gerda;Freundin von Kay in der Schneekönigin
+gern;Mit Freude
+Geste;Bewegung mit der Hand
+Gier;Maßloses Verlangen
 Gift;Schädlicher Stoff
-Giraffe;Tier mit sehr langem Hals
-Gitarre;Zupfinstrument mit sechs Saiten
-Gitter;Stäbe vor dem Fenster
+Gilde;Vereinigung von Kaufleuten
+Gin;Schnaps mit Tonic
+ging;Lief
+Gips;Verband nach dem Knochenbruch
+Glanz;Schimmer
 Glas;Durchsichtiges Material
-Glocke;Läutet im Kirchturm
-Glück;Bringt angeblich das Kleeblatt
+glatt;Wie frisches Eis
+Glied;Teil einer Kette
+Glut;Heißer Rest des Feuers
+Gnade;Milde des Richters
+Gnom;Zwerg
+Gnu;Antilope der Serengeti
 Gold;Edelmetall für den Ersten
 Golf;Sport mit 18 Löchern
-Gorilla;Größter Menschenaffe
+Gott;Allmächtiger Schöpfer
+Grab;Es liegt auf dem Friedhof
+Grad;Einheit der Temperatur
+Graf;Adeliger wie Dracula
+Gramm;Tausendstel eines Kilos
 Gras;Futter der Kuh
+grau;Farbe der Maus
+Greis;Sehr alter Mann
+Grill;Gerät für Würstchen
+Grimm;Brüder mit Märchen
+grob;Nicht fein
 Grün;Farbe der Hoffnung
+Grund;Ursache
+Gruß;Hallo oder Servus
 Gurke;Wird zu Salat oder sauer eingelegt
-Gürtel;Hält die Hose
+Gurt;Pflicht im Auto
+gut;Schulnote zwei
 Haar;Wächst auf dem Kopf
+haben;Besitzen
 Hafen;Anlegeplatz der Schiffe
 Hafer;Getreide für das Müsli
 Hagel;Niederschlag aus Eiskörnern
 Hahn;Kräht am Morgen
 Hai;Raubfisch mit Rückenflosse
+Haken;Daran hängt die Jacke
+halb;Fünfzig Prozent
+Halle;Stadt an der Saale
+Halme;Teile des Getreides
 Hals;Verbindet Kopf und Rumpf
-Hamburg;Stadt der Elbphilharmonie
-Hammer;Schlägt den Nagel ein
-Hamster;Nager mit dicken Backen
+Halt;Stopp
 Hand;Hat fünf Finger
 Handy;Mobiltelefon
+Hanf;Pflanze für Seile
 Harfe;Großes Zupfinstrument
+Harke;Gartengerät für Laub
+hart;Nicht weich
 Harz;Gebirge mit dem Brocken
 Hase;Tier mit langen Ohren
+Hasen;Sie haben lange Löffel
+Hass;Gegenteil von Liebe
+hat;Besitzt
+Haube;Abdeckung des Motors
 Haus;Gebäude zum Wohnen
 Haut;Größtes Organ des Menschen
 Hebel;Einfache Maschine zum Anheben
+heben;Nach oben bewegen
 Hecht;Raubfisch im See
 Hecke;Lebender Zaun
+Heer;Landstreitkräfte
+Hefe;Damit geht der Teig auf
 Heft;Darin schreiben Schüler
-Heizung;Wärmt die Wohnung
+hehr;Erhaben
+Heide;Landschaft bei Lüneburg
+heil;Unversehrt
+Heim;Zuhause
+Heini;Kleiner Dummkopf
+heiß;Sehr warm
 Held;Er rettet die Welt
+Helga;Nordischer Frauenname
+hell;Voller Licht
 Helm;Kopfschutz beim Motorradfahren
 Hemd;Kleidungsstück mit Kragen
-Herbst;Jahreszeit der fallenden Blätter
+Henne;Weibliches Huhn
+her;„Komm ...!“
+Hera;Gattin des Zeus
 Herd;Kochstelle in der Küche
+Herde;Viele Schafe
+Herr;Anrede für einen Mann
 Herz;Es pumpt das Blut
 Heu;Getrocknetes Gras
+heute;Nicht morgen
 Hexe;Sie lebt im Knusperhaus
-Himmel;Dort ziehen die Wolken
-Hirsch;Waldtier mit Geweih
+hier;An diesem Ort
+Hilfe;Notruf
+hin;„... und her“
+Hirn;Denkorgan
+Hirse;Kleinkörniges Getreide
+Hirt;Hüter der Schafe
+Hit;Erfolgreiches Lied
 Hitze;Sehr hohe Temperatur
+Hobby;Beschäftigung in der Freizeit
+hoch;Nicht tief
+Höhe;Maß nach oben
 Hof;Anwesen des Landwirts
-Holland;Heimat von Tulpen und Windmühlen
+hohl;Innen leer
 Holz;Material vom Baum
 Honig;Süßes aus dem Bienenstock
 Horn;Stoßwaffe auf der Stirn des Stiers
 Hose;Kleidungsstück mit zwei Beinen
 Hotel;Unterkunft für Reisende
-Hügel;Kleine Erhebung
+Hüte;Kopfbedeckungen
+Huf;Fuß des Pferdes
 Huhn;Es legt Eier
-Hummel;Dicke, pelzige Verwandte der Biene
+Humor;Sinn für Witz
 Hund;Bellender Vierbeiner
-Hunger;Verlangen nach Essen
+Hunde;Sie gehen Gassi
+Hupe;Warnsignal am Auto
 Hut;Kopfbedeckung mit Krempe
+Ida;Frauenname mit drei Buchstaben
+Ideal;Vollkommen
 Idee;Plötzlicher Einfall
+Ideen;Einfälle
+Idiot;Dummkopf
+Idol;Angehimmeltes Vorbild
 Igel;Stacheliger Gartenbewohner
+Igitt;Ausruf des Ekels
 Iglu;Schneehaus
-Indien;Land des Taj Mahal
-Insekt;Tier mit sechs Beinen
+ihm;„Das gehört ...“, nicht ihr
+ihn;Akkusativ von er
+ihr;„Das ist ... Buch“, nicht sein
+Ikea;Möbelhaus aus Schweden
+Ilias;Epos von Homer
+Ilm;Fluss durch Weimar
+Ilona;Frauenname, Talkmasterin Christen
+Iltis;Verwandter des Marders
+Imker;Er hält Bienen
+immer;Zu jeder Zeit
+Ina;Moderatorin Müller vom NDR
+Inder;Mann aus Neu-Delhi
+Index;Verzeichnis am Buchende
+Inka;Volk aus Peru
+Inn;Fluss durch Innsbruck
+innen;Nicht außen
+innig;Von Herzen
 Insel;Land, von Wasser umgeben
-Irland;Grüne Insel mit der Hauptstadt Dublin
-Island;Insel der Geysire
-Italien;Land in Stiefelform
+Ion;Elektrisch geladenes Teilchen
+Irak;Land mit der Hauptstadt Bagdad
+Iran;Land mit der Hauptstadt Teheran
+Ire;Mann aus Dublin
+Iren;Sie feiern Saint Patrick
+Irene;Griechische Göttin des Friedens
+Iris;Schwertlilie oder Teil des Auges
+irre;Verrückt
+irren;Sich täuschen
+Isar;Fluss durch München
+Islam;Religion mit Moscheen
+Iso;Norm oder Lichtempfindlichkeit, kurz
+iss;Aufforderung bei Tisch
+ist;Eins plus eins ... zwei
 Jacke;Kleidung für kühle Tage
-Jaguar;Raubkatze Südamerikas
+Jagd;Hobby des Försters
 Jahr;Zwölf Monate
-Januar;Erster Monat
+Jahre;Ein Jahrzehnt hat zehn davon
 Japan;Land der aufgehenden Sonne
 Jazz;Musikstil aus New Orleans
+Jeans;Blaue Hose aus Denim
+jede;Ohne Ausnahme alle Frauen
+jeder;Alle, einzeln betrachtet
 Jena;Universitätsstadt in Thüringen
-Joghurt;Milchprodukt im Becher
+jener;Nicht dieser
+Jesus;Er kam in Bethlehem zur Welt
+Jet;Schnelles Flugzeug
+jetzt;In diesem Moment
+Job;Arbeitsstelle
+Jod;Wichtig für die Schilddrüse
+Joga;Übungen auf der Matte, eingedeutscht
+Jubel;Laute Freude nach dem Tor
 Judo;Kampfsport aus Japan
 Juli;Siebter Monat
+jung;Nicht alt
+Junge;Kein Mädchen
 Juni;Monat des Sommeranfangs
-Jupiter;Größter Planet im Sonnensystem
+Jura;Studium für Anwälte
 Juwel;Kostbares Schmuckstück
 Kabel;Leitet den Strom
-Käfer;Insekt mit harten Deckflügeln
-Kaffee;Heißer Wachmacher
-Käfig;Gehege mit Gitterstäben
-Kaiser;Monarch über dem König
-Kaktus;Stachelige Wüstenpflanze
+Käse;Gouda oder Emmentaler
+Kahn;Lastschiff auf dem Fluss
+Kai;Anlegestelle im Hafen
+Kakao;Getränk mit Schokolade
 Kalb;Junges der Kuh
-Kalender;Er zeigt alle Tage des Jahres
+kalt;Wie im Winter
 Kamel;Wüstentier mit zwei Höckern
-Kamera;Gerät zum Fotografieren
 Kamin;Offene Feuerstelle im Wohnzimmer
 Kamm;Ordnet das Haar
-Kanada;Land mit der Hauptstadt Ottawa
+Kampf;Er geht über zwölf Runden
 Kanal;Künstliche Wasserstraße
 Kanne;Gefäß für Tee
+Kanon;Lied mit versetzten Stimmen
+Kante;Scharfer Rand
+Kanu;Boot mit Stechpaddel
+Kap;Vorgebirge am Meer
 Kappe;Mütze mit Schirm
-Karotte;Orangefarbenes Wurzelgemüse
+Karat;Einheit für Diamanten
+Karma;Schicksal im Buddhismus
+Karo;Spielkartenfarbe
 Karte;Sie zeigt den Weg
-Käse;Gouda oder Emmentaler
 Kasse;Dort zahlt man im Supermarkt
-Kastanie;Braune Frucht zum Basteln
 Kater;Männliche Katze
 Katze;Schnurrendes Haustier
+kauen;Mit den Zähnen zerkleinern
+kaum;Fast nicht
+Kea;Neuseeländischer Bergpapagei
+Kegel;Man wirft alle neune
+Kehle;Vorderer Teil des Halses
+Keil;Er hält die Tür offen
+Keim;Krankheitserreger
+kein;Nicht ein
 Keks;Kleines trockenes Gebäck
-Keller;Unterstes Geschoss
+Kelch;Er steht beim Abendmahl
+Kelle;Damit schöpft man Suppe
+Kerl;Typ
+Kern;Innerstes der Kirsche
 Kerze;Hat Wachs und Docht
 Kette;Schmuck für den Hals
-Kiefer;Nadelbaum oder Gesichtsknochen
+Kid;Kind auf Englisch
+Kiel;Landeshauptstadt an der Förde
+Kies;Kleine Steine auf dem Weg
+Kilo;Tausend Gramm
+Kim;Nordkoreanischer Machthaber
 Kind;Junger Mensch
+Kinn;Unter dem Mund
 Kino;Dort laufen Filme
-Kirche;Gotteshaus
-Kirsche;Rote Steinfrucht
-Kissen;Darauf liegt der Kopf
-Klavier;Instrument mit 88 Tasten
+Kiosk;Hier kauft man Zeitungen
+Kiste;Behälter aus Holz
+Kiwi;Pelzige grüne Frucht
+Kiwis;Vögel aus Neuseeland
+Klage;Sie geht ans Gericht
+Klang;Ton
+klar;Durchsichtig
 Klee;Bringt mit vier Blättern Glück
 Kleid;Die Braut trägt es in Weiß
+klein;Nicht groß
+Klo;Stilles Örtchen
+Kloß;Beilage aus Kartoffelteig
+Klub;Verein
+klug;Schlau
+Knabe;Junge
+Knall;Lautes Geräusch
+knapp;Gerade noch ausreichend
 Knie;Gelenk in der Mitte des Beins
-Knochen;Teil des Skeletts
 Knopf;Schließt das Hemd
-Knoten;Verschlingung im Seil
 Koala;Beuteltier, das Eukalyptus frisst
 Koch;Er arbeitet am Herd
-Koffer;Reisegepäck
+Köln;Karnevalsstadt am Rhein
 Kohl;Gemüse und deutscher Altkanzler
 Kohle;Schwarzer Brennstoff
-Kokosnuss;Hartschalige Frucht der Palme
-Köln;Karnevalsstadt am Rhein
+Koma;Tiefe Bewusstlosigkeit
 Komet;Himmelskörper mit Schweif
-Kompass;Seine Nadel zeigt nach Norden
-König;Er trägt eine Krone
-Konzert;Musikveranstaltung
 Kopf;Sitz des Gehirns
+Kopie;Zweites Exemplar
 Korb;Geflochtener Behälter
+Korea;Geteiltes Land in Asien
 Korn;Getreide
-Krabbe;Schalentier, das seitwärts läuft
+Kraft;Stärke
+Krake;Tier mit acht Armen
 Kran;Hebt Lasten auf der Baustelle
-Kranich;Zugvogel, Symbol der Lufthansa
-Kreide;Schreibt an die Tafel
+krank;Nicht gesund
+Kranz;Er trägt vier Adventskerzen
+Kraut;Sauer in Fässern
+Krebs;Tier mit Scheren
 Kreis;Runde Form
 Kreta;Größte griechische Insel
 Kreuz;Christliches Symbol
+Krieg;Gegenteil von Frieden
 Krimi;Spannender Roman mit Kommissar
-Krokodil;Reptil mit vielen Zähnen
+Krise;Schwierige Lage
 Krone;Kopfschmuck der Königin
-Küche;Dort wird gekocht
-Kuchen;Süßes Gebäck zum Kaffee
+krumm;Wie die Banane
+Kuba;Insel mit der Hauptstadt Havanna
 Kugel;Runder Körper
 Kuh;Milchgeberin
+Kunde;Er ist König
 Kunst;Malerei und Bildhauerei
-Kürbis;Halloween-Gemüse
+Kur;Erholung auf Rezept
+Kurs;Lehrgang
+Kurve;Biegung der Straße
+kurz;Nicht lang
+Kuss;Berührung mit den Lippen
+Lab;Damit gerinnt Milch zu Käse
 Lachs;Fisch, der flussaufwärts springt
+Lack;Farbe auf dem Nagel
+Laden;Geschäft
+Lärm;Störende Geräusche
+Lage;Position
+Lager;Vorratsraum
+lahm;Langsam und müde
+Laich;Eier der Frösche
 Lama;Spuckendes Tier der Anden
+Lamm;Junges Schaf
 Lampe;Spendet Licht
-Laterne;Beleuchtet die Straße
+Land;Nicht Stadt
+lang;Nicht kurz
+Lanze;Waffe des Ritters im Turnier
+las;Schmökerte in einem Buch
+Laser;Gebündelter Lichtstrahl
+Last;Schweres Gewicht
+Latte;Oberer Teil des Tores
+lau;Weder warm noch kalt
 Laub;Es fällt im Herbst
+Lauer;Auf ihr liegt der Jäger
+Lauf;Marathon zum Beispiel
+Laune;Stimmung
+Laus;Kleiner Plagegeist im Haar
+laut;Nicht leise
+Laute;Zupfinstrument der Minnesänger
 Lava;Glühendes Gestein aus dem Vulkan
+Lea;Biblische Schwester der Rahel
+Leben;Zeit zwischen Geburt und Tod
 Leber;Organ, das den Körper entgiftet
-Lehrer;Er unterrichtet
+Leck;Loch im Schiff
+Leder;Material für Schuhe
+Lee;Dem Wind abgewandte Seite
+Leeds;Stadt in Nordengland
+leer;Ohne Inhalt
+Leere;Nichts
+leg;„... das weg!“
+Lehm;Material für Ziegel
+Lehne;Teil des Stuhls
+Lehre;Ausbildung
+Leid;Kummer
+Leier;Instrument des Orpheus
+Leim;Klebstoff für Holz
 Leine;Daran geht der Hund
-Leiter;Sie hat Sprossen
-Leopard;Gefleckte Großkatze
+leise;Nicht laut
+Lena;Siegerin beim Song Contest 2010
+Lende;Edles Stück vom Rind
+Lenin;Russischer Revolutionär
+Lenor;Weichspüler mit gutem Gewissen
+Lenz;Frühling im Gedicht
+Leo;Kurzform von Leonardo
+lesen;Ein Buch genießen
+Leser;Er blättert im Buch
+Leute;Menschen
 Licht;Schneller als alles andere
+Lid;Es schützt das Auge
+lieb;Nett
 Liebe;Starkes Gefühl der Zuneigung
 Lied;Gesungene Melodie
+Liege;Möbel am Pool
+liest;Schaut ins Buch
+Liga;Spielklasse
+Lila;Farbe der berühmten Kuh
+Lilie;Blume im französischen Königswappen
+Lima;Hauptstadt von Peru
 Linde;Baum mit herzförmigen Blättern
-Lineal;Hilft beim Ziehen gerader Linien
+Linie;Gerader Strich
 Linse;Hülsenfrucht oder Teil des Auges
+Linz;Stadt in Oberösterreich
 Lippe;Rand des Mundes
+Lisa;Simpson-Tochter mit Saxofon
+List;Schlauer Trick
+Liste;Aufzählung
+Liter;Maßeinheit für Milch
+Lob;Anerkennende Worte
+Lobby;Eingangshalle im Hotel
 Loch;Öffnung im Schweizer Käse
-Löffel;Besteck für die Suppe
-Lohn;Entgelt für Arbeit
-London;Stadt mit Big Ben
+Locke;Geringelte Haarsträhne
 Löwe;König der Tiere
+log;Sagte nicht die Wahrheit
+Loge;Bester Platz im Theater
+Lohn;Entgelt für Arbeit
+Lola;Sie rennt im Film
+Lore;Wagen im Bergwerk
+Los;Lotterieschein
+Lotse;Er führt Schiffe in den Hafen
+Lotto;Sechs aus 49
+Lotus;Heilige Blume in Asien
 Luchs;Raubkatze mit Pinselohren
+Luder;Durchtriebenes Weib
+Lüge;Sie hat kurze Beine
 Luft;Wir atmen sie ein
 Lunge;Atmungsorgan
 Lupe;Vergrößerungsglas
-Madrid;Hauptstadt Spaniens
+Lust;Freude auf etwas
+Macht;Einfluss auf andere
+Made;Larve der Fliege
+März;Monat des Frühlingsanfangs
+Magd;Dienerin auf dem Hof
 Magen;Er knurrt bei Hunger
-Magnet;Zieht Eisen an
+mager;Sehr dünn
+Magie;Zauberei
 Mai;Wonnemonat
 Main;Fluss durch Frankfurt
 Mainz;Stadt Gutenbergs am Rhein
 Mais;Daraus wird Popcorn
+mal;Rechenzeichen zwischen zwei und drei
+malen;Mit Pinsel und Farbe arbeiten
 Maler;Er streicht Wände
-Mandel;Zutat von Marzipan
-Mantel;Lange Winterkleidung
-Marathon;Lauf über gut 42 Kilometer
-Märchen;Es war einmal, so beginnt es
-Marder;Er beißt gern Autokabel durch
+Mali;Land mit der Stadt Timbuktu
+Malta;Inselstaat im Mittelmeer
+Mama;Kosewort für die Mutter
+man;Unpersönliches Fürwort
+Mango;Tropische Frucht
+Manie;Krankhafte Begeisterung
+Mann;Männlicher Erwachsener
+Mappe;Sie enthält Arbeitsblätter
+Marie;Physikerin Curie
+Marke;Der Brief braucht sie
 Markt;Dort verkaufen Händler Obst
 Mars;Der rote Planet
-März;Monat des Frühlingsanfangs
 Maske;Verdeckt das Gesicht
+Maß;Ein Liter Bier in Bayern
+Masse;Große Menge
+Mast;Er trägt das Segel
+matt;Schach und ...!
+Matte;Unterlage beim Turnen
 Mauer;Sie teilte einst Berlin
-Maulwurf;Fast blinder Gräber im Garten
 Maus;Kleiner Nager und Computerzubehör
+Maut;Gebühr auf der Autobahn
 Meer;Riesige Salzwasserfläche
 Mehl;Gemahlenes Getreide
-Melone;Große Frucht oder Hut
-Messer;Schneidet das Brot
-Metall;Eisen oder Kupfer
+mehr;Nicht weniger
+Meile;1,6 Kilometer
+mein;Nicht dein
+meine;Nicht deine
+Meise;Vogel am Futterhaus
+Menge;Viele Leute
+Mensa;Kantine der Uni
+Menü;Essen in mehreren Gängen
+Messe;Gottesdienst
+Meter;Damit misst man Längen
+Metro;U-Bahn in Paris
+Mia;Schauspielerin Farrow
+Miami;Metropole in Florida
+Miene;Gesichtsausdruck
+mies;Sehr schlecht
+Miete;Monatliche Zahlung für die Wohnung
 Milch;Weißes Getränk von der Kuh
-Minute;Sechzig Sekunden
-Mittwoch;Mitte der Woche
-Mond;Er kreist um die Erde
+mild;Nicht scharf
+Milz;Organ neben dem Magen
+Mine;Bergwerk
+Minen;Sie stecken im Bleistift
+Minze;Kraut im Kaugummi
+mir;„Gib es ...“
+Mist;Er dampft auf dem Hof
+mit;Nicht ohne
+Mitte;Zentrum
+Mode;Kleidung, die gerade angesagt ist
+Möwe;Kreischender Küstenvogel
+Mofa;Kleines Motorrad ab 15
+Mohn;Rote Blume im Kornfeld
 Monat;Zwölftel des Jahres
+Mond;Er kreist um die Erde
 Moor;Feuchtgebiet mit Torf
 Moos;Weiches Grün auf Waldboden
+Moped;Kleines Motorrad
+Moral;Lehre am Schluss der Geschichte
+Mord;Fall für den Tatort
 Mosel;Fluss durch Trier
-Moskau;Hauptstadt Russlands
 Motor;Antrieb des Autos
-Möwe;Kreischender Küstenvogel
-Mücke;Summender Blutsauger
-Mühle;Mahlt Korn
+Motte;Sie frisst Löcher in den Pullover
+müde;Reif fürs Bett
+Mühe;Anstrengung
 Müll;Abfall
-München;Stadt des Oktoberfests
+Mumie;Einbalsamierter Pharao
+Mumm;Mut
 Mund;Öffnung zum Sprechen und Essen
-Münze;Geldstück aus Metall
-Muschel;Liegt mit Schale am Strand
-Museum;Ausstellungsort für Kunst
+Mus;Aus Äpfeln gekochter Brei
 Musik;Beethovens Kunst
-Muskel;Er wächst beim Krafttraining
 Mut;Tapferkeit
-Mutter;Weibliches Elternteil
-Mütze;Wärmt den Kopf
+Nabe;Mitte des Rades
+Nabel;Mitte des Bauches
 Nacht;Dunkle Zeit
+nackt;Ohne Kleidung
 Nadel;Näht mit Faden
+Nadir;Gegenpunkt des Zenits
 Nagel;Wird mit dem Hammer eingeschlagen
+Nager;Hamster oder Biber
+nah;Nicht fern
+nahe;In der Umgebung
 Name;Steht auf dem Klingelschild
 Narbe;Bleibt nach der Wunde zurück
 Nase;Organ zum Riechen
-Nashorn;Dickhäuter mit Horn
+nass;Voller Wasser
+Natur;Wälder und Wiesen
 Nebel;Wolke am Boden
+neben;An der Seite von
 Neffe;Sohn der Schwester
-Neptun;Römischer Gott des Meeres
+Neid;Missgunst
+nein;Klare Ablehnung
+Nelke;Blume im Knopfloch
+Nepal;Land am Mount Everest
+Nero;Römischer Kaiser beim Brand der Stadt
+Nerv;Er leitet Reize weiter
 Nest;Kinderstube der Vögel
+nett;Freundlich
 Netz;Fanggerät der Spinne
+neu;Frisch aus dem Laden
+neue;Nicht die alte
+neuer;Frischer
 Neun;Zahl nach acht
-Nichte;Tochter des Bruders
+nicht;Verneinung
+nie;Zu keiner Zeit
 Niere;Paariges Organ, das Urin bildet
-Nikolaus;Er füllt am 6. Dezember die Stiefel
+Niete;Los ohne Gewinn
 Nil;Fluss durch Ägypten
-Norden;Himmelsrichtung oben auf der Karte
-Norwegen;Land der Fjorde
+Nina;Sängerin Hagen
+Ninja;Japanischer Schattenkämpfer
+Nixe;Wasserfrau
+Noah;Er baute die Arche
+nobel;Vornehm
+Nonne;Frau im Kloster
+Nora;Drama von Ibsen
+Nord;Oben auf der Landkarte
+Norm;DIN zum Beispiel
+Not;Schwere Lage
+Notar;Er beurkundet den Hauskauf
 Note;Bewertung in der Schule
+Noten;Sie stehen im Zeugnis
+Notiz;Kurz Aufgeschriebenes
 Nudel;Teigware
 Null;Zahl ohne Wert
+nun;Jetzt
+nur;Lediglich
 Nuss;Frucht mit harter Schale
 Oase;Grüner Ort in der Wüste
+Oasen;Grüne Flecken der Wüste
+oben;Nicht unten
+Ober;Kellner
+obere;Nicht die untere
 Obst;Äpfel und Birnen
+Ode;Feierliches Gedicht
+oder;Entweder ...
+Öl;Schmiert den Motor
 Ofen;Er heizt das Zimmer
+offen;Nicht geschlossen
+ohne;Nicht mit
 Ohr;Organ zum Hören
-Oktober;Zehnter Monat
+Ohren;Der Hase hat lange
+Oje;Ausruf des Bedauerns
+Oktav;Kleines Buchformat
+Olaf;Schneemann in der Eiskönigin
+Ole;Ruf in der Stierkampfarena
+Olga;Russischer Frauenname
 Olive;Ölhaltige Frucht vom Mittelmeer
+Olymp;Berg der Götter
 Oma;Kosewort für die Großmutter
+Oman;Sultanat mit der Hauptstadt Maskat
+Omas;Großmütter
+Omega;Letzter griechischer Buchstabe
+Omen;Vorzeichen
 Onkel;Bruder der Mutter
 Opa;Kosewort für den Großvater
+Opas;Großväter
+Opel;Autos aus Rüsselsheim
 Oper;Bühnenwerk mit Gesang
-Orange;Zitrusfrucht und Farbe
+Opern;Werke von Wagner
+Opfer;Gegenstück zum Täter
+Optik;Lehre vom Licht
+Opus;Musikalisches Werk
+Orden;Auszeichnung an der Brust
+Orgel;Instrument in der Kirche
+Orgie;Ausschweifendes Fest
 Orkan;Sehr starker Sturm
+Orte;Städte und Dörfer
+Osaka;Millionenstadt in Japan
+Oskar;Trommler bei Günter Grass
 Oslo;Hauptstadt Norwegens
+Ost;Himmelsrichtung, in der die Sonne aufgeht
 Osten;Dort geht die Sonne auf
-Ostern;Fest mit bunten Eiern
 Otter;Schwimmender Marder
+Otto;Komiker aus Ostfriesland
+Oval;Rund wie ein Ei
 Ozean;Atlantik oder Pazifik
+Paar;Zwei, die zusammengehören
 Paket;Es bringt der Postbote
 Palme;Baum am Tropenstrand
+Pan;Griechischer Hirtengott mit Flöte
 Panda;Schwarz-weißer Bambusfresser
-Papagei;Bunter Vogel, der Wörter nachspricht
-Papier;Darauf wird geschrieben
-Paprika;Rotes, gelbes oder grünes Gemüse
+Panne;Ungeplanter Halt mit dem Auto
+Papa;Kosewort für den Vater
+Papst;Er wohnt im Vatikan
 Paris;Stadt der Liebe
 Park;Grünanlage in der Stadt
+Party;Fete
+Pass;Ausweis für Reisen
+Pasta;Nudeln in Italien
+Paste;Streichbare Masse
+Pate;Taufzeuge
+Pater;Mönch mit Priesterweihe
+Patin;Sie steht am Taufbecken
+Paul;Beatle McCartney
 Pause;Unterbrechung der Arbeit
+Pech;Gegenteil von Glück
+Pedal;Teil des Fahrrads
+Pegel;Wasserstand
+per;Durch, mittels
 Perle;Schatz der Auster
-Pfanne;Darin brät das Schnitzel
-Pfeffer;Scharfes Gewürz
-Pfeife;Gerät des Schiedsrichters
+Peru;Land mit Machu Picchu
+Pest;Seuche im Mittelalter
+Peter;Hase oder Pan
+Pfad;Schmaler Weg
+Pfau;Er schlägt ein Rad
+Pfeil;Er gehört zum Bogen
 Pferd;Reittier
-Pflaster;Klebt auf kleinen Wunden
+Phase;Abschnitt
+Piano;Klavier
+Pille;Medizin zum Schlucken
+Pilot;Er sitzt im Cockpit
+Pils;Herbes Bier
 Pilz;Wächst mit Hut im Wald
-Pinguin;Vogel im Frack, der nicht fliegt
-Pinsel;Malgerät
+Pin;Geheimzahl der Karte
+Pinie;Baum am Mittelmeer
 Pirat;Seeräuber
 Pizza;Belegter Teigfladen aus Italien
-Planet;Mars oder Venus
+Plan;Vorhaben
+Platz;Stelle zum Sitzen
+Pokal;Preis für den Sieger
+Poker;Kartenspiel mit Bluff
+Pol;Nördlichster Punkt der Erde
+Pole;Mann aus Warschau
 Polen;Land mit der Hauptstadt Warschau
-Polizei;Freund und Helfer
-Portugal;Land mit der Hauptstadt Lissabon
+Pony;Kleines Pferd oder Frisur
+Pool;Schwimmbecken
+Porto;Es kostet beim Brief
+Pose;Haltung fürs Foto
+Posse;Derbes Theaterstück
 Post;Bringt Briefe
 Prag;Hauptstadt an der Moldau
+Preis;Er steht auf dem Schild
 Prinz;Sohn des Königs
+pro;Für, das Gegenteil von contra
+Probe;Vor der Aufführung
+Profi;Kein Amateur
+Prosa;Text ohne Reime
+Prost;Ruf beim Anstoßen
+Pub;Kneipe in London
 Pudel;Lockiger Hund
+Puder;Es mattiert das Gesicht
+Puls;Er zeigt den Herzschlag
+Pult;Tisch des Lehrers
+Puma;Berglöwe
+Pumpe;Sie füllt den Reifen
+Punkt;Er beendet den Satz
 Puppe;Spielzeug in Menschengestalt
-Puzzle;Legespiel aus vielen Teilen
-Pyramide;Grabmal der Pharaonen
-Quadrat;Viereck mit gleich langen Seiten
-Qualle;Glibberiges Meerestier
+Pute;Weiblicher Truthahn
+Qual;Großer Schmerz
+Qualm;Dichter Rauch
 Quark;Milchprodukt für den Käsekuchen
-Quelle;Ursprung eines Flusses
 Quiz;Ratespiel
 Rabe;Großer schwarzer Vogel
-Rad;Dreht sich am Wagen
+Rache;Vergeltung
+Rad;Pfau und Turner schlagen es
+Radar;Es ortet Schiffe
 Radio;Sendet Musik und Nachrichten
-Rakete;Fliegt ins All
+Rand;Äußerster Bereich
+Rang;Platz in der Tabelle
+Ranke;Kletternder Trieb
+Rap;Sprechgesang
+rar;Selten zu finden
 Rasen;Kurz gemähtes Grün
+Raser;Er wird geblitzt
+Rasse;Dackel oder Pudel
+Rast;Pause beim Wandern
+Rasta;Frisur von Bob Marley
+Rasur;Tägliche Bartpflege
+Rat;Gut gemeinter Tipp
+Rate;Teilzahlung
+raten;Ohne Wissen antworten
 Ratte;Nager mit langem Schwanz
+rau;Nicht glatt
+Raub;Verbrechen in der Bank
+Rauch;Er steigt aus dem Schornstein
+Raum;Zimmer
 Raupe;Wird zum Schmetterling
+Raute;Taste neben der Null
+Reben;An ihnen wachsen Trauben
+Recht;Fach der Juristen
+Rede;Vortrag des Politikers
+reden;Sprechen
 Regal;Möbel für Bücher
+Regel;Vorschrift im Spiel
 Regen;Wasser von oben
+Regie;Leitung am Filmset
 Reh;Scheues Waldtier
-Reifen;Gummi am Rad
+reich;Mit viel Geld
+reif;Bereit zur Ernte
+Reife;Sie braucht das Obst
+Reihe;Beim Kinositz wichtig
+Reim;Haus und Maus
+rein;Sauber
 Reis;Hauptnahrungsmittel in Asien
 Reise;Fahrt in den Urlaub
+Reiz;Verlockung
+Remis;Unentschieden im Schach
+Rente;Geld im Alter
+Rest;Was übrig bleibt
+Reue;Bedauern einer Tat
 Rhein;Fluss durch Köln
+Rhone;Fluss durch Lyon
 Riese;Sehr großer Märchenmann
+Riga;Hauptstadt Lettlands
+Rille;Vertiefung in der Schallplatte
+Rind;Tier für das Steak
+Rinde;Äußeres des Brotes
 Ring;Schmuck am Finger
-Ritter;Kämpfer in Rüstung
+Rinne;Sie leitet Regen vom Dach
+Riss;Spalt in der Wand
+Ritze;Schmaler Spalt
 Robbe;Meeressäuger auf der Sandbank
-Roboter;Mechanischer Helfer
+Robe;Kleidung des Richters
 Rock;Kleidungsstück und Musikstil
+roh;Nicht gekocht
+Rohr;Es leitet Wasser
+Rolle;Der Schauspieler lernt sie
 Rom;Ewige Stadt
 Roman;Langes Prosawerk
+Rosa;Farbe des Flamingos
 Rose;Blume mit Dornen
+Rosen;Strauß zum Valentinstag
 Rost;Befällt Eisen
-Rostock;Hansestadt an der Warnow
 Rot;Farbe der Liebe
-Rucksack;Gepäck des Wanderers
+Route;Weg des Navis
 Ruder;Bewegt das Boot
+Rue;Straße in Paris
+Rübe;Wurzelgemüse
+Ruf;Ansehen in der Öffentlichkeit
+rufen;Laut sprechen
 Ruhe;Stille
+Ruhr;Fluss durch Essen
+Ruin;Finanzieller Untergang
+Ruine;Verfallenes Gebäude
+Rum;Schnaps aus Zuckerrohr
+rund;Wie ein Ball
+Runde;Einmal ums Stadion
+Rune;Zeichen der Germanen
+Ruß;Schwarzes im Kamin
+Rute;Knecht Ruprecht hat sie dabei
+Ruten;Sie sind beim Angeln nötig
 Saal;Großer Raum
+Saat;Der Bauer bringt sie aus
 Sack;Behälter des Weihnachtsmanns
-Saft;Getränk aus Obst
 Säge;Werkzeug mit Zähnen
+Saft;Getränk aus Obst
+Saga;Nordische Heldenerzählung
+Sagen;Überlieferte Geschichten
+sah;Erblickte
 Sahne;Geschlagen kommt sie auf den Kuchen
 Salat;Grüne Beilage
+Salbe;Creme aus der Apotheke
+Salon;Hier schneidet man Haare
+Salto;Überschlag in der Luft
 Salz;Gewürz im Meerwasser
-Samstag;Tag vor Sonntag
+Samen;Daraus wächst die Pflanze
+Samoa;Inselstaat der Südsee
+Samt;Weicher Stoff
 Sand;Material für Strandburgen
-Sattel;Sitz auf dem Pferd
-Saturn;Planet mit Ringen
+sanft;Zart
+Santa;Weihnachtsmann in den USA
+Sarg;Letzte Ruhestätte aus Holz
+Satan;Teufel
+Satin;Glänzender Stoff
+satt;Nicht mehr hungrig
+Satz;Er endet mit einem Punkt
+Sau;Weibliches Schwein
+sauer;Wie eine Zitrone
 Sauna;Finnisches Schwitzbad
-Schach;Spiel der Könige
 Schaf;Lieferant der Wolle
+Schah;Persischer Herrscher
 Schal;Wärmt den Hals
-Schatten;Dort ist es im Sommer kühler
-Schatz;Vergrabene Kostbarkeit
-Schere;Schneidet Papier
-Schiff;Fährt über das Meer
-Schinken;Fleisch vom Schwein
-Schlaf;Nächtliche Erholung
-Schlange;Reptil ohne Beine
-Schloss;Neuschwanstein zum Beispiel
-Schlüssel;Öffnet die Tür
-Schnecke;Kriecht mit ihrem Haus
-Schnee;Weißer Niederschlag
-Schokolade;Süßes aus Kakao
-Schrank;Möbel für Kleidung
 Schuh;Bekleidung für den Fuß
-Schule;Dort lernt man lesen
-Schwan;Weißer Vogel mit langem Hals
-Schweden;Land mit der Hauptstadt Stockholm
-Schwein;Grunzendes Borstentier
-Schwert;Waffe des Ritters
-Schwester;Weibliches Geschwister
 See;Stehendes Gewässer
+Seele;Unsterblicher Teil des Menschen
+Seen;Müritz und Bodensee
 Segel;Fängt den Wind auf dem Boot
+Segen;Der Pfarrer spendet ihn
+sehen;Mit den Augen wahrnehmen
+Seher;Teiresias oder Kalchas
+Sehne;Verbindung von Muskel und Knochen
+sei;„... still!“
 Seide;Feiner Stoff von der Raupe
 Seife;Reinigt die Hände
 Seil;Damit sichert sich der Kletterer
-Sekunde;Sechzigstel einer Minute
+sein;Nicht ihr
+Seine;Fluss durch Paris
+seit;„... gestern regnet es“
+Seite;Teil eines Buches
+Sekt;Schaumwein zu Silvester
+Senat;Regierung in Berlin
 Senf;Kommt auf die Bratwurst
-Sessel;Bequemes Sitzmöbel für einen
-Sieben;Zahl der Zwerge bei Schneewittchen
-Silber;Edelmetall für den Zweiten
-Skelett;Alle Knochen zusammen
+Senne;Heidelandschaft bei Paderborn
+Sense;Werkzeug zum Mähen
+Serie;Sie hat Staffeln und Folgen
+Serum;Teil des Blutes
+Sesam;„... öffne dich!“
+sie;Weibliches Fürwort
+Sieb;Damit gießt man Nudeln ab
+Sieg;Erfolg im Wettkampf
+Siena;Stadt des Palio
+Silbe;Teil eines Wortes
+Silo;Turm für Getreide
+Sinai;Berg der Zehn Gebote
+Sinn;Bedeutung
+Sir;Britischer Titel für Ritter
+Sirup;Dicker, süßer Saft
+Sitte;Brauch
+Sitz;Platz im Auto
+Skala;Einteilung am Messgerät
+Skat;Kartenspiel zu dritt
+Ski;Brett für den Schnee
+Slip;Kurze Unterhose
 Socke;Steckt zwischen Fuß und Schuh
 Sofa;Sitzmöbel im Wohnzimmer
+Sofas;Möbel im Wohnzimmer
+Sofia;Hauptstadt Bulgariens
+Sohle;Unterseite des Schuhs
 Sohn;Männlicher Nachkomme
-Sommer;Heiße Jahreszeit
+Soja;Bohne im Tofu
+Sonar;Ortung unter Wasser
+Sonja;Eiskunstläuferin Henie
 Sonne;Stern im Zentrum unseres Planetensystems
-Spanien;Land des Flamenco
-Spargel;Weißes Gemüse im Frühling
+Sorge;Quälender Gedanke
+Sorte;Vanille beim Eis
+Soße;Sie kommt über den Braten
+Spaß;Vergnügen
 Spatz;Anderer Name für den Sperling
-Specht;Vogel, der am Stamm klopft
-Spiegel;Zeigt das eigene Gesicht
-Spinne;Tier mit acht Beinen
+Speck;Er gehört zum Ei
+Speer;Man wirft ihn weit
+Spiel;Schach oder Mühle
+Spion;Er arbeitet geheim
 Sport;Fußball oder Turnen
+Spott;Hämische Worte
+Spree;Fluss durch Berlin
+Spule;Rolle für Garn
+Spur;Fährte im Schnee
+Staat;Land mit Regierung
+Stab;Der Zauberer schwingt ihn
 Stadt;Größer als ein Dorf
+Stahl;Gehärtetes Eisen
 Stall;Unterkunft für Pferde
+Stamm;Dicker Teil des Baumes
+Stand;Bude auf dem Markt
+Star;Berühmter Sänger oder Vogel
+Start;Beginn des Rennens
+Stau;Ärger auf der Autobahn
+Staub;Er liegt auf dem Regal
+Steg;Schmale Brücke am See
+Stein;Harter Brocken
 Stern;Leuchtet am Nachthimmel
-Stiefel;Hoher Schuh
 Stier;Männliches Rind
+Stil;Persönliche Note
+still;Ganz ohne Laut
 Stirn;Gesichtspartie über den Augen
-Storch;Er bringt angeblich die Babys
-Strand;Sandiger Meeressaum
-Straße;Weg für Autos
+Stock;Hilfe beim Wandern
+Stoff;Material für Kleider
+stolz;Zufrieden mit der eigenen Leistung
+Stop;Rotes Schild mit acht Ecken
+Stroh;Daraus sind Getreidehalme nach dem Dreschen
 Strom;Kommt aus der Steckdose
+Stufe;Teil der Treppe
 Stuhl;Sitzmöbel mit Lehne
-Stunde;Sechzig Minuten
+stur;Dickköpfig
 Sturm;Heftiger Wind
-Süden;Entgegengesetzt zu Norden
+Stute;Weibliches Pferd
+Suche;Google macht sie
+Sucht;Krankhafte Abhängigkeit
+Sud;Flüssigkeit nach dem Kochen
+Süd;Unten auf der Landkarte
+süß;Wie Zucker
+Sumo;Ringkampf aus Japan
 Suppe;Wird mit dem Löffel gegessen
+Sushi;Roher Fisch auf Reis
+Szene;Ausschnitt aus einem Film
+Tabak;Er steckt in Zigaretten
+Tabor;Biblischer Berg
+Tabu;Darüber spricht man nicht
+Tadel;Gegenteil von Lob
 Tafel;Schreibfläche im Klassenzimmer
 Tag;Vierundzwanzig Stunden
+Tage;Die Woche hat sieben
+Tal;Zwischen zwei Bergen
+Talar;Gewand des Pfarrers
+Taler;Alte Silbermünze
 Tango;Tanz aus Argentinien
 Tank;Behälter für Benzin
 Tanne;Klassischer Weihnachtsbaum
 Tante;Schwester des Vaters
 Tanz;Walzer oder Samba
-Tasche;Behälter mit Henkeln zum Einkaufen
+Tapir;Tier mit kleinem Rüssel
+Tarot;Karten zum Wahrsagen
 Tasse;Trinkgefäß mit Henkel
+Taste;Teil des Klaviers
+tat;Machte
+Tatar;Rohes Hackfleisch mit Ei
+Taten;Sie sagen mehr als Worte
+Tau;Morgendliche Tropfen im Gras
+taub;Ohne Gehör
 Taube;Vogel, der für Frieden steht
+Taufe;Sakrament am Becken
 Taxi;Mietwagen mit Fahrer
+Team;Gruppe, die zusammenarbeitet
 Tee;Aufguss aus getrockneten Blättern
+Teer;Schwarzer Straßenbelag
 Teich;Kleines stehendes Gewässer
-Telefon;Es klingelt bei einem Anruf
-Teller;Darauf liegt das Essen
-Tennis;Ballsport mit Schläger und Netz
-Teppich;Bodenbelag, der im Märchen fliegt
-Theater;Dort treten Schauspieler auf
-Themse;Fluss durch London
+Teig;Daraus wird Kuchen
+Teil;Stück vom Ganzen
+Teile;Stücke
+Teint;Farbe des Gesichts
+Tempo;Geschwindigkeit
+Tenne;Dreschplatz in der Scheune
+Tenor;Hohe Männerstimme
+Test;Prüfung
+teuer;Nicht billig
+Text;Geschriebenes
+Theke;Hier bestellt man Bier
+Thema;Worum es geht
+These;Behauptung
+Thor;Donnergott mit Hammer
+Thron;Sitz des Königs
+Tiber;Fluss durch Rom
+Tick;Komische Angewohnheit
+tief;Nicht hoch
+Tier;Hund oder Katze
+Tiere;Sie leben im Zoo
 Tiger;Gestreifte Raubkatze
+Tim;Freund von Struppi
+Tina;Sängerin Turner
 Tinte;Füllung für den Füller
+Tirol;Bundesland um Innsbruck
 Tisch;Möbelstück mit Platte
-Tochter;Weiblicher Nachkomme
-Tomate;Rotes Gemüse für Ketchup
+Titan;Leichtes, festes Metall
+Titel;Name eines Buches
+Toast;Geröstetes Brot
+toben;Wild spielen
+Tod;Ende des Lebens
+Tofu;Fleischersatz aus Soja
+Toga;Gewand der Römer
+Tokio;Hauptstadt Japans
+toll;Super
+Ton;Material für Töpfer
+Toner;Pulver im Drucker
+Tonne;Tausend Kilo
 Topf;Kochgeschirr mit Deckel
 Tor;Ziel des Fußballers
+Torf;Brennstoff aus dem Moor
+Torso;Rumpf einer Statue
 Torte;Gebäck mit Sahneschichten
-Traktor;Zugmaschine des Bauern
-Traube;Frucht für den Wein
+Tosca;Oper von Puccini
+tot;Nicht mehr am Leben
+total;Völlig
+Tote;Opfer im Krimi
+Tours;Stadt an der Loire
+Trab;Gangart des Pferdes
+Trage;Transportmittel für Verletzte
+Trank;Zaubermittel von Miraculix
 Traum;Erlebnis im Schlaf
-Treppe;Sie hat viele Stufen
-Trommel;Schlaginstrument
-Trompete;Blechblasinstrument
-Tulpe;Frühlingsblume aus Holland
+Trend;Aktuelle Mode
+treu;Wie ein guter Hund
+Treue;Sie gehört zur guten Partnerschaft
+Trick;Kniff des Zauberers
+Trio;Drei Musiker
+Tross;Gefolge
+Trost;Er hilft bei Kummer
+Trotz;Kindliche Widerspenstigkeit
+Tube;Behälter für Zahnpasta
+Tuch;Stück Stoff
 Tür;Eingang ins Zimmer
-Türkei;Land mit der Hauptstadt Ankara
+Tüte;Verpackung für Einkäufe
+Tukan;Vogel mit riesigem Schnabel
+Tulpe;Frühlingsblume aus Holland
+tun;Machen
+Turin;Stadt von Juventus
 Turm;Schachfigur in der Ecke
+Typ;Kerl
+Udo;Sänger Lindenberg
+übel;Schlecht
+über;Oberhalb von
+Ufer;Rand des Flusses
+Ufo;Unbekanntes Flugobjekt
 Uhr;Zeigt die Zeit
 Uhu;Größte heimische Eule
-Ungarn;Land mit der Hauptstadt Budapest
-Urlaub;Arbeitsfreie Reisezeit
-Vampir;Untoter Blutsauger
+Ulan;Reiter mit Lanze
+Ulm;Stadt mit dem höchsten Kirchturm Deutschlands
+Ulme;Laubbaum, auch Rüster
+Umweg;Längere Strecke
+Umzug;Wechsel der Wohnung
+und;Verbindendes Wort
+Unfug;Blödsinn
+Uni;Hochschule, kurz
+Union;Zusammenschluss
+uns;„Komm mit ...“
+unser;„Vater ...“
+unten;Nicht oben
+unter;Nicht über
+Ural;Gebirge in Russland
+uralt;Wie Methusalem
+Uran;Brennstoff im Atomkraftwerk
+Urban;Städtisch
+Uri;Schweizer Kanton des Wilhelm Tell
+Urin;Er kommt beim Arzt in den Becher
+Urne;Hier wirft man den Stimmzettel ein
+USA;Land mit 50 Bundesstaaten
+Uta;Naumburger Stifterfigur
+Utah;US-Staat der Mormonen
+Ute;Lemper oder Freudenberg
+vage;Unbestimmt
 Vase;Gefäß für Blumen
 Vater;Männliches Elternteil
-Venedig;Stadt der Gondeln
+Vati;Papa
+Vegas;Spielerstadt: Las ...
 Venus;Römische Göttin der Liebe
-Verein;Zusammenschluss mit Satzung
+Verb;Tunwort
+Vers;Zeile im Gedicht
+Verse;Zeilen eines Gedichts
+Video;Film auf dem Handy
+Vieh;Tiere des Bauern
+viel;Eine Menge
 Vier;Anzahl der Jahreszeiten
+Villa;Großes, vornehmes Haus
+Virus;Erreger der Grippe
+Visum;Erlaubnis zur Einreise
 Vogel;Tier mit Federn
-Vulkan;Feuerspeiender Berg
+Volk;Bewohner eines Staates
+voll;Nicht leer
+von;„Der Turm ... Pisa“
+vor;Nicht hinter
 Waage;Misst das Gewicht
+wach;Nicht schlafend
 Wache;Posten der Soldaten
 Wachs;Material der Kerze
+Wade;Muskel am Unterschenkel
+Waffe;Schwert oder Pistole
+Wagen;Auto
+Wahl;Abstimmung über den Bundestag
+wahr;Nicht gelogen
 Wal;Größtes Säugetier im Meer
 Wald;Viele Bäume beieinander
-Walnuss;Ihr Kern ähnelt einem Gehirn
-Walzer;Tanz im Dreivierteltakt
+Wall;Aufgeschütteter Schutz
 Wand;Begrenzt das Zimmer
+Wange;Backe
+wann;„... kommst du?“
 Wanne;Darin badet man
-Wappen;Zeichen einer Stadt
-Wasser;Chemisch H2O
+Ware;Sie liegt im Regal
+warm;Angenehm temperiert
+warum;Wieso
+Warze;Knubbel auf der Haut
+Watt;Schlickfläche an der Nordsee
+Watte;Weiches im Ohr
+weben;Stoff herstellen
+Weber;Er arbeitet am Stuhl mit Fäden
 Weg;Schmaler Pfad
+weich;Nicht hart
 Weide;Grasfläche für Kühe
-Weihnachten;Fest mit Baum und Geschenken
+Weile;Gewisse Zeit
 Wein;Getränk aus Trauben
-Weizen;Getreide für helles Mehl
+Weise;Melodie oder Art
+weiß;Farbe des Schnees
+weit;In großer Entfernung
 Welle;Darauf reitet der Surfer
+Wels;Fisch mit Barthaaren
+Welt;Globus
+wen;„... hast du getroffen?“
+Wende;Umbruch von 1989
+wenig;Nicht viel
+wer;„... ist da?“
+Werft;Hier baut man Schiffe
+Werk;Fabrik
+Wesen;Lebendige Kreatur
 Wespe;Gelb-schwarzes Insekt mit Stachel
-Westen;Dort geht die Sonne unter
+West;Hier geht die Sonne unter
+Weste;Teil des Anzugs ohne Ärmel
+Wette;„... dass..?“
+wie;„... spät ist es?“
 Wien;Hauptstadt Österreichs
 Wiese;Dort blühen wilde Blumen
+wild;Nicht zahm
+Wille;Fester Vorsatz
 Wind;Bewegte Luft
-Winter;Kalte Jahreszeit
+Winde;Vorrichtung zum Heben
+wir;Du und ich
+Wirt;Er führt die Kneipe
+Witz;Er bringt zum Lachen
+WLAN;Kabelloses Netz daheim
 Woche;Sieben Tage
+Woge;Große Welle
 Wolf;Er frisst Rotkäppchens Großmutter
 Wolke;Weißes Gebilde am Himmel
 Wolle;Rohstoff zum Stricken
+Wonne;Großes Glück
+Wort;Es besteht aus Buchstaben
+Wunde;Sie braucht ein Pflaster
 Wurm;Köder am Haken
-Würfel;Hat sechs Seiten mit Augen
 Wurst;Gehört in den Hotdog
-Wurzel;Hält den Baum im Boden
-Wüste;Trockene Landschaft wie die Sahara
+Wut;Großer Zorn
+Yak;Tibetisches Rind
 Yoga;Übungen aus Indien
+Zahl;Drei oder sieben
 Zahn;Zum Kauen im Mund
 Zange;Werkzeug zum Greifen
+Zar;Früherer Herrscher Russlands
+zart;Weich und fein
 Zaun;Umgrenzt den Garten
 Zebra;Gestreiftes Tier der Savanne
+Zeh;Kleines Glied am Fuß
 Zehn;Anzahl der Gebote
+Zeile;Reihe im Text
 Zeit;Sie heilt angeblich alle Wunden
-Zeitung;Tägliche Lektüre mit Nachrichten
+Zelle;Raum im Gefängnis
 Zelt;Unterkunft beim Camping
+Zenit;Höchster Punkt am Himmel
+Zeuge;Er sagt vor Gericht aus
 Ziege;Meckerndes Tier mit Bart
 Ziel;Ende der Rennstrecke
-Zimmer;Raum in der Wohnung
 Zimt;Gewürz für Milchreis
-Zirkus;Vorstellung in der Manege
-Zitrone;Saure gelbe Frucht
+Zinn;Metall für Becher
+Zitat;Wörtlich wiedergegebener Satz
+Zoll;Er kontrolliert an der Grenze
 Zoo;Tierpark
-Zucker;Süßt den Kaffee
+Zorn;Heftiger Ärger
 Zug;Fährt auf Schienen
+zum;„... Glück“
 Zunge;Organ zum Schmecken
-Zürich;Größte Stadt der Schweiz
+zur;„... Not“
+Zwang;Druck von außen
+Zweig;Teil des Astes
 Zwerg;Kleiner Mann mit Zipfelmütze
-Zwiebel;Sie bringt Köche zum Weinen
-Zwilling;Einer von zwei zugleich Geborenen
+Zwist;Streit

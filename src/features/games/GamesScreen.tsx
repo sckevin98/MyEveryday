@@ -31,7 +31,7 @@ export function GamesScreen() {
   const entries: Entry[] = [
     { path: '/games/chess', title: 'Schach', detail: 'Finde das Matt in 1 bis 5 Zügen', icon: ChessKnight, solved: chess.length, isRunning: false },
     { path: '/games/sudoku', title: 'Sudoku', detail: 'Vier Stufen von leicht bis Experte', icon: Grid3x3, solved: count('sudoku'), isRunning: !!sudoku && !sudoku.isDone },
-    { path: '/games/crossword', title: 'Kreuzworträtsel', detail: 'Jedes Mal neu, in drei Größen', icon: SquarePen, solved: count('crossword'), isRunning: !!crossword && !crossword.isDone },
+    { path: '/games/crossword', title: 'Kreuzworträtsel', detail: 'Das Mini: 5 mal 5, jeden Tag neu', icon: SquarePen, solved: count('crossword'), isRunning: !!crossword && !crossword.isDone },
   ];
   const today = [...chess, ...games].filter((g) => g.date === todayKey()).length;
 

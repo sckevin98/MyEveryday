@@ -65,9 +65,9 @@ Never add XP for eating less. `Scanner.tsx` is lazy-loaded (WebAssembly).
 
 Design: `docs/superpowers/specs/2026-12-24-games-design.md`. `src/features/games/` is the hub and holds
 what all games share: finished games, the saved running game (in `meta`), the daily XP limit. Each game
-has its own folder and loads on demand. Crossword clues live in `crossword/words.txt`
-(own, short words) and `crossword/kwdb.txt` (KWDB Open Dataset, CC BY-NC 4.0: keep the credit on the
-screen and the app non-commercial). Format `Word;clue`, checked by a test.
+has its own folder and loads on demand. Crosswords (`docs/superpowers/specs/2026-12-25-mini-crossword-design.md`) are dense
+5x5 grids generated from `crossword/words.txt`: own clues, 3 to 5 letters, format `Word;clue`, checked by a test.
+The puzzle of the day depends on that list and on `PATTERNS`, so changing either changes it for whoever updates first.
 
 ### Chess
 
@@ -89,8 +89,11 @@ stored, so the score cannot drift from what was logged, and the engine is fully 
   three per day picked by date seed, and give XP without any penalty.
 - Daily and weekly bosses (`boss.ts`): XP events are their damage, recomputed day by day; daily drops are
   random but seeded by date. Pictures go to
-  `src/assets/bosses/<id>.webp`, daily bosses have none and show an icon. Character pictures: `src/assets/character/<rank>.webp`.
+  `src/assets/bosses/<id>.webp` (an icon shows while one is missing). Character pictures: `src/assets/character/<rank>.webp`.
 - Equipment (`loot.ts`) only changes boss damage, never XP. Item ids are stored, never rename them.
+- Item sets (`SETS` in `loot.ts`, one per weekly boss) also only change the fight; the leaderboard's `dealt` and `maxHp` ignore them.
+  Item pictures: `src/assets/loot/<id>.webp`. The final blow (`KillScene.tsx`) uses `src/assets/attack/<rank>.webp`, the character
+  picture until that exists.
 - Rewards (hits, critical hits, chests, streak, album): `docs/superpowers/specs/2026-12-25-rewards-design.md`. Only a deed or a tap
   triggers them. `XpEvent.id` seeds the critical hits, keep it stable. Opened chests are stored in `meta['game.openedChests']`.
 - Ranks need a passed exam (`exam.ts`); the level only unlocks it. Design: `docs/superpowers/specs/2026-12-25-boss-and-character-design.md`.

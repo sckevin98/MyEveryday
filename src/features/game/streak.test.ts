@@ -8,13 +8,17 @@ const run = (days: number[], today: number) => computeStreak(days.map((d) => ev(
 // 2026-12-14 and 2026-12-21 are Mondays.
 describe('streak', () => {
   test('counts active days, today may still be open', () => {
-    expect(run([14, 15, 16], 16)).toEqual({ days: 3, best: 3, isActiveToday: true, isShielded: true });
-    expect(run([14, 15, 16], 17)).toEqual({ days: 3, best: 3, isActiveToday: false, isShielded: true });
+    expect(run([14, 15, 16], 16)).toMatchObject({ days: 3, best: 3, isActiveToday: true, isShielded: true });
+    expect(run([14, 15, 16], 17)).toMatchObject({ days: 3, best: 3, isActiveToday: false, isShielded: true });
   });
 
   test('one empty day per week is forgiven, the second ends it', () => {
     expect(run([14, 16], 16)).toMatchObject({ days: 2, isShielded: false });
     expect(run([14, 16, 18], 18)).toMatchObject({ days: 1, best: 2, isShielded: false });
+  });
+
+  test('knows the length on every active day', () => {
+    expect([...run([14, 16, 18], 18).byDay.values()]).toEqual([1, 2, 1]);
   });
 
   test('a new week forgives again', () => {

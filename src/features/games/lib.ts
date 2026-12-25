@@ -8,6 +8,8 @@ export interface SolvedGame {
   date: DateKey;
   game: 'sudoku' | 'crossword';
   level: string;
+  /** Playing time, if the game takes it and no help was used. */
+  seconds?: number;
 }
 
 export function gameDays(puzzles: SolvedPuzzle[], games: SolvedGame[]): GameDay[] {

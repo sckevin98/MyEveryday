@@ -11,9 +11,4 @@ after every tap in `meta`, one per game. Finished ones go to `solvedGames`. All 
 places alone; hard and expert are not. Every puzzle has exactly one solution. Notes, undo, hint.
 Only duplicates are marked: showing wrong numbers right away would solve it by trial.
 
-**Crosswords.** Generated from two lists. `words.txt` holds about 730 short words with our own clues
-and makes the crossings. `kwdb.txt` holds 4,493 words with 8 to 12 letters from the KWDB Open Dataset
-v1.0 (kwdb.ch, CC BY-NC 4.0): non-commercial use only, credit is shown on the screen. Changes to the
-dataset: duplicates and clues that contain the answer removed, umlauts written as AE, OE, UE. Free-form layout with a clue line below the grid: the
-clue-in-cell style is unreadable on a phone. Own letter keys, so the system keyboard never covers
-the grid. The last 300 words are not asked again.
+**Crosswords.** Replaced on 2026-12-25 by dense 5x5 puzzles, see `2026-12-25-mini-crossword-design.md`.

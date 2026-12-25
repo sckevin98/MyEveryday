@@ -98,11 +98,11 @@ describe('daily boss', () => {
 describe('critical hits', () => {
   const day = '2026-12-21';
   const all = Array.from({ length: 1000 }, (_, i): XpEvent => ({ ...ev(day, 10), id: `h${i}` }));
-  const crit = all.find(isCrit)!;
+  const crit = all.find((e) => isCrit(e))!;
   const normal = all.find((e) => !isCrit(e))!;
 
   test('about every tenth, never for a missed habit', () => {
-    const count = all.filter(isCrit).length;
+    const count = all.filter((e) => isCrit(e)).length;
     expect(count).toBeGreaterThan(70);
     expect(count).toBeLessThan(130);
     expect(all.some((e) => isCrit({ ...e, xp: -15 }))).toBe(false);
