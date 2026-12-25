@@ -26,7 +26,7 @@ export function AreasScreen() {
       </HStack>
       {isEditing && (
         <Text>
-          {isFull ? 'Drei Favoriten sind gewählt. Tippe einen an, um Platz zu machen.' : 'Tippe an, was unten in die Leiste soll.'}
+          {isFull ? 'Zwei Favoriten sind gewählt. Tippe einen an, um Platz zu machen.' : 'Tippe an, was unten in die Leiste soll.'}
         </Text>
       )}
       {[...new Set(AREAS.map((a) => a.group))].map((group) => (

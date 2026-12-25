@@ -13,7 +13,9 @@ calorie tracker. Astryx-specific agent rules live in `.claude/CLAUDE.md`.
 ## Architecture
 
 - `src/shared/areas.ts`: registry of all areas (tile, icon, scene). A new module adds an entry there
-  and its routes in `src/App.tsx`. The bottom bar only shows Heute, up to three favorites and Alle.
+  and its routes in `src/App.tsx`. The bottom bar only shows Heute, two favorites, the plus button and Alle.
+- `src/features/quickadd/`: the plus button. A module that logs something adds its form to `ACTIONS`.
+- Store functions that log or delete return an `Undo` (`src/shared/undoable.ts`); screens pass it to `useUndo()`.
 - `src/features/today/`: start screen that reuses the stores of the other modules.
 - `src/db.ts`: one Dexie (IndexedDB) database for all modules. A module adds tables in a new
   `db.version(n)` block; shipped versions are never edited. Backup export lives here too and
@@ -84,6 +86,11 @@ stored, so the score cannot drift from what was logged, and the engine is fully 
 - Mandatory quests are the habits scheduled that day. A missed one costs XP once the day is
   over; an area never drops below 0, and levels can drop. Bonus quests come from a fixed pool,
   three per day picked by date seed, and give XP without any penalty.
+- Daily and weekly bosses (`boss.ts`): XP events are their damage, recomputed day by day; daily drops are
+  random but seeded by date. Pictures go to
+  `src/assets/bosses/<id>.webp`, a skull shows until then. Character pictures: `src/assets/character/<rank>.webp`.
+- Equipment (`loot.ts`) only changes boss damage, never XP. Item ids are stored, never rename them.
+- Ranks need a passed exam (`exam.ts`); the level only unlocks it. Design: `docs/superpowers/specs/2026-12-25-boss-and-character-design.md`.
 - The start date is set on first run, so imported history is never scored.
 
 ## Deploy

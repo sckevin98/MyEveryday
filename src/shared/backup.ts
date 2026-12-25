@@ -26,28 +26,21 @@ export async function downloadBackup(): Promise<void> {
   await markDone();
 }
 
-/** Opens the share sheet on touch devices, otherwise downloads. */
+// Chrome claims it can share .json but then refuses, so the shared file is a .txt. The import reads both.
+const shareFile = (json: string) => new File([json], `myeveryday-backup-${todayKey()}.txt`, { type: 'text/plain' });
+
+/** Phones and tablets only; on a laptop a download is the simpler way. */
+export const canShareBackup = () => matchMedia('(pointer: coarse)').matches && !!navigator.canShare?.({ files: [shareFile('')] });
+
+/** Opens the share sheet where there is one, otherwise downloads. */
 export async function saveBackup(): Promise<void> {
-  const isTouch = matchMedia('(pointer: coarse)').matches;
-  if (isTouch && navigator.canShare) {
-    const json = await buildJson();
-    const name = `myeveryday-backup-${todayKey()}`;
-    // Chrome on Android refuses .json files; the import reads the .txt just as well.
-    const file = [
-      new File([json], `${name}.json`, { type: 'application/json' }),
-      new File([json], `${name}.txt`, { type: 'text/plain' }),
-    ].find((f) => navigator.canShare({ files: [f] }));
-    if (file) {
-      try {
-        await navigator.share({ files: [file] });
-        await markDone();
-        return;
-      } catch (e) {
-        if ((e as Error).name === 'AbortError') return; // closed without sharing
-      }
-    }
+  if (!canShareBackup()) return downloadBackup();
+  try {
+    await navigator.share({ files: [shareFile(await buildJson())] });
+    await markDone();
+  } catch (e) {
+    if ((e as Error).name !== 'AbortError') await downloadBackup(); // AbortError: closed without sharing
   }
-  await downloadBackup();
 }
 
 export const snoozeBackup = () => db.meta.put({ key: SNOOZE_KEY, value: inDays(todayKey(), 1) });

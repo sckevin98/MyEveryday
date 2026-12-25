@@ -1,5 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../db';
+import { deleteRow, type Undo } from '../../shared/undoable';
 import { type DateKey, todayKey } from '../habits/lib';
 import { setEntry } from '../habits/store';
 import { overdueTasks, type PlanEntry, type Review, shiftDay, sortEntries } from './lib';
@@ -36,9 +37,7 @@ export async function saveEntry(entry: PlanEntry): Promise<void> {
   await db.planEntries.put(entry);
 }
 
-export async function deleteEntry(id: string): Promise<void> {
-  await db.planEntries.delete(id);
-}
+export const deleteEntry = (id: string): Promise<Undo> => deleteRow(db.planEntries, id);
 
 /** Tasks toggle themselves, habit entries toggle the habit. Trainings are done by training. */
 export async function toggleEntry(e: ResolvedEntry): Promise<void> {

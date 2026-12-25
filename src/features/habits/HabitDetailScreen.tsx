@@ -9,6 +9,7 @@ import { IconButton } from '@astryxdesign/core/IconButton';
 import { NumberInput } from '@astryxdesign/core/NumberInput';
 import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Text } from '@astryxdesign/core/Text';
+import { useUndo } from '../../shared/undo';
 import { HabitEditor } from './HabitEditor';
 import { HabitIcon } from './HabitsScreen';
 import { HeatmapScroller } from './Heatmap';
@@ -74,6 +75,7 @@ function MonthCalendar({ habit }: { habit: Habit }) {
 
 export function HabitDetailScreen() {
   const { id } = useParams();
+  const showUndo = useUndo();
   const navigate = useNavigate();
   const habit = useHabit(id);
   const [isEditorOpen, setEditorOpen] = useState(false);
@@ -163,7 +165,7 @@ export function HabitDetailScreen() {
           }}
           onDelete={async () => {
             if (!confirm('Dieses Habit löschen? Der Verlauf geht verloren.')) return;
-            await deleteHabit(habit.id);
+            showUndo(`${habit.name} gelöscht`, await deleteHabit(habit.id));
             navigate('/habits');
           }}
         />

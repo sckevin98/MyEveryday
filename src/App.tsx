@@ -8,6 +8,7 @@ import { FitnessScreen } from './features/fitness/FitnessScreen';
 import { ActiveWorkoutScreen } from './features/fitness/ActiveWorkoutScreen';
 import { ExerciseDetailScreen, WorkoutDetailScreen } from './features/fitness/DetailScreens';
 import { NutritionScreen } from './features/nutrition/NutritionScreen';
+import { QuickAdd } from './features/quickadd/QuickAdd';
 import { PlannerScreen } from './features/planner/PlannerScreen';
 import { SettingsScreen } from './features/settings/SettingsScreen';
 import { StatusBar } from './features/game/StatusBar';
@@ -35,6 +36,12 @@ export default function App() {
   const area = areaOf(pathname);
   // An open area without its own tab belongs to "Alle".
   const isInAll = pathname === '/areas' || (!!area && !favorites.includes(area));
+  const tabs = favorites.map(({ path, label, icon: Icon }) => (
+    <NavLink key={path} to={path}>
+      <Icon size={20} aria-hidden />
+      {label}
+    </NavLink>
+  ));
   const scene = { '--scene': `url("${sceneFor(pathname)}")` } as CSSProperties;
   return (
     <div className="app-frame" style={scene}>
@@ -75,12 +82,9 @@ export default function App() {
             <Sun size={20} aria-hidden />
             Heute
           </NavLink>
-          {favorites.map(({ path, label, icon: Icon }) => (
-            <NavLink key={path} to={path}>
-              <Icon size={20} aria-hidden />
-              {label}
-            </NavLink>
-          ))}
+          {tabs[0]}
+          <QuickAdd />
+          {tabs[1]}
           <NavLink to="/areas" className={isInAll ? 'active' : ''}>
             <LayoutGrid size={20} aria-hidden />
             Alle

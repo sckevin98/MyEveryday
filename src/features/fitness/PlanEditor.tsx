@@ -9,12 +9,14 @@ import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/Segme
 import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Text } from '@astryxdesign/core/Text';
 import { TextInput } from '@astryxdesign/core/TextInput';
+import { useUndo } from '../../shared/undo';
 import { ExerciseIcon } from './ExerciseIcon';
 import { ExercisePicker } from './ExercisePicker';
 import type { Plan, PlanItem } from './lib';
 import { deletePlan, savePlan, useExercises } from './store';
 
 export function PlanEditor({ existing, onClose }: { existing?: Plan; onClose: () => void }) {
+  const showUndo = useUndo();
   const exercises = useExercises();
   const [name, setName] = useState(existing?.name ?? '');
   const [items, setItems] = useState<PlanItem[]>(existing?.items ?? []);
@@ -91,8 +93,7 @@ export function PlanEditor({ existing, onClose }: { existing?: Plan; onClose: ()
             label="Löschen"
             variant="destructive"
             clickAction={async () => {
-              if (!confirm(`Plan „${existing.name}“ löschen? Deine Trainings bleiben erhalten.`)) return;
-              await deletePlan(existing.id);
+              showUndo(`Plan „${existing.name}“ gelöscht`, await deletePlan(existing.id));
               onClose();
             }}
           />

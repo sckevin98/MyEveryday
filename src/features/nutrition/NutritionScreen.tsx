@@ -14,20 +14,20 @@ import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Text } from '@astryxdesign/core/Text';
 import { useToast } from '@astryxdesign/core/Toast';
 import { formatDecimal, selectAll } from '../../shared/numberField';
+import { useUndo } from '../../shared/undo';
 import { type DateKey, keyToDate, todayKey } from '../habits/lib';
 import { shiftDay } from '../planner/lib';
-import { FoodPicker, FoodRow } from './FoodPicker';
+import { AddDialog } from './AddDialog';
+import { FoodRow } from './FoodPicker';
 import { GoalsDialog } from './GoalsDialog';
 import {
-  type DiaryEntry, type FoodItem, formatGrams, formatInt, formatKcal, formatMacros, type Goal, goalFor, type Meal,
+  type DiaryEntry, type FoodItem, formatGrams, formatInt, formatKcal, formatMacros, type Goal, goalFor, type Meal, mealDetail,
   type Slot, SLOTS, suggestedMeals, sumNutrients, withGrams,
 } from './lib';
 import { MealEditor } from './MealEditor';
 import { deleteEntry, logItems, logMeal, updateEntry, useDiary, useGoals, useMeals } from './store';
 
 type MealDraft = { id?: string; name: string; items: FoodItem[] };
-
-const mealDetail = (m: Meal) => `${formatKcal(sumNutrients(m.items).kcal)} · ${m.items.map((i) => i.name).join(', ')}`;
 
 function Summary({ entries, goal, onEditGoal }: { entries: DiaryEntry[]; goal?: Goal; onEditGoal: () => void }) {
   const total = sumNutrients(entries);
@@ -81,6 +81,7 @@ function SlotCard({ slot, label, date, entries, yesterday, meals, onAdd, onEdit,
   onEdit: (e: DiaryEntry) => void;
   onSaveMeal: () => void;
 }) {
+  const showUndo = useUndo();
   const isEmpty = entries.length === 0;
   const suggestions = isEmpty ? suggestedMeals(meals, slot) : [];
   return (
@@ -105,12 +106,12 @@ function SlotCard({ slot, label, date, entries, yesterday, meals, onAdd, onEdit,
         {(suggestions.length > 0 || (isEmpty && yesterday.length > 0)) && (
           <HStack gap={2} wrap="wrap">
             {suggestions.map((m) => (
-              <Button key={m.id} label={`${m.name} eintragen`} size="sm" icon={<Plus size={14} />} onClick={() => void logMeal(date, slot, m)}>
+              <Button key={m.id} label={`${m.name} eintragen`} size="sm" icon={<Plus size={14} />} onClick={async () => showUndo(`${m.name} eingetragen`, await logMeal(date, slot, m))}>
                 {m.name}
               </Button>
             ))}
             {isEmpty && yesterday.length > 0 && (
-              <Button label={`${label} wie am Vortag`} size="sm" variant="ghost" onClick={() => void logItems(date, slot, yesterday)}>Wie am Vortag</Button>
+              <Button label={`${label} wie am Vortag`} size="sm" variant="ghost" onClick={async () => showUndo(`${label} wie am Vortag eingetragen`, await logItems(date, slot, yesterday))}>Wie am Vortag</Button>
             )}
           </HStack>
         )}
@@ -119,67 +120,8 @@ function SlotCard({ slot, label, date, entries, yesterday, meals, onAdd, onEdit,
   );
 }
 
-function AddDialog({ date, slot, meals, onClose }: { date: DateKey; slot: Slot; meals: Meal[]; onClose: () => void }) {
-  const [added, setAdded] = useState(0);
-  const [portion, setPortion] = useState<Meal>();
-  const [factor, setFactor] = useState('1');
-  const label = SLOTS.find((s) => s.id === slot)?.label;
-  const log = async (meal: Meal, f: number) => {
-    await logMeal(date, slot, meal, f);
-    onClose();
-  };
-
-  return (
-    <Dialog isOpen onOpenChange={(open) => !open && onClose()} variant="fullscreen">
-      <DialogHeader title={label} onOpenChange={(open) => !open && onClose()} />
-      <div className="dialog-scroll">
-        {portion ? (
-          <VStack gap={4}>
-            <Text weight="semibold">{portion.name}</Text>
-            <SegmentedControl label="Portion" value={factor} onChange={setFactor} layout="fill">
-              {['0.5', '1', '1.5', '2'].map((f) => <SegmentedControlItem key={f} value={f} label={`${formatDecimal(Number(f))} x`} />)}
-            </SegmentedControl>
-            <Text>{formatKcal(sumNutrients(portion.items).kcal * Number(factor))}</Text>
-            <Button label="Eintragen" variant="primary" width="100%" onClick={() => void log(portion, Number(factor))} />
-            <Button label="Zurück" variant="ghost" width="100%" onClick={() => setPortion(undefined)} />
-          </VStack>
-        ) : (
-          <FoodPicker
-            onPick={(item) => {
-              void logItems(date, slot, [item]);
-              setAdded((n) => n + 1);
-            }}
-            renderTop={(needle) => {
-              const shown = meals.filter((m) => m.name.toLowerCase().includes(needle));
-              return shown.length > 0 && (
-                <VStack gap={2}>
-                  <Text type="supporting" size="sm">Deine Mahlzeiten</Text>
-                  {shown.map((m) => (
-                    <FoodRow
-                      key={m.id}
-                      title={m.name}
-                      detail={mealDetail(m)}
-                      onClick={() => { setFactor('1'); setPortion(m); }}
-                      action={<IconButton label={`${m.name} eintragen`} variant="primary" size="sm" icon={<Plus size={16} />} onClick={() => void log(m, 1)} />}
-                    />
-                  ))}
-                </VStack>
-              );
-            }}
-          />
-        )}
-      </div>
-      {added > 0 && (
-        <div className="dialog-footer">
-          <Text type="supporting">{added} hinzugefügt</Text>
-          <Button label="Fertig" variant="primary" onClick={onClose} />
-        </div>
-      )}
-    </Dialog>
-  );
-}
-
 function EntryDialog({ entry, onClose }: { entry: DiaryEntry; onClose: () => void }) {
+  const showUndo = useUndo();
   const [draft, setDraft] = useState(entry);
   return (
     <Dialog isOpen onOpenChange={(open) => !open && onClose()} variant="fullscreen" purpose="form">
@@ -199,7 +141,7 @@ function EntryDialog({ entry, onClose }: { entry: DiaryEntry; onClose: () => voi
         </VStack>
       </div>
       <div className="dialog-footer">
-        <Button label="Löschen" variant="destructive" clickAction={async () => { await deleteEntry(entry.id); onClose(); }} />
+        <Button label="Löschen" variant="destructive" clickAction={async () => { showUndo(`${entry.name} gelöscht`, await deleteEntry(entry.id)); onClose(); }} />
         <Button label="Speichern" variant="primary" clickAction={async () => { await updateEntry(draft); onClose(); }} />
       </div>
     </Dialog>
@@ -292,7 +234,7 @@ export function NutritionScreen() {
         </>
       )}
 
-      {adding && <AddDialog date={date} slot={adding} meals={meals} onClose={() => setAdding(undefined)} />}
+      {adding && <AddDialog date={date} slot={adding} onClose={() => setAdding(undefined)} />}
       {editing && <EntryDialog entry={editing} onClose={() => setEditing(undefined)} />}
       {meal && <MealEditor initial={meal} onClose={() => setMeal(undefined)} />}
       {isGoalOpen && (

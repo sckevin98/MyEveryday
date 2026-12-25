@@ -1,5 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../db';
+import { deleteRow, type Undo } from '../../shared/undoable';
 import { type DateKey, type Habit, newHabitId, todayKey } from './lib';
 
 export type HabitDraft = Pick<Habit, 'name' | 'icon' | 'color' | 'category' | 'target' | 'targetUnit' | 'schedule'>;
@@ -27,9 +28,7 @@ export async function updateHabit(id: string, patch: Partial<HabitDraft>): Promi
   await db.habits.update(id, patch);
 }
 
-export async function deleteHabit(id: string): Promise<void> {
-  await db.habits.delete(id);
-}
+export const deleteHabit = (id: string): Promise<Undo> => deleteRow(db.habits, id);
 
 /** Sets a day's count, clamped to 0..target; 0 removes the entry. */
 export async function setEntry(id: string, date: DateKey, value: number): Promise<void> {

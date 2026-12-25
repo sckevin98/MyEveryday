@@ -12,7 +12,7 @@ import { isNativeBackup, mergeCsvImport, parseCsv, parseHabitKit } from '../habi
 import { appendHabits, replaceAllHabits } from '../habits/store';
 import { formatTime } from '../planner/lib';
 import { setPlannerHours, usePlannerHours } from '../planner/store';
-import { downloadBackup, saveBackup, useBackupState } from '../../shared/backup';
+import { canShareBackup, downloadBackup, saveBackup, useBackupState } from '../../shared/backup';
 import { formatDay } from '../fitness/lib';
 import { type ColorMode, setColorMode, useColorMode } from '../../shared/colorMode';
 
@@ -90,13 +90,13 @@ export function SettingsScreen() {
             Alle Daten liegen nur auf diesem Gerät. Exportiere regelmäßig ein Backup, besonders vor dem Wechsel auf ein neues Gerät.
           </Text>
           <Text type="supporting" size="sm">Letztes Backup: {backup?.last ? formatDay(backup.last) : 'noch keins'}</Text>
-          <Button label="Backup sichern oder teilen" variant="primary" clickAction={saveBackup} width="100%" />
-          <Button label="Backup als Datei herunterladen" clickAction={downloadBackup} width="100%" />
-          <Button label="Daten importieren (.json oder .csv)" onClick={() => fileRef.current?.click()} width="100%" />
+          {canShareBackup() && <Button label="Backup teilen (Cloud, Mail, ...)" variant="primary" clickAction={saveBackup} width="100%" />}
+          <Button label="Backup herunterladen" variant={canShareBackup() ? 'secondary' : 'primary'} clickAction={downloadBackup} width="100%" />
+          <Button label="Daten importieren (.json, .txt oder .csv)" onClick={() => fileRef.current?.click()} width="100%" />
           <input
             ref={fileRef}
             type="file"
-            accept=".json,.csv,application/json,text/csv,text/plain"
+            accept=".json,.txt,.csv,application/json,text/csv,text/plain"
             hidden
             onChange={async (e) => {
               const file = e.target.files?.[0];

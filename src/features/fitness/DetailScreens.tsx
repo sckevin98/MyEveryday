@@ -7,6 +7,7 @@ import { Heading } from '@astryxdesign/core/Heading';
 import { IconButton } from '@astryxdesign/core/IconButton';
 import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Text } from '@astryxdesign/core/Text';
+import { useUndo } from '../../shared/undo';
 import { ExerciseIcon, muscleOf } from './ExerciseIcon';
 import { bestEver, findRecords, formatDay, formatKg, formatSet, formatSets, oneRepMax, workoutSummary } from './lib';
 import { deleteExercise, deleteWorkout, useExercises, useWorkouts } from './store';
@@ -37,6 +38,7 @@ function NotFound({ title }: { title: string }) {
 
 export function WorkoutDetailScreen() {
   const { id } = useParams();
+  const showUndo = useUndo();
   const navigate = useNavigate();
   const workouts = useWorkouts();
   if (!workouts) return null;
@@ -51,7 +53,7 @@ export function WorkoutDetailScreen() {
         onDelete={async () => {
           if (!confirm('Dieses Training löschen? Die XP dafür gehen verloren.')) return;
           navigate('/fitness');
-          await deleteWorkout(w.id);
+          showUndo('Training gelöscht', await deleteWorkout(w.id));
         }}
       />
       <VStack gap={0.5}>

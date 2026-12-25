@@ -6,9 +6,12 @@ import { Text } from '@astryxdesign/core/Text';
 import { ToggleButton } from '@astryxdesign/core/ToggleButton';
 import { useHabits } from '../habits/store';
 import { keyToDate, todayKey, weekdayIndex } from '../habits/lib';
-import { AREAS, areaOf, bonusQuestsFor, RANKS, XP } from './engine';
+import { AREAS, areaOf, bonusQuestsFor, XP } from './engine';
+import { BossCard, DailyBossCard, TrophyCard } from './BossCard';
+import { CharacterCard } from './CharacterCard';
+import { ExamCard } from './ExamCard';
 import { RankBadge } from './StatusBar';
-import { toggleBonus, useBonusDoneToday, useProgress } from './store';
+import { equip, toggleBonus, useBonusDoneToday, useProgress } from './store';
 
 const AREA_LABEL = Object.fromEntries(AREAS.map((a) => [a.id, a.label]));
 
@@ -20,11 +23,18 @@ export function StatusScreen() {
 
   const today = todayKey();
   const dueToday = habits.filter((h) => h.schedule.includes(weekdayIndex(new Date())));
-  const nextRank = [...RANKS].reverse().find((r) => r.minLevel > p.overall.level);
 
   return (
     <VStack gap={4}>
       <Heading level={1}>Status</Heading>
+
+      <CharacterCard
+        rank={p.rank.rank}
+        level={p.overall.level}
+        owned={p.owned}
+        equipped={p.equipped}
+        onEquip={(slot, id) => void equip(p.equipDate, slot, id)}
+      />
 
       <Card padding={4}>
         <HStack gap={4} align="center">
@@ -38,11 +48,17 @@ export function StatusScreen() {
               max={p.overall.needed}
             />
             <Text type="supporting" size="xsm">
-              {p.totalXp} XP gesamt{nextRank ? ` · Rang ${nextRank.rank} ab Level ${nextRank.minLevel}` : ''}
+              {p.totalXp} XP gesamt
             </Text>
           </VStack>
         </HStack>
       </Card>
+
+      <DailyBossCard fight={p.dailyFights[p.dailyFights.length - 1]} />
+
+      <BossCard fight={p.fights[p.fights.length - 1]} events={p.events} gear={p.gear} />
+
+      <ExamCard state={p.exam} level={p.overall.level} />
 
       <Card padding={4}>
         <VStack gap={3}>
@@ -62,6 +78,8 @@ export function StatusScreen() {
           })}
         </VStack>
       </Card>
+
+      <TrophyCard fights={p.fights} />
 
       <Card padding={4}>
         <VStack gap={3}>

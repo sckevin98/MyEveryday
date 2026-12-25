@@ -152,3 +152,5 @@ export const formatInt = (n: number) => Math.round(n).toLocaleString('de-DE');
 export const formatKcal = (n: number) => `${formatInt(n)} kcal`;
 export const formatGrams = (n: number) => `${n.toLocaleString('de-DE', { maximumFractionDigits: 1 })} g`;
 export const formatMacros = (n: Nutrients) => `E ${formatInt(n.protein)} · KH ${formatInt(n.carbs)} · F ${formatInt(n.fat)} g`;
+
+export const mealDetail = (m: Meal) => `${formatKcal(sumNutrients(m.items).kcal)} · ${m.items.map((i) => i.name).join(', ')}`;

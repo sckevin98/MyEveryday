@@ -2,61 +2,22 @@ import { useState } from 'react';
 import { X } from 'lucide-react';
 import { Button } from '@astryxdesign/core/Button';
 import { Card } from '@astryxdesign/core/Card';
-import { DateInput } from '@astryxdesign/core/DateInput';
 import { Heading } from '@astryxdesign/core/Heading';
 import { IconButton } from '@astryxdesign/core/IconButton';
-import { NumberInput } from '@astryxdesign/core/NumberInput';
 import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
 import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Text } from '@astryxdesign/core/Text';
-import { formatDecimal, selectAll } from '../../shared/numberField';
+import { useUndo } from '../../shared/undo';
 import { formatDay } from '../fitness/lib';
 import { todayKey } from '../habits/lib';
-import { formatChange, formatWeight, lastDays, type WeightEntry, withTrend } from './lib';
-import { deleteWeight, saveWeight, useWeights } from './store';
+import { formatChange, formatWeight, lastDays, withTrend } from './lib';
+import { deleteWeight, useWeights } from './store';
 import { WeightChart } from './WeightChart';
-
-type ISODate = NonNullable<React.ComponentProps<typeof DateInput>['value']>;
-
-function EntryForm({ entries }: { entries: WeightEntry[] }) {
-  const today = todayKey();
-  const [date, setDate] = useState(today);
-  const [typed, setTyped] = useState<number>();
-  const saved = entries.find((e) => e.date === date)?.kg;
-  const kg = typed ?? saved ?? entries[entries.length - 1]?.kg ?? 75;
-  return (
-    <Card padding={4}>
-      <VStack gap={3}>
-        <div className="weight-form">
-          <NumberInput label="Gewicht (kg)" size="lg" value={kg} min={20} max={400} formatValue={formatDecimal} onFocus={selectAll} onChange={setTyped} />
-          <DateInput
-            label="Tag"
-            size="lg"
-            value={date as ISODate}
-            max={today as ISODate}
-            onChange={(d) => {
-              if (!d) return;
-              setDate(d);
-              setTyped(undefined);
-            }}
-          />
-        </div>
-        <Button
-          label={saved === undefined ? 'Eintragen' : 'Ändern'}
-          variant="primary"
-          width="100%"
-          clickAction={async () => {
-            await saveWeight({ date, kg });
-            setTyped(undefined);
-          }}
-        />
-      </VStack>
-    </Card>
-  );
-}
+import { WeightForm } from './WeightForm';
 
 export function WeightScreen() {
   const entries = useWeights();
+  const showUndo = useUndo();
   const [range, setRange] = useState('30');
   const [showsAll, setShowsAll] = useState(false);
   if (!entries) return null;
@@ -68,7 +29,9 @@ export function WeightScreen() {
   return (
     <VStack gap={4}>
       <Heading level={1}>Gewicht</Heading>
-      <EntryForm entries={entries} />
+      <Card padding={0}>
+        <WeightForm />
+      </Card>
       {all.length > 0 && (
         <Card padding={4}>
           <VStack gap={4}>
@@ -100,7 +63,7 @@ export function WeightScreen() {
                 <Text type="supporting" size="sm">{formatDay(e.date)}</Text>
                 <HStack gap={1} align="center">
                   <Text hasTabularNumbers>{formatWeight(e.kg)}</Text>
-                  <IconButton label={`Eintrag vom ${formatDay(e.date)} löschen`} size="sm" variant="ghost" icon={<X size={14} />} onClick={() => confirm('Diesen Eintrag löschen?') && void deleteWeight(e.date)} />
+                  <IconButton label={`Eintrag vom ${formatDay(e.date)} löschen`} size="sm" variant="ghost" icon={<X size={14} />} onClick={async () => showUndo(`${formatWeight(e.kg)} gelöscht`, await deleteWeight(e.date))} />
                 </HStack>
               </HStack>
             ))}

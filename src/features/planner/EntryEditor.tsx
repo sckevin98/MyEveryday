@@ -8,6 +8,7 @@ import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Switch } from '@astryxdesign/core/Switch';
 import { TextInput } from '@astryxdesign/core/TextInput';
 import { TimeInput } from '@astryxdesign/core/TimeInput';
+import { useUndo } from '../../shared/undo';
 import { newId } from '../fitness/lib';
 import { usePlans } from '../fitness/store';
 import { useHabits } from '../habits/store';
@@ -26,6 +27,7 @@ interface Props {
 
 export function EntryEditor({ initial, onClose }: Props) {
   const existing = 'id' in initial ? initial : undefined;
+  const showUndo = useUndo();
   const habits = useHabits();
   const plans = usePlans();
   const [kind, setKind] = useState<Kind>(existing?.ref?.kind ?? 'task');
@@ -108,7 +110,7 @@ export function EntryEditor({ initial, onClose }: Props) {
             label="Löschen"
             variant="destructive"
             clickAction={async () => {
-              await deleteEntry(existing.id);
+              showUndo(`„${name ?? existing.title}“ gelöscht`, await deleteEntry(existing.id));
               onClose();
             }}
           />

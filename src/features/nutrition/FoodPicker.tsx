@@ -10,6 +10,7 @@ import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Text } from '@astryxdesign/core/Text';
 import { TextInput } from '@astryxdesign/core/TextInput';
 import { formatDecimal, selectAll } from '../../shared/numberField';
+import { useUndo } from '../../shared/undo';
 import { newId } from '../fitness/lib';
 import { type Food, type FoodItem, formatGrams, formatKcal, formatMacros, itemOf, type Nutrients } from './lib';
 import { lookupBarcode, searchFoods } from './off';
@@ -125,7 +126,7 @@ function CodeInput({ onCode }: { onCode: (code: string) => void }) {
   return (
     <HStack gap={2} align="end">
       <TextInput label="Oder Nummer eintippen" value={code} onChange={setCode} inputMode="numeric" width="100%" onEnter={() => isValid && onCode(code.trim())} />
-      <Button label="Suchen" isDisabled={!isValid} onClick={() => onCode(code.trim())} />
+      <Button label="Suchen" style={{ flexShrink: 0 }} isDisabled={!isValid} onClick={() => onCode(code.trim())} />
     </HStack>
   );
 }
@@ -152,12 +153,14 @@ interface Props {
   onPick: (item: FoodItem) => void;
   /** Extra content above the foods, filtered by the same search text. */
   renderTop?: (query: string) => React.ReactNode;
+  startsWithScan?: boolean;
 }
 
 /** Finds a food (device, online, barcode, own, plain calories) and an amount. */
-export function FoodPicker({ onPick, renderTop }: Props) {
+export function FoodPicker({ onPick, renderTop, startsWithScan }: Props) {
+  const showUndo = useUndo();
   const foods = useFoods();
-  const [mode, setMode] = useState<Mode>({ type: 'list' });
+  const [mode, setMode] = useState<Mode>({ type: startsWithScan ? 'scan' : 'list' });
   const [query, setQuery] = useState('');
   const [online, setOnline] = useState<Food[] | 'loading'>();
   const [error, setError] = useState<string>();
@@ -247,8 +250,7 @@ export function FoodPicker({ onPick, renderTop }: Props) {
             setMode({ type: 'amount', food: f });
           }}
           onDelete={foods.some((f) => f.id === food.id) ? async () => {
-            if (!confirm(`${food.name} löschen? Tagebuch und Mahlzeiten bleiben unverändert.`)) return;
-            await deleteFood(food.id);
+            showUndo(`${food.name} gelöscht`, await deleteFood(food.id));
             toList();
           } : undefined}
         />

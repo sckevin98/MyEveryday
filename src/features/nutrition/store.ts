@@ -1,5 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../db';
+import { deleteRow, type Undo } from '../../shared/undoable';
 import { type DateKey, todayKey } from '../habits/lib';
 import { newId } from '../fitness/lib';
 import { type DiaryEntry, type Food, type FoodItem, type Goal, type Meal, scaleItems, type Slot, sortFoods, sortMeals, withGoal } from './lib';
@@ -32,9 +33,7 @@ export async function saveFood(food: Food): Promise<void> {
   await db.foods.put(food);
 }
 
-export async function deleteFood(id: string): Promise<void> {
-  await db.foods.delete(id);
-}
+export const deleteFood = (id: string): Promise<Undo> => deleteRow(db.foods, id);
 
 // ── meals ────────────────────────────────────────────────────────────────────
 export function useMeals(): Meal[] | undefined {
@@ -46,9 +45,7 @@ export async function saveMeal(meal: { id?: string; name: string; items: FoodIte
   else await db.meals.add({ id: newId('m'), name: meal.name, items: meal.items, createdAt: Date.now() });
 }
 
-export async function deleteMeal(id: string): Promise<void> {
-  await db.meals.delete(id);
-}
+export const deleteMeal = (id: string): Promise<Undo> => deleteRow(db.meals, id);
 
 // ── diary ────────────────────────────────────────────────────────────────────
 /** Entries of both days, oldest first. */
@@ -59,18 +56,19 @@ export function useDiary(from: DateKey, to: DateKey): DiaryEntry[] | undefined {
   );
 }
 
-export async function logItems(date: DateKey, slot: Slot, items: FoodItem[]): Promise<void> {
+export async function logItems(date: DateKey, slot: Slot, items: FoodItem[]): Promise<Undo> {
   const now = Date.now();
-  await db.diary.bulkAdd(
-    // The offset keeps the order of a meal's items.
-    items.map(({ name, grams, nutrients }, i) => ({ id: newId('d'), date, slot, createdAt: now + i, name, nutrients, ...(grams && { grams }) })),
-  );
+  // The offset keeps the order of a meal's items.
+  const rows = items.map(({ name, grams, nutrients }, i) => ({ id: newId('d'), date, slot, createdAt: now + i, name, nutrients, ...(grams && { grams }) }));
+  await db.diary.bulkAdd(rows);
+  return () => db.diary.bulkDelete(rows.map((r) => r.id));
 }
 
-export async function logMeal(date: DateKey, slot: Slot, meal: Meal, factor = 1): Promise<void> {
-  await db.transaction('rw', db.diary, db.meals, async () => {
-    await logItems(date, slot, factor === 1 ? meal.items : scaleItems(meal.items, factor));
+export async function logMeal(date: DateKey, slot: Slot, meal: Meal, factor = 1): Promise<Undo> {
+  return db.transaction('rw', db.diary, db.meals, async () => {
+    const undo = await logItems(date, slot, factor === 1 ? meal.items : scaleItems(meal.items, factor));
     await db.meals.update(meal.id, { lastUsed: Date.now(), lastSlot: slot });
+    return undo;
   });
 }
 
@@ -78,6 +76,4 @@ export async function updateEntry(entry: DiaryEntry): Promise<void> {
   await db.diary.put(entry);
 }
 
-export async function deleteEntry(id: string): Promise<void> {
-  await db.diary.delete(id);
-}
+export const deleteEntry = (id: string): Promise<Undo> => deleteRow(db.diary, id);

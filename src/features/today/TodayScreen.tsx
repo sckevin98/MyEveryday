@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router';
 import { ChevronRight, Play, Plus } from 'lucide-react';
 import { Button } from '@astryxdesign/core/Button';
 import { Card } from '@astryxdesign/core/Card';
+import { ClickableCard } from '@astryxdesign/core/ClickableCard';
 import { Heading } from '@astryxdesign/core/Heading';
 import { IconButton } from '@astryxdesign/core/IconButton';
 import { ProgressBar } from '@astryxdesign/core/ProgressBar';
@@ -9,11 +10,13 @@ import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Text } from '@astryxdesign/core/Text';
 import { saveBackup, snoozeBackup, useBackupState } from '../../shared/backup';
 import { DoneIcon } from '../../shared/DoneIcon';
+import { useUndo } from '../../shared/undo';
 import { useNow } from '../../shared/useNow';
 import { nextPlans } from '../fitness/lib';
 import { startWorkout, usePlans, useWorkouts } from '../fitness/store';
+import { BossStatus } from '../game/BossCard';
 import { bonusQuestsFor } from '../game/engine';
-import { toggleBonus, useBonusDoneToday } from '../game/store';
+import { toggleBonus, useBonusDoneToday, useProgress } from '../game/store';
 import { todayKey, weekdayIndex } from '../habits/lib';
 import { checkIn, useHabits } from '../habits/store';
 import { formatInt, formatKcal, goalFor, slotAt, suggestedMeals, sumNutrients } from '../nutrition/lib';
@@ -145,6 +148,7 @@ function FoodSection({ today, hour }: { today: string; hour: number }) {
   const diary = useDiary(today, today);
   const goals = useGoals();
   const meals = useMeals();
+  const showUndo = useUndo();
   if (!diary || !goals || !meals) return null;
   const total = sumNutrients(diary);
   const goal = goalFor(goals, today);
@@ -165,7 +169,7 @@ function FoodSection({ today, hour }: { today: string; hour: number }) {
       {suggestions.length > 0 && (
         <HStack gap={2} wrap="wrap">
           {suggestions.map((m) => (
-            <Button key={m.id} label={`${m.name} eintragen`} size="sm" icon={<Plus size={14} />} onClick={() => void logMeal(today, slot, m)}>
+            <Button key={m.id} label={`${m.name} eintragen`} size="sm" icon={<Plus size={14} />} onClick={async () => showUndo(`${m.name} eingetragen`, await logMeal(today, slot, m))}>
               {m.name}
             </Button>
           ))}
@@ -197,6 +201,19 @@ function QuestSection({ today }: { today: string }) {
   );
 }
 
+function BossSection() {
+  const navigate = useNavigate();
+  const p = useProgress();
+  if (!p) return null;
+  return (
+    <ClickableCard label="Bosse öffnen" padding={3} onClick={() => navigate('/status')}>
+      <VStack gap={3}>
+        {[p.dailyFights.at(-1), p.fights.at(-1)].map((f) => f && <BossStatus key={f.boss.id} fight={f} />)}
+      </VStack>
+    </ClickableCard>
+  );
+}
+
 export function TodayScreen() {
   const hour = new Date(useNow(60_000)).getHours();
   const today = todayKey();
@@ -209,6 +226,7 @@ export function TodayScreen() {
       </VStack>
       <BackupReminder />
       <TodayCards />
+      <BossSection />
       <PlannerSection today={today} />
       <HabitsSection today={today} />
       <TrainingSection today={today} />

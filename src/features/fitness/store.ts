@@ -1,5 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../db';
+import { deleteRow, type Undo } from '../../shared/undoable';
 import { todayKey } from '../habits/lib';
 import { setEntry } from '../habits/store';
 import { EXERCISES } from './exercises';
@@ -68,9 +69,7 @@ export async function savePlan(plan: Pick<Plan, 'name' | 'items'> & { id?: strin
   else await db.plans.add({ id: newId('p'), name: plan.name, items: plan.items, createdAt: Date.now() });
 }
 
-export async function deletePlan(id: string): Promise<void> {
-  await db.plans.delete(id);
-}
+export const deletePlan = (id: string): Promise<Undo> => deleteRow(db.plans, id);
 
 // ── workouts ─────────────────────────────────────────────────────────────────
 /** Starts a plan, or an empty workout. Does nothing while another one is running. */
@@ -166,6 +165,4 @@ export async function completeWorkout(id: string): Promise<boolean> {
   });
 }
 
-export async function deleteWorkout(id: string): Promise<void> {
-  await db.workouts.delete(id);
-}
+export const deleteWorkout = (id: string): Promise<Undo> => deleteRow(db.workouts, id);

@@ -9,12 +9,14 @@ import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Text } from '@astryxdesign/core/Text';
 import { TextInput } from '@astryxdesign/core/TextInput';
 import { formatDecimal, selectAll } from '../../shared/numberField';
+import { useUndo } from '../../shared/undo';
 import { FoodPicker } from './FoodPicker';
 import { type FoodItem, formatKcal, formatMacros, sumNutrients, withGrams } from './lib';
 import { deleteMeal, saveMeal } from './store';
 
 /** Creates or edits a saved meal. Without an id the given items are only a starting point. */
 export function MealEditor({ initial, onClose }: { initial: { id?: string; name: string; items: FoodItem[] }; onClose: () => void }) {
+  const showUndo = useUndo();
   const [name, setName] = useState(initial.name);
   const [items, setItems] = useState(initial.items);
   const [isPicking, setPicking] = useState(false);
@@ -72,8 +74,7 @@ export function MealEditor({ initial, onClose }: { initial: { id?: string; name:
               label="Löschen"
               variant="destructive"
               clickAction={async () => {
-                if (!confirm(`Mahlzeit „${initial.name}“ löschen? Dein Tagebuch bleibt unverändert.`)) return;
-                await deleteMeal(initial.id!);
+                showUndo(`Mahlzeit „${initial.name}“ gelöscht`, await deleteMeal(initial.id!));
                 onClose();
               }}
             />

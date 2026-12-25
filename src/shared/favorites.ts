@@ -3,8 +3,8 @@ import { db } from '../db';
 import { type Area, AREAS } from './areas';
 
 const KEY = 'nav.favorites';
-export const MAX_FAVORITES = 3;
-const DEFAULT = ['/fitness', '/nutrition', '/planner'];
+export const MAX_FAVORITES = 2;
+const DEFAULT = ['/fitness', '/planner'];
 
 /** Areas pinned to the bottom bar, in the order they were picked. */
 export function useFavorites(): Area[] | undefined {
@@ -12,7 +12,7 @@ export function useFavorites(): Area[] | undefined {
     const row = await db.meta.get(KEY);
     const paths = row ? (JSON.parse(row.value) as string[]) : DEFAULT;
     // Chess was an area of its own before it moved into the games.
-    return paths.map((p) => (p === '/chess' ? '/games' : p)).flatMap((p) => AREAS.find((a) => a.path === p) ?? []);
+    return paths.map((p) => (p === '/chess' ? '/games' : p)).flatMap((p) => AREAS.find((a) => a.path === p) ?? []).slice(0, MAX_FAVORITES);
   });
 }
 

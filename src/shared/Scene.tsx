@@ -1,6 +1,6 @@
 const MOTES = 9;
 
-/** Background picture with a barely noticeable drift and a few floating lights. */
+/** Background picture with a slow drift and a few floating lights. */
 export function Scene() {
   return (
     <div className="scene" aria-hidden>
